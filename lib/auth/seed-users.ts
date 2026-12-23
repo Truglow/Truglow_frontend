@@ -10,8 +10,7 @@ export interface SeedUserRecord {
   branch: string;
 }
 
-// Seed accounts for the 4 TruGlow clinic management roles.
-// In production, these will be stored in a dedicated database with salt & pepper.
+
 export const SEED_USERS: SeedUserRecord[] = [
   {
     id: 'usr-rec-01',

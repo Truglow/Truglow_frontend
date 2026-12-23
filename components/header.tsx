@@ -21,14 +21,14 @@ export default function Header() {
   // }, [])
 
   const isActive = (path: string) => {
-    return pathname === path
+    if (path === "/") return pathname === "/"
+    return pathname === path || pathname.startsWith(`${path}/`)
   }
-
-
 
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/procedure", label: "Our Services" },
+    { href: "/doctors", label: "Our Doctors" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact Us" },
     { href: "/blog", label: "Blogs" },
@@ -79,70 +79,25 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            <Link
-              href="/"
-              className={cn(
-                "font-medium transition-all duration-300 relative hover:scale-105 transform",
-                isActive("/") ? "text-primary" : "text-gray-800 hover:text-primary"
-              )}
-            >
-              Home
-              {isActive("/") && <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-primary transition-all duration-300" />}
-            </Link>
-            <Link
-              href="/procedure"
-              className={cn(
-                "font-medium transition-all duration-300 relative hover:scale-105 transform",
-                isActive("/procedure") ? "text-primary" : "text-gray-800 hover:text-primary"
-              )}
-            >
-              Our Services
-              {isActive("/procedure") && <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-primary transition-all duration-300" />}
-            </Link>
-            <Link
-              href="/about"
-              className={cn(
-                "font-medium transition-all duration-300 relative hover:scale-105 transform",
-                isActive("/about") ? "text-primary" : "text-gray-800 hover:text-primary"
-              )}
-            >
-              About
-              {isActive("/about") && <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-primary transition-all duration-300" />}
-            </Link>
-            <Link
-              href="/contact"
-              className={cn(
-                "font-medium transition-all duration-300 relative hover:scale-105 transform",
-                isActive("/contact") ? "text-primary" : "text-gray-800 hover:text-primary"
-              )}
-            >
-              Contact Us
-              {isActive("/contact") && <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-primary transition-all duration-300" />}
-            </Link>
-            <Link
-              href="/blog"
-              className={cn(
-                "font-medium transition-all duration-300 relative hover:scale-105 transform",
-                isActive("/blog") ? "text-primary" : "text-gray-800 hover:text-primary"
-              )}
-            >
-              Blogs
-              {isActive("/blog") && <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-primary transition-all duration-300" />}
-            </Link>
-            <Link
-              href="/faq"
-              className={cn(
-                "font-medium transition-all duration-300 relative hover:scale-105 transform",
-                isActive("/faq") ? "text-primary" : "text-gray-800 hover:text-primary"
-              )}
-            >
-              FAQs
-              {isActive("/faq") && <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-primary transition-all duration-300" />}
-            </Link>
+          <nav className="hidden md:flex items-center space-x-4 lg:space-x-7">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "font-medium text-sm lg:text-base whitespace-nowrap transition-all duration-300 relative hover:scale-105 transform",
+                  isActive(link.href) ? "text-primary" : "text-gray-800 hover:text-primary"
+                )}
+              >
+                {link.label}
+                {isActive(link.href) && (
+                  <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-primary transition-all duration-300" />
+                )}
+              </Link>
+            ))}
 
             <Button
-              className="bg-primary hover:bg-primary/90 text-white transition-all duration-300 hover:scale-105 transform hover:shadow-lg"
+              className="bg-primary hover:bg-primary/90 text-white whitespace-nowrap transition-all duration-300 hover:scale-105 transform hover:shadow-lg"
               asChild
             >
               <Link href="/appointment">Book Appointment</Link>
@@ -161,53 +116,24 @@ export default function Header() {
         {isMenuOpen && (
           <nav className="md:hidden py-4 border-t">
             <div className="flex flex-col space-y-4">
-              <Link
-                href="/"
-                className={cn("font-medium transition-colors", isActive("/") ? "text-primary" : "text-gray-800 hover:text-primary")}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Home
-              </Link>
-              <Link
-                href="/procedure"
-                className={cn("font-medium transition-colors", isActive("/procedure") ? "text-primary" : "text-gray-800 hover:text-primary")}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Our Services
-              </Link>
-              <Link
-                href="/about"
-                className={cn("font-medium transition-colors", isActive("/about") ? "text-primary" : "text-gray-800 hover:text-primary")}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                About
-              </Link>
-              <Link
-                href="/contact"
-                className={cn("font-medium transition-colors", isActive("/contact") ? "text-primary" : "text-gray-800 hover:text-primary")}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Contact Us
-              </Link>
-              <Link
-                href="/blog"
-                className={cn("font-medium transition-colors", isActive("/blog") ? "text-primary" : "text-gray-800 hover:text-primary")}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Blogs
-              </Link>
-              <Link
-                href="/faq"
-                className={cn("font-medium transition-colors", isActive("/faq") ? "text-primary" : "text-gray-800 hover:text-primary")}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                FAQs
-              </Link>
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "font-medium transition-colors",
+                    isActive(link.href) ? "text-primary" : "text-gray-800 hover:text-primary"
+                  )}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
               <Button
                 className="bg-primary hover:bg-primary/90 text-white w-full"
                 asChild
               >
-                <Link href="/appointment">Book Appointment</Link>
+                <Link href="/appointment" onClick={() => setIsMenuOpen(false)}>Book Appointment</Link>
               </Button>
             </div>
           </nav>

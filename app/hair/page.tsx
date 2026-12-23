@@ -4,18 +4,28 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { serviceCategories } from "@/lib/services-data"
 import Image from "next/image"
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/json-ld"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
     title: "Best Hair Transplant & Restoration | Tru Glow Clinic Hyderabad",
     description: "Expert hair restoration at Tru Glow Clinic. FUE, DHI, and Sapphire hair transplants, hair loss treatments, and PRP therapy in Hyderabad.",
     keywords: "hair transplant Hyderabad, FUE hair transplant cost, DHI hair transplant Hyderabad, sapphire hair transplant, hair loss treatment Hyderabad, PRP therapy hair, hair fall solution Hyderabad, best hair transplant clinic Hyderabad, hair restoration Manikonda, hair restoration HITEC City, GFC therapy hair, scalp micropigmentation Hyderabad, alopecia treatment Hyderabad, baldness treatment Hyderabad, hair regrowth treatment, affordable hair transplant Hyderabad",
-}
+    path: "/hair",
+    ogImage: "/hair-hero.webp",
+})
 
 export default function HairPage() {
     const hairServices = serviceCategories.hair
 
     return (
         <div className="min-h-screen bg-gray-50">
+            <JsonLd
+                data={buildBreadcrumbSchema([
+                    { name: "Home", path: "/" },
+                    { name: "Hair Treatments", path: "/hair" },
+                ])}
+            />
             {/* Hero Section */}
             <div className="relative bg-amber-900 text-white py-24 overflow-hidden">
                 <div className="absolute inset-0 opacity-20">

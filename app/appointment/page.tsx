@@ -11,6 +11,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import type { ServiceCategoryKey } from "@/lib/services-data"
 import { serviceCategoryOptions, serviceTitlesByCategory } from "@/lib/services-data"
+import { buildBreadcrumbSchema } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/json-ld"
 
 type AppointmentFormData = {
   name: string
@@ -710,8 +712,16 @@ function AppointmentForm() {
 // Wrap in Suspense for useSearchParams
 export default function AppointmentPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
-      <AppointmentForm />
-    </Suspense>
+    <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Book Appointment", path: "/appointment" },
+        ])}
+      />
+      <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+        <AppointmentForm />
+      </Suspense>
+    </>
   )
 }
