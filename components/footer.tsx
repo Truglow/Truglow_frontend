@@ -94,6 +94,24 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/doctors" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
+                  Our Doctors
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
+                  Blogs
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
+                  FAQs
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
                   <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
                   Contact Us

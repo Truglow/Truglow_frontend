@@ -4,18 +4,28 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { serviceCategories } from "@/lib/services-data"
 import Image from "next/image"
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/json-ld"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
     title: "Expert Plastic & Cosmetic Surgery | Tru Glow Clinic Hyderabad",
     description: "Transform your appearance with expert plastic surgery at Tru Glow Clinic. Botox, fillers, rhinoplasty, and body contouring procedures in Hyderabad.",
     keywords: "plastic surgery Hyderabad, cosmetic surgery Hyderabad, botox Hyderabad, botox cost Hyderabad, dermal fillers Hyderabad, lip fillers Hyderabad, rhinoplasty Hyderabad, nose job Hyderabad, tummy tuck Hyderabad, liposuction Hyderabad, body contouring Hyderabad, facelift Hyderabad, eyelid surgery Hyderabad, chin correction surgery, breast surgery Hyderabad, anti-wrinkle treatment Hyderabad, best plastic surgeon Hyderabad, cosmetic surgeon Manikonda, cosmetic surgeon HITEC City",
-}
+    path: "/plastic",
+    ogImage: "/plastic-hero.webp",
+})
 
 export default function PlasticPage() {
     const plasticServices = serviceCategories.plastic
 
     return (
         <div className="min-h-screen bg-gray-50">
+            <JsonLd
+                data={buildBreadcrumbSchema([
+                    { name: "Home", path: "/" },
+                    { name: "Plastic Surgery", path: "/plastic" },
+                ])}
+            />
             {/* Hero Section */}
             <div className="relative bg-amber-900 text-white py-24 overflow-hidden">
                 <div className="absolute inset-0 opacity-20">

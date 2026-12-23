@@ -1,11 +1,16 @@
 User-agent: *
 Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /api/
 
 # Sitemaps
 Sitemap: https://truglowclinic.com/sitemap.xml
-
-# Crawl-delay
-Crawl-delay: 0
-
-# Disallow admin or private paths if any
-# Disallow: /admin/

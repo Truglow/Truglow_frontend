@@ -2,86 +2,9 @@
 
 import Image from "next/image"
 import { Card, CardContent } from "@/components/ui/card"
+import { doctors } from "@/lib/doctors-data"
 
 export default function OurDoctors() {
-    const doctors = [
-        {
-            name: "Dr. Vijay Bhattipolu",
-            image: "/doctor-vijay.webp",
-            qualifications: "MBBS, DNB (General Surgery), MCh (Plastic & Cosmetic Surgery)",
-            specialization: "Plastic & Cosmetic Surgeon",
-            experience: "Fellowship in Aesthetic Surgery (Vienna, Austria)",
-            expertise: [
-                "Advanced Hair Restoration Treatments",
-                "Cosmetic Facial Surgery & Rhinoplasty",
-                "Cosmetic Eyelid Surgery",
-                "Chin Correction Surgery",
-                "Cosmetic Breast Surgery & Tummy Tuck",
-                "Personalized Anti-Ageing Treatments"
-            ],
-            description: "Dr. Vijay Bhattipolu is a highly accomplished plastic and cosmetic surgeon with advanced training from Madras Medical College and a prestigious Fellowship in Aesthetic Surgery from Vienna, Austria. With expertise spanning facial aesthetics, body contouring, and reconstructive procedures, Dr. Vijay combines surgical precision with an artistic approach to deliver natural-looking, transformative results that enhance patient confidence and well-being.",
-            education: [
-                "MBBS, DNB (General Surgery)",
-                "MCh Plastic & Cosmetic Surgery (Madras Medical College)",
-                "FAS (Fellowship in Aesthetic Surgery) Vienna, Austria"
-            ]
-        },
-        {
-            name: "Dr. Vyshali Reddy",
-            image: "/doctor-vyshali.webp",
-            qualifications: "MD DVL",
-            specialization: "Consultant Dermatologist",
-            experience: "Expert in Clinical & Aesthetic Dermatology",
-            expertise: [
-                "Clinical Dermatology & Skin Care",
-                "Aesthetic Dermatology Treatments",
-                "Laser Skin Procedures",
-                "Anti-Ageing & Rejuvenation Therapies",
-                "Skin Disease Diagnosis & Management"
-            ],
-            description: "Dr. Vyshali Reddy is a dedicated consultant dermatologist with expertise in both clinical and aesthetic dermatology. With her MD DVL qualification, she brings comprehensive knowledge of skin health, offering personalized treatment plans that address a wide range of dermatological concerns with precision and care."
-        },
-        {
-            name: "Dr. Pranay Reddy",
-            image: "/doctor-pranay.webp",
-            qualifications: "MBBS, MD (Dermatology, Venereology and Leprosy)",
-            specialization: "Dermatologist & Hair Transplant Surgeon",
-            experience: "Specialized Training from K S Hegde Medical Academy, Mangalore",
-            expertise: [
-                "Advanced Hair Restoration & PRP Treatments",
-                "Skin Biopsy & Electrocautery Procedures",
-                "Radiofrequency & Laser Treatments",
-                "Pattern Hair Loss & Facial Hypermelanosis",
-                "Clinical Dermatology & Patient Care"
-            ],
-            description: "Dr. Pranay Reddy is a highly skilled dermatologist with exceptional clinical knowledge and expertise in advanced dermatological procedures. Fluent in English, Telugu, Hindi, and Kannada, he is committed to providing optimal patient care through continuous professional development and staying updated with recent advances in dermatology.",
-            contact: {
-                phone: "8886040003",
-                email: "pranayreddygujjula66@gmail.com",
-                location: "Warangal, Telangana"
-            }
-        },
-        {
-            name: "Dr. Anusha Vadlapatla",
-            image: "/doctor-anusha.webp",
-            qualifications: "MDS (Oral & Maxillofacial Surgery)",
-            specialization: "Maxillofacial Surgeon",
-            experience: "Specialist in Facial Surgery & Reconstruction",
-            expertise: [
-                "Oral & Maxillofacial Surgery",
-                "Facial Trauma & Reconstruction",
-                "Jaw Correction Surgery",
-                "Dental Implant Surgery",
-                "TMJ Disorder Management",
-                "Hair Transplant Surgeon",
-                "Botox & Fillers",
-                "Skin Resurfacing Procedures",
-                "Rhinoplasty",
-                "Dermal Fillers"
-            ],
-            description: "Dr. Anusha Vadlapatla is a skilled maxillofacial surgeon with an MDS in Oral & Maxillofacial Surgery. She specializes in complex facial surgical procedures, combining clinical precision with a patient-centered approach to deliver outstanding results in facial reconstruction and aesthetic enhancement."
-        }
-    ]
 
     return (
         <section className="py-20 bg-white">

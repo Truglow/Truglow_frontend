@@ -15,6 +15,7 @@ export type BlogPost = {
   author: string
   authorRole: string
   date: string
+  isoDate?: string
   readTime: string
   content: BlogContentBlock[]
 }
@@ -649,6 +650,498 @@ export const blogPosts: BlogPost[] = [
       {
         type: "paragraph",
         text: "Yes — when administered by qualified medical professionals in a clinical setting, IV glutathione has a strong safety profile. It is not safe when administered by unqualified practitioners or in non-clinical environments. All Tru Glow IV sessions are administered by registered nurses under physician supervision.",
+      },
+    ],
+  },
+  {
+    slug: "laser-hair-removal-indian-skin",
+    title: "Laser Hair Removal for Indian Skin: Safety, Technology & What to Expect",
+    excerpt: "Melanin-rich Indian skin needs calibrated laser wavelengths and active cooling for safe hair reduction. A dermatologist's guide to diode and Nd:YAG protocols, prep, and realistic expectations.",
+    category: "laser",
+    categoryLabel: "Laser Treatments",
+    image: "/laser-hero.webp",
+    emoji: "⚡",
+    author: "Dr. Vyshali Reddy",
+    authorRole: "Senior Aesthetic Dermatologist",
+    date: "December 2026",
+    isoDate: "2026-12-02",
+    readTime: "7 min read",
+    content: [
+      {
+        type: "paragraph",
+        text: "Laser hair removal is one of the most commonly requested aesthetic procedures in Hyderabad, yet patients with medium-to-deep Indian skin tones (Fitzpatrick types III–V) often worry about burns, dark spots, or rebound pigmentation. Modern US-FDA cleared platforms make treatment safe across Indian skin tones — provided the wavelength, fluence, and cooling parameters are chosen accurately.",
+      },
+      {
+        type: "heading",
+        text: "Why Wavelength Matters for Melanin-Rich Skin",
+      },
+      {
+        type: "paragraph",
+        text: "Every hair-removal laser targets melanin inside the hair shaft to heat and disable the follicle root. In lighter skin, short wavelengths can work aggressively because surrounding skin contains less pigment. On Indian skin, excessive absorption by epidermal melanin risks superficial burns or post-inflammatory hyperpigmentation (PIH).",
+      },
+      {
+        type: "list",
+        items: [
+          "<strong>Diode Laser (808–810nm):</strong> Balances strong follicle absorption with deeper dermal penetration, ideal for most coarse-to-medium Indian body and facial hair when paired with sapphire contact cooling.",
+          "<strong>Long-Pulsed Nd:YAG (1064nm):</strong> Bypasses epidermal melanin most safely, making it the preferred wavelength for deeper skin tones (Fitzpatrick V–VI) and sensitive zones.",
+          "<strong>Patch Testing:</strong> A test spot before full-area sessions lets your dermatologist verify skin tolerance and customize pulse duration before treating larger areas.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "How to Prepare Before Every Session",
+      },
+      {
+        type: "paragraph",
+        text: "Because the laser needs the hair root intact inside the follicle to conduct heat, avoid waxing, threading, tweezing, or epilating for at least four weeks prior to treatment. Instead, shave the area cleanly 24 hours before your visit so energy is delivered below the skin surface rather than wasted burning surface hair. Strict sun protection for two weeks before and after each sitting also protects against tanning-related side effects.",
+      },
+      {
+        type: "heading",
+        text: "Realistic Expectations & Hormonal Factors",
+      },
+      {
+        type: "paragraph",
+        text: "Clinically, laser hair removal delivers <strong>permanent hair reduction</strong> rather than absolute zero hair for life. Most patients see 70–90% reduction across 6–8 sessions spaced 4–6 weeks apart, matching active hair growth cycles. Patients with underlying endocrine conditions such as PCOS may require medical evaluation alongside periodic maintenance sessions to sustain smooth results.",
+      },
+      {
+        type: "quote",
+        text: "Safe laser hair removal depends less on the brand name of the machine and more on dermatologist oversight, proper skin-type calibration, and consistent interval scheduling.",
+      },
+    ],
+  },
+  {
+    slug: "carbon-laser-peel-guide",
+    title: "Carbon Laser Peel (Hollywood Peel): Benefits for Oily Skin, Pores & Glow",
+    excerpt: "Designed for congested pores, excess sebum, and dullness with minimal downtime. Learn how the Q-switched carbon peel works, who benefits most, and when to postpone.",
+    category: "laser",
+    categoryLabel: "Laser Treatments",
+    image: "/real-photos/6.webp",
+    emoji: "✨",
+    author: "Dr. Vyshali Reddy",
+    authorRole: "Senior Aesthetic Dermatologist",
+    date: "December 2026",
+    isoDate: "2026-12-04",
+    readTime: "6 min read",
+    content: [
+      {
+        type: "paragraph",
+        text: "Often called the Hollywood Peel, the Carbon Laser Peel is a quick, non-ablative resurfacing procedure popular among patients dealing with oily skin, blackheads, enlarged pores, and uneven texture. Unlike traditional medium-depth chemical peels, it leaves no visible peeling sheet and lets most patients return to work the same day.",
+      },
+      {
+        type: "heading",
+        text: "How Carbon + Q-Switched Laser Work Together",
+      },
+      {
+        type: "paragraph",
+        text: "A thin layer of medical-grade liquid carbon suspension is smoothed onto cleansed skin and allowed to penetrate pore openings for 10–15 minutes. As it dries, carbon binds to excess sebum, cellular debris, and surface impurities. A Q-switched Nd:YAG laser then passes over the skin in two modes: first warming the dermis gently to stimulate collagen and calm oil glands, then photo-acoustically vaporizing the carbon particles along with trapped debris.",
+      },
+      {
+        type: "heading",
+        text: "Key Clinical Benefits",
+      },
+      {
+        type: "list",
+        items: [
+          "<strong>Oil & Shine Control:</strong> Thermal toning helps temporarily down-regulate overactive sebaceous activity.",
+          "<strong>Refined Pore Appearance:</strong> Clearing oxidized sebum and keratin plugs makes congested pores look visibly tighter.",
+          "<strong>Brighter Tone & Mild PIH Support:</strong> Gentle exfoliation plus pigment-safe 1064nm laser energy lifts surface dullness and mild post-acne marks.",
+          "<strong>Zero Social Downtime:</strong> Mild pinkness typically settles within a few hours, making it practical ahead of events.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Who Should Choose Another Option?",
+      },
+      {
+        type: "paragraph",
+        text: "While gentle, a carbon peel is not a standalone cure for deep nodular acne, pitted rolling scars, or severe melasma. Patients using oral isotretinoin, active prescription retinoids (unless paused as advised), or dealing with active skin infections or cold sores should undergo a dermatologist skin check before booking. Combining spaced carbon peels with a targeted daily cleanser and non-comedogenic SPF yields the most durable clarity.",
+      },
+    ],
+  },
+  {
+    slug: "gfc-vs-prp-hair-loss",
+    title: "GFC vs PRP Therapy for Hair Fall: How Growth Factors Compare",
+    excerpt: "Both GFC and PRP use your own blood-derived growth factors to support thinning hair — yet their preparation, platelet handling, and comfort differ. Here is a clear medical comparison.",
+    category: "hair",
+    categoryLabel: "Hair Loss",
+    image: "/real-photos/14.webp",
+    emoji: "🧪",
+    author: "Dr. Pranay Reddy",
+    authorRole: "Dermatologist & Hair Transplant Surgeon",
+    date: "December 2026",
+    isoDate: "2026-12-06",
+    readTime: "7 min read",
+    content: [
+      {
+        type: "paragraph",
+        text: "Patients experiencing early hairline recession or diffuse thinning frequently ask whether they should choose PRP (Platelet-Rich Plasma) or GFC (Growth Factor Concentrate). Both are autologous, non-surgical regenerative therapies derived from a small venous blood draw, designed to prolong the anagen (growth) phase of miniaturized hair follicles.",
+      },
+      {
+        type: "heading",
+        text: "What Separates PRP From GFC?",
+      },
+      {
+        type: "paragraph",
+        text: "In conventional <strong>PRP</strong>, whole blood is centrifuged to separate plasma enriched with live platelets, along with trace red or white blood cells depending on the kit and spin protocol. Platelets then release growth factors locally after injection into the scalp. Because platelet concentration varies between patients and preparation kits, standardizing results requires strict clinical protocols.",
+      },
+      {
+        type: "paragraph",
+        text: "In <strong>GFC</strong>, blood is collected into specialized activator tubes that trigger platelets to release growth factors (such as PDGF, VEGF, EGF, and IGF-1) inside the tube before final centrifugation. The resulting supernatant is acellular—containing concentrated growth factors without whole cellular debris or red blood cells.",
+      },
+      {
+        type: "list",
+        items: [
+          "<strong>Purity & Post-Injection Comfort:</strong> Because GFC removes red and white blood cells before injection, many patients notice less scalp soreness and post-session heaviness.",
+          "<strong>Standardization:</strong> Pre-activated GFC kits reduce variability compared with basic single-spin PRP tubes.",
+          "<strong>Evidence Base:</strong> PRP has a longer history of randomized clinical trials globally, while GFC builds on the same platelet-derived growth factor biology.",
+          "<strong>Shared Limitation:</strong> Neither therapy can regenerate hair in smooth, scarred, or completely bald scalp lacking viable follicles.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Why Trichoscopy Comes First",
+      },
+      {
+        type: "paragraph",
+        text: "At Tru Glow, our dermatologists never prescribe GFC or PRP on guesswork alone. A digital trichoscopy exam measures follicle density, shaft miniaturization, and scalp inflammation, paired with blood tests for iron, ferritin, Vitamin D, B12, and thyroid function when indicated. Fixing nutritional or hormonal triggers alongside growth-factor sessions gives thinning hair the best chance to thicken.",
+      },
+    ],
+  },
+  {
+    slug: "sapphire-fue-hair-transplant",
+    title: "Sapphire FUE Hair Transplant: Precision Channels, Healing & Candidacy",
+    excerpt: "What changes when surgeons use sapphire blades instead of traditional steel slits for recipient channels — and why surgeon skill and donor planning remain the real determinants.",
+    category: "hair",
+    categoryLabel: "Hair Transplant",
+    image: "/real-photos/1.webp",
+    emoji: "🩺",
+    author: "Dr. Pranay Reddy",
+    authorRole: "Dermatologist & Hair Transplant Surgeon",
+    date: "December 2026",
+    isoDate: "2026-12-08",
+    readTime: "7 min read",
+    content: [
+      {
+        type: "paragraph",
+        text: "Patients researching surgical hair restoration increasingly encounter the term <strong>Sapphire FUE</strong>. While marketing sometimes frames it as a completely different surgery, Sapphire FUE is a refinement of Follicular Unit Extraction (FUE) that alters the blade material used to open recipient channels.",
+      },
+      {
+        type: "heading",
+        text: "How Sapphire Blades Differ From Steel Slits",
+      },
+      {
+        type: "paragraph",
+        text: "During an FUE transplant, healthy follicular units are extracted from the permanent occipital donor zone and sorted under magnification. Before placing grafts, the surgeon creates tiny recipient incisions across thinning or bald areas. Traditional FUE uses stainless steel blades, whereas Sapphire FUE uses synthetic crystal sapphire blades shaped into fine, V-tipped micro-edges.",
+      },
+      {
+        type: "list",
+        items: [
+          "<strong>Clean Micro-Incisions:</strong> Smooth crystal edges minimize tissue drag during channel creation, allowing tighter channel spacing where donor capacity permits.",
+          "<strong>Angle & Direction Control:</strong> V-shaped incisions help hold grafts cleanly at natural emergence angles along the hairline and temples.",
+          "<strong>Early Scalp Recovery:</strong> Reduced micro-trauma often translates into neat crusting that sheds cleanly over 10–14 days with attentive washing.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Candidacy, Planning & Realistic Limits",
+      },
+      {
+        type: "paragraph",
+        text: "Sapphire blades do not bypass biology. Safe transplant planning depends on donor density, hair caliber, progressive loss stability, age, and medical health. Over-harvesting the donor area or designing an unnaturally low hairline cannot be fixed by any blade material. During evaluation, a qualified surgeon maps your donor reserve and realistic graft distribution before recommending FUE, Sapphire FUE, or DHI.",
+      },
+      {
+        type: "quote",
+        text: "Instrument quality supports surgical precision, but natural hairline artistry, gentle graft hydration, and ethical donor preservation determine lifelong transplant success.",
+      },
+    ],
+  },
+  {
+    slug: "hydrafacial-vs-medifacial",
+    title: "Hydrafacial vs Clinical Medifacial: Choosing the Right Dermatologist Facial",
+    excerpt: "Both refresh dull, congested skin without downtime — but serve different clinical goals. Learn when a standardized Hydrafacial shines and when a customized Medifacial is smarter.",
+    category: "skin",
+    categoryLabel: "Skin Care",
+    image: "/real-photos/3.webp",
+    emoji: "🫧",
+    author: "Dr. Vyshali Reddy",
+    authorRole: "Senior Aesthetic Dermatologist",
+    date: "December 2026",
+    isoDate: "2026-12-09",
+    readTime: "6 min read",
+    content: [
+      {
+        type: "paragraph",
+        text: "Salon facials often rely on aggressive steam, manual extraction, and heavy fragrance that leave sensitive or acne-prone skin irritated days later. In clinical dermatology, Hydrafacials and Medifacials bridge the gap between comfort and evidence-based skin health—yet patients frequently confuse the two.",
+      },
+      {
+        type: "heading",
+        text: "What Happens in a Hydrafacial?",
+      },
+      {
+        type: "paragraph",
+        text: "A Hydrafacial uses patented vortex-fusion tips to combine gentle chemical exfoliation, painless suction extraction of blackheads, and simultaneous infusion of hydrating antioxidants, peptides, and hyaluronic acid. Because every step follows a calibrated device protocol, it consistently delivers instant hydration, decongestion, and pre-event glow with virtually zero downtime.",
+      },
+      {
+        type: "heading",
+        text: "What Makes a Clinical Medifacial Different?",
+      },
+      {
+        type: "paragraph",
+        text: "A Medifacial is a dermatologist-customized medical facial tailored to an active skin diagnosis rather than a one-size protocol. Depending on whether your primary concern is active comedonal acne, uneven tanning, early fine lines, or rosacea-prone sensitivity, clinicians combine targeted mild peels (such as salicylic, mandelic, or lactic acid), vitamin serums, barrier-repair masks, and LED phototherapy.",
+      },
+      {
+        type: "list",
+        items: [
+          "<strong>Choose Hydrafacial</strong> when you want deep pore cleaning, hydration, and reliable camera-ready radiance a few days before a wedding or travel.",
+          "<strong>Choose Medifacial</strong> when you want corrective support targeting stubborn oiliness, post-acne marks, uneven tone, or barrier recovery alongside prescription home care.",
+          "<strong>Monthly Maintenance:</strong> Spacing clinical facials roughly every 4 weeks aligns naturally with the skin's epidermal turnover cycle.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Before any facial, your dermatologist checks active medications—especially topical retinoids or exfoliating acids—so barrier health stays protected year-round.",
+      },
+    ],
+  },
+  {
+    slug: "chemical-peels-hyperpigmentation-acne",
+    title: "Medical Chemical Peels Explained: Glycolic, Salicylic & Mandelic Acids",
+    excerpt: "Clinical chemical peels aren't harsh 'skin stripping' treatments. Here is how dermatologists match peel acids safely to Indian skin tones for acne, marks, and sun tan.",
+    category: "skin",
+    categoryLabel: "Skin Care",
+    image: "/skin-hero.webp",
+    emoji: "🧴",
+    author: "Dr. Vyshali Reddy",
+    authorRole: "Senior Aesthetic Dermatologist",
+    date: "December 2026",
+    isoDate: "2026-12-11",
+    readTime: "6 min read",
+    content: [
+      {
+        type: "paragraph",
+        text: "Mention 'chemical peel' and many patients picture bright red, raw skin peeling off in sheets. Modern clinical dermatology rarely uses aggressive deep peels on Indian skin. Instead, controlled superficial and light-medium peels gently accelerate cellular turnover to clear clogged pores, soften acne marks, and brighten sun-induced dullness safely.",
+      },
+      {
+        type: "heading",
+        text: "Matching the Right Acid to Your Concern",
+      },
+      {
+        type: "list",
+        items: [
+          "<strong>Salicylic Acid (BHA):</strong> Oil-soluble, allowing it to travel inside sebum-filled pores. Ideal for blackheads, whiteheads, and active acne breakouts.",
+          "<strong>Glycolic Acid (AHA):</strong> Small water-soluble molecule that exfoliates surface dead cells evenly, widely used for sun tanning, uneven texture, and early fine lines.",
+          "<strong>Mandelic & Lactic Acids:</strong> Larger molecular size means slower, gentler penetration—well suited for sensitive skin, dry complexions, and pigmentation-prone Fitzpatrick IV–V skin.",
+          "<strong>Combination Depigmenting Peels:</strong> Multi-acid blends paired with kojic acid, arbutin, or azelaic compounds help fade stubborn post-inflammatory hyperpigmentation.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Priming, Recovery & Avoiding DIY Burns",
+      },
+      {
+        type: "paragraph",
+        text: "Preparation matters as much as the peel itself. Dermatologists often prescribe gentle brightening creams and strict broad-spectrum sunscreen for two weeks prior to calm melanocytes and reduce rebound darkening. After treatment, mild dryness or light flaking for 2–4 days is normal; never pick peeling flakes, pause harsh scrubs, and wear SPF 50+ faithfully.",
+      },
+      {
+        type: "paragraph",
+        text: "High-strength online peel serums used without pH control or neutralization timing are a frequent cause of chemical burns in clinic practice. Professional application ensures controlled contact time, immediate neutralization, and soothing post-care.",
+      },
+    ],
+  },
+  {
+    slug: "hifu-rf-skin-tightening",
+    title: "Non-Surgical Skin Tightening: HIFU vs Radiofrequency Explained",
+    excerpt: "Exploring jawline lifting and collagen firming without incisions? Compare how ultrasound (HIFU) and radiofrequency (RF) work, treatment comfort, and who sees the best lift.",
+    category: "skin",
+    categoryLabel: "Anti-Ageing",
+    image: "/real-photos/12.webp",
+    emoji: "💎",
+    author: "Dr. Anusha Vadlapatla",
+    authorRole: "Consultant Maxillofacial & Aesthetic Surgeon",
+    date: "December 2026",
+    isoDate: "2026-12-13",
+    readTime: "6 min read",
+    content: [
+      {
+        type: "paragraph",
+        text: "Loss of jawline definition, mild jowling, and soft skin laxity start subtly in the 30s and 40s as collagen and elastin fibers thin. For patients who are not ready for—or do not require—surgical facelift procedures, energy-based tightening with HIFU and Radiofrequency offers non-invasive structural support with minimal downtime.",
+      },
+      {
+        type: "heading",
+        text: "How HIFU Targets Deeper Support Layers",
+      },
+      {
+        type: "paragraph",
+        text: "<strong>HIFU (High-Intensity Focused Ultrasound)</strong> delivers focused micro-thermal energy cleanly past the skin surface into deep dermal layers and the SMAS (Superficial Musculoaponeurotic System)—the same structural layer tightened during surgical face lifts. Creating precise focal coagulation points stimulates gradual neocollagenesis without cutting or injuring the epidermis.",
+      },
+      {
+        type: "heading",
+        text: "How Radiofrequency Firms Surface & Mid-Dermis",
+      },
+      {
+        type: "paragraph",
+        text: "<strong>Radiofrequency (RF)</strong> gently heats water-rich collagen fibers across the upper and mid-dermis, producing immediate mild fiber contraction followed by progressive remodeling over subsequent weeks. RF is often comfortable, suitable across delicate under-eye or neck areas, and frequently paired with microneedling when texture or pore refinement is also desired.",
+      },
+      {
+        type: "heading",
+        text: "Setting Honest Expectations",
+      },
+      {
+        type: "list",
+        items: [
+          "<strong>Timeline:</strong> New collagen builds slowly; visible tightening matures over 8–16 weeks after treatment.",
+          "<strong>Best Candidates:</strong> Mild-to-moderate skin laxity along the lower face, jawline, brow, or neck.",
+          "<strong>Clinical Limits:</strong> Neither HIFU nor RF replicates a surgical facelift when heavy skin redundancy or deep tissue descent is present.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "A facial anatomy assessment helps decide whether HIFU, RF, or strategic structural support delivers the cleanest, most natural contour.",
+      },
+    ],
+  },
+  {
+    slug: "dermal-fillers-facial-balancing",
+    title: "Dermal Fillers & Facial Balancing: Natural Volume Without Overfilling",
+    excerpt: "Full-face harmony focuses on proportions, bone support, and subtle restoration — never puffed cheeks or overfilled lips. Learn how hyaluronic acid fillers work safely.",
+    category: "plastic",
+    categoryLabel: "Plastic Surgery",
+    image: "/real-photos/15.webp",
+    emoji: "🌸",
+    author: "Dr. Anusha Vadlapatla",
+    authorRole: "Consultant Maxillofacial & Aesthetic Surgeon",
+    date: "December 2026",
+    isoDate: "2026-12-14",
+    readTime: "7 min read",
+    content: [
+      {
+        type: "paragraph",
+        text: "Many patients hesitate to try dermal fillers because they fear looking stiff, swollen, or unnatural. Those visibly overdone results usually stem from chasing isolated creases rather than respecting underlying facial bone structure, fat pads, and dynamic proportions.",
+      },
+      {
+        type: "heading",
+        text: "Fillers vs Botox: Different Jobs",
+      },
+      {
+        type: "paragraph",
+        text: "While neuromodulators like Botox gently relax overactive muscles that crease expression lines on the forehead or around the eyes, <strong>hyaluronic acid (HA) dermal fillers</strong> are smooth biocompatible gels designed to restore lost volume, refine contour transitions, and support soft tissue where age or genetics leaves hollowness.",
+      },
+      {
+        type: "heading",
+        text: "What Facial Balancing Addresses",
+      },
+      {
+        type: "list",
+        items: [
+          "<strong>Mid-Face & Cheek Support:</strong> Restoring subtle deep structural support softens tired nasolabial shadows indirectly without stuffing the fold itself.",
+          "<strong>Chin & Jawline Harmony:</strong> Conservative chin projection often improves side-profile balance far more naturally than enlarging lips alone.",
+          "<strong>Natural Lip Hydration & Border Definition:</strong> Preserving natural lip ratios avoids unnatural 'duck lip' projection.",
+          "<strong>Tear Trough Caution:</strong> Not everyone with dark circles is a filler candidate; pigment or puffy fat pads respond better to non-filler protocols.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Safety, Anatomy & Reversibility",
+      },
+      {
+        type: "paragraph",
+        text: "Facial injections require deep anatomical training across blood vessels, nerves, and tissue planes. Using blunt micro-cannulas where appropriate, selecting authentic FDA-approved HA gels of the right rheology, and keeping hyaluronidase ready in clinic ensure high safety and reversibility. At Tru Glow, conservative dosing across staged visits keeps you looking refreshed—like yourself on a well-rested day.",
+      },
+    ],
+  },
+  {
+    slug: "gynecomastia-surgery-guide",
+    title: "Gynecomastia Correction: Causes, Liposuction vs Gland Excision & Recovery",
+    excerpt: "Male chest enlargement often persists despite diet and gym training when firm glandular tissue is present. A plastic surgeon explains diagnosis, surgical steps, and recovery.",
+    category: "plastic",
+    categoryLabel: "Plastic Surgery",
+    image: "/plastic-hero.webp",
+    emoji: "🏥",
+    author: "Dr. Vijay Bhattipolu",
+    authorRole: "Consultant Plastic & Cosmetic Surgeon",
+    date: "December 2026",
+    isoDate: "2026-12-16",
+    readTime: "7 min read",
+    content: [
+      {
+        type: "paragraph",
+        text: "Gynecomastia—benign enlargement of male breast tissue—is common across adolescent and adult men, yet frequently causes years of discomfort in fitted shirts or at the gym. Understanding whether fullness comes from excess fat, firm breast gland tissue, or both determines whether lifestyle changes can help or whether targeted surgical correction is needed.",
+      },
+      {
+        type: "heading",
+        text: "True Gynecomastia vs Pseudogynecomastia",
+      },
+      {
+        type: "paragraph",
+        text: "<strong>Pseudogynecomastia</strong> consists primarily of fatty tissue over the chest and may shrink with overall fat loss. <strong>True gynecomastia</strong> involves palpable, dense glandular tissue directly beneath the areola that does not respond to push-ups or calorie deficits. Before planning surgery, your doctor checks medical history, medications, supplements, and hormonal or thyroid markers when indicated.",
+      },
+      {
+        type: "heading",
+        text: "Why Combined Liposuction & Gland Excision Works Best",
+      },
+      {
+        type: "list",
+        items: [
+          "<strong>Liposuction Contouring:</strong> Tiny hidden incisions allow smooth fat sculpting around the chest perimeter and lateral fold so the contour blends naturally with the pectorals.",
+          "<strong>Gland Excision:</strong> A discreet peri-areolar incision along the lower border of the areola removes firm retro-areolar gland tissue directly, preventing persistent puffiness.",
+          "<strong>Day-Care Workflow:</strong> Most procedures are completed safely as day-care surgery, with scars fading subtly along natural pigment transitions over months.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Recovery & Compression Garment Timeline",
+      },
+      {
+        type: "paragraph",
+        text: "Patients wear a snug medical compression vest for roughly 3–4 weeks to minimize swelling, help chest skin drape smoothly, and reduce fluid collection. Desk work typically resumes within 4–7 days, light lower-body exercise after 2 weeks, and full upper-body chest training at 4–6 weeks once cleared at follow-up.",
+      },
+    ],
+  },
+  {
+    slug: "iv-drip-therapy-clinical-guide",
+    title: "IV Vitamin & Antioxidant Drips: Clinical Safety, Eligibility & Realistic Benefits",
+    excerpt: "Beyond beauty trends, medical IV infusions require physician screening, sterile protocols, and clear goals. Discover who benefits, what happens in clinic, and key safety checks.",
+    category: "drips",
+    categoryLabel: "IV Drips",
+    image: "/ivdrips-hero.webp",
+    emoji: "💧",
+    author: "Dr. Vijay Bhattipolu",
+    authorRole: "Consultant Plastic & Cosmetic Surgeon",
+    date: "December 2026",
+    isoDate: "2026-12-18",
+    readTime: "6 min read",
+    content: [
+      {
+        type: "paragraph",
+        text: "Intravenous (IV) vitamin and antioxidant therapy delivers fluids, micronutrients, amino acids, and targeted antioxidants directly into the bloodstream, achieving immediate systemic availability without digestive breakdown. While IV drips have surged in popularity for skin radiance, fatigue recovery, and hair support, safe delivery depends on strict clinical oversight.",
+      },
+      {
+        type: "heading",
+        text: "Why Physician Screening Comes First",
+      },
+      {
+        type: "paragraph",
+        text: "An IV infusion is a medical procedure—not a spa beverage. Before recommending a drip protocol, our medical team evaluates hydration status, current medications, allergies, blood pressure, and relevant organ health such as kidney or G6PD considerations when high-dose Vitamin C is planned. Formulations are selected to match clinical needs rather than following a fixed menu blindly.",
+      },
+      {
+        type: "heading",
+        text: "What IV Drips Can Support",
+      },
+      {
+        type: "list",
+        items: [
+          "<strong>Antioxidant & Skin Luminosity Support:</strong> Formulations combining Vitamin C, glutathione, and alpha-lipoic acid complement topical sun protection and dermatologist pigmentation plans.",
+          "<strong>Hydration & Recovery:</strong> Balanced electrolytes and B-complex vitamins help restore fluid balance quickly after travel fatigue or demanding schedules.",
+          "<strong>Supportive Hair & Wellness Micronutrients:</strong> Adjunctive micronutrients support recovery alongside primary dermatological or trichological treatments.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Safety Standards & Realistic Expectations",
+      },
+      {
+        type: "paragraph",
+        text: "Sessions typically take 30–45 minutes in a supervised clinical setting using single-use sterile cannulas and pharmaceutical-grade solutions. IV drips are not a replacement for balanced meals, adequate sleep, or targeted treatment of underlying medical conditions—and we always advise skipping non-clinical pop-up drip setups that lack physician supervision.",
       },
     ],
   },

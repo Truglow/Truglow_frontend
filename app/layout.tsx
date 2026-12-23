@@ -28,21 +28,24 @@ export const metadata = {
     telephone: false,
   },
   metadataBase: new URL('https://truglowclinic.com'),
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     title: "Tru Glow Hair & Skin Clinic | Best Dermatology & Aesthetic Treatments",
     description: "Expert hair transplant, skin treatments, laser procedures & plastic surgery in Hyderabad. Advanced dermatology solutions for all your aesthetic needs.",
-    url: 'https://truglowclinic.com',
     siteName: 'Tru Glow Clinic',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: '/hero-slide-1.webp',
+        alt: 'Tru Glow Hair & Skin Clinic',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: "Tru Glow Hair & Skin Clinic",
     description: "Expert Hair, Skin, Laser & Plastic Surgery Treatments in Hyderabad",
+    images: ['/hero-slide-1.webp'],
   },
   robots: {
     index: true,

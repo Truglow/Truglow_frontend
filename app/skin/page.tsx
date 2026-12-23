@@ -4,18 +4,28 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { serviceCategories } from "@/lib/services-data"
 import Image from "next/image"
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/json-ld"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
     title: "Advanced Skin Treatments & Dermatology | Tru Glow Clinic Hyderabad",
     description: "Expert skin treatments at Tru Glow Clinic. Medifacials, acne scar reduction, pigmentation correction, anti-aging, and skin rejuvenation in Hyderabad.",
     keywords: "skin treatment Hyderabad, dermatologist Hyderabad, medifacial Hyderabad, acne treatment Hyderabad, acne scar treatment, pigmentation treatment Hyderabad, chemical peel Hyderabad, skin whitening treatment, skin rejuvenation Hyderabad, anti-aging treatment Hyderabad, dark spots removal, melasma treatment Hyderabad, skin glow treatment, hydrafacial Hyderabad, microdermabrasion Hyderabad, best skin clinic Manikonda, best skin clinic HITEC City",
-}
+    path: "/skin",
+    ogImage: "/skin-hero.webp",
+})
 
 export default function SkinPage() {
     const skinServices = serviceCategories.skin
 
     return (
         <div className="min-h-screen bg-gray-50">
+            <JsonLd
+                data={buildBreadcrumbSchema([
+                    { name: "Home", path: "/" },
+                    { name: "Skin Treatments", path: "/skin" },
+                ])}
+            />
             {/* Hero Section */}
             <div className="relative bg-amber-900 text-white py-24 overflow-hidden">
                 <div className="absolute inset-0 opacity-20">

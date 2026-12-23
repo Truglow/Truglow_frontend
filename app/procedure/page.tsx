@@ -15,6 +15,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { buildBreadcrumbSchema } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/json-ld"
 
 type ServiceDetails = {
   treatments: string[]
@@ -876,6 +878,12 @@ function ProcedureContent() {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Our Services", path: "/procedure" },
+        ])}
+      />
       {/* Hero Section */}
       <div className="relative bg-amber-900 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-30">

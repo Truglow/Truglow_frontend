@@ -4,18 +4,28 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { serviceCategories } from "@/lib/services-data"
 import Image from "next/image"
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/json-ld"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
     title: "Advanced Laser Hair Removal & Scar Treatment | Tru Glow Clinic Hyderabad",
     description: "Experience permanent hair reduction with full body laser hair removal at Tru Glow Clinic. Targeted laser treatments for face and body in Hyderabad.",
     keywords: "laser hair removal Hyderabad, full body laser hair removal, laser hair removal cost Hyderabad, permanent hair removal Hyderabad, diode laser hair removal, laser treatment face, laser scar treatment Hyderabad, laser skin resurfacing, laser tattoo removal Hyderabad, laser pigmentation treatment, best laser clinic Hyderabad, laser clinic Manikonda, laser clinic HITEC City, painless laser hair removal, underarm laser hair removal Hyderabad",
-}
+    path: "/laser",
+    ogImage: "/laser-hero.webp",
+})
 
 export default function LaserPage() {
     const laserServices = serviceCategories.laser
 
     return (
         <div className="min-h-screen bg-gray-50">
+            <JsonLd
+                data={buildBreadcrumbSchema([
+                    { name: "Home", path: "/" },
+                    { name: "Laser Treatments", path: "/laser" },
+                ])}
+            />
             {/* Hero Section */}
             <div className="relative bg-amber-900 text-white py-24 overflow-hidden">
                 <div className="absolute inset-0 opacity-20">
