@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo, Suspense } from "react"
+import { useState, useEffect, Suspense } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
@@ -55,14 +55,32 @@ type ServicesByCategory = {
   laser: Service[]
 }
 
-// Component that uses search params
-function ProcedureContent() {
+type ProcedureTabKey = "skin" | "hair" | "plastic" | "laser"
+
+function ProcedureTabSync({
+  onTabChange,
+}: {
+  onTabChange: (tab: ProcedureTabKey) => void
+}) {
   const params = useSearchParams()
-  const defaultTab = useMemo(() => {
+
+  useEffect(() => {
     const tabParam = params?.get("tab")
-    const allowed = ["skin", "hair", "plastic", "laser"] as const
-    return allowed.includes(tabParam as any) ? (tabParam as (typeof allowed)[number]) : "skin"
-  }, [params])
+    if (
+      tabParam === "skin" ||
+      tabParam === "hair" ||
+      tabParam === "plastic" ||
+      tabParam === "laser"
+    ) {
+      onTabChange(tabParam)
+    }
+  }, [params, onTabChange])
+
+  return null
+}
+
+function ProcedureContent() {
+  const [activeTab, setActiveTab] = useState<ProcedureTabKey>("skin")
 
   const steps = [
     {
@@ -878,6 +896,9 @@ function ProcedureContent() {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <Suspense fallback={null}>
+        <ProcedureTabSync onTabChange={setActiveTab} />
+      </Suspense>
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -908,7 +929,11 @@ function ProcedureContent() {
       {/* Services Section */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <Tabs defaultValue={defaultTab} className="max-w-6xl mx-auto">
+          <Tabs
+            value={activeTab}
+            onValueChange={(value) => setActiveTab(value as ProcedureTabKey)}
+            className="max-w-6xl mx-auto"
+          >
             <TabsList className="bg-white shadow-md p-1 grid w-full grid-cols-2 sm:grid-cols-4 mb-8 gap-1 h-auto">
               <TabsTrigger value="skin" className="text-xs sm:text-sm px-2 py-1.5 sm:px-3 sm:py-2 whitespace-normal sm:whitespace-nowrap data-[state=active]:bg-amber-600 data-[state=active]:text-white transition-all">✨ Skin</TabsTrigger>
               <TabsTrigger value="hair" className="text-xs sm:text-sm px-2 py-1.5 sm:px-3 sm:py-2 whitespace-normal sm:whitespace-nowrap data-[state=active]:bg-amber-600 data-[state=active]:text-white transition-all">💇 Hair</TabsTrigger>
@@ -916,7 +941,7 @@ function ProcedureContent() {
               <TabsTrigger value="laser" className="text-xs sm:text-sm px-2 py-1.5 sm:px-3 sm:py-2 whitespace-normal sm:whitespace-nowrap data-[state=active]:bg-amber-600 data-[state=active]:text-white transition-all">⚡ Laser</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="skin">
+            <TabsContent value="skin" forceMount className="data-[state=inactive]:hidden">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {services.skin.map((service, index) => (
                   <div
@@ -953,9 +978,14 @@ function ProcedureContent() {
                   </div>
                 ))}
               </div>
+              <div className="mt-8 text-center">
+                <Link href="/skin" className="text-sm font-semibold text-amber-700 hover:text-amber-800 underline underline-offset-4">
+                  Explore Dedicated Skin Treatments Page →
+                </Link>
+              </div>
             </TabsContent>
 
-            <TabsContent value="hair">
+            <TabsContent value="hair" forceMount className="data-[state=inactive]:hidden">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {services.hair.map((service, index) => (
                   <div
@@ -992,9 +1022,14 @@ function ProcedureContent() {
                   </div>
                 ))}
               </div>
+              <div className="mt-8 text-center">
+                <Link href="/hair" className="text-sm font-semibold text-amber-700 hover:text-amber-800 underline underline-offset-4">
+                  Explore Dedicated Hair Treatments Page →
+                </Link>
+              </div>
             </TabsContent>
 
-            <TabsContent value="plastic">
+            <TabsContent value="plastic" forceMount className="data-[state=inactive]:hidden">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {services.plastic.map((service, index) => (
                   <div
@@ -1031,9 +1066,14 @@ function ProcedureContent() {
                   </div>
                 ))}
               </div>
+              <div className="mt-8 text-center">
+                <Link href="/plastic" className="text-sm font-semibold text-amber-700 hover:text-amber-800 underline underline-offset-4">
+                  Explore Dedicated Plastic Surgery Page →
+                </Link>
+              </div>
             </TabsContent>
 
-            <TabsContent value="laser">
+            <TabsContent value="laser" forceMount className="data-[state=inactive]:hidden">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {services.laser.map((service, index) => (
                   <div
@@ -1069,6 +1109,11 @@ function ProcedureContent() {
                     </div>
                   </div>
                 ))}
+              </div>
+              <div className="mt-8 text-center">
+                <Link href="/laser" className="text-sm font-semibold text-amber-700 hover:text-amber-800 underline underline-offset-4">
+                  Explore Dedicated Laser Treatments Page →
+                </Link>
               </div>
             </TabsContent>
           </Tabs>
@@ -1272,32 +1317,6 @@ function ProcedureContent() {
   )
 }
 
-// Main page component with Suspense boundary
 export default function ProcedurePage() {
-  return (
-    <Suspense fallback={
-      <div className="flex flex-col min-h-screen">
-        <div className="relative bg-amber-900 text-white overflow-hidden">
-          <div className="absolute inset-0 opacity-30">
-            <Image
-              src="/procedure-hero-bg.webp"
-              alt="Services Hero"
-              fill
-              className="object-cover"
-            />
-          </div>
-          {/* Dark overlay for better text visibility */}
-          <div className="absolute inset-0 bg-gradient-to-b from-amber-900/30 via-amber-900/20 to-amber-900/30"></div>
-          <div className="container mx-auto px-4 py-20 relative z-10 text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]">Our Services</h1>
-            <p className="text-xl md:text-2xl text-amber-50 max-w-3xl mx-auto drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-              Loading...
-            </p>
-          </div>
-        </div>
-      </div>
-    }>
-      <ProcedureContent />
-    </Suspense>
-  )
-} 
+  return <ProcedureContent />
+}

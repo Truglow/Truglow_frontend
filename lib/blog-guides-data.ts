@@ -113,7 +113,11 @@ export const blogGuides: BlogGuideItem[] = [
     bodyParagraphs: [
       "Note: Full supplied text for Guide 5 was not attached in the prompt payload. Explore our dermatologist-authored skin articles below or view our Skin Treatments page.",
     ],
-    relatedSlugs: ["hydrafacial-vs-medifacial", "chemical-peels-hyperpigmentation-acne"],
+    relatedSlugs: [
+      "hydrafacial-vs-medifacial",
+      "chemical-peels-hyperpigmentation-acne",
+      "glutathione",
+    ],
     bookingHref: "/appointment?category=skin",
     bookingLabel: "Book a Manikonda skin consultation →",
   },
@@ -145,7 +149,12 @@ export const blogGuides: BlogGuideItem[] = [
     bodyParagraphs: [
       "Note: Full supplied text for Guide 7 was not attached in the prompt payload. Meet our specialists on the Our Doctors page or review our full range of procedures.",
     ],
-    relatedSlugs: ["fue-dhi", "laser-hair-removal-indian-skin", "acne-scars"],
+    relatedSlugs: [
+      "fue-dhi",
+      "laser-hair-removal-indian-skin",
+      "acne-scars",
+      "iv-drip-therapy-clinical-guide",
+    ],
     bookingHref: "/appointment",
     bookingLabel: "Book a multi-specialty consultation →",
   },
@@ -177,7 +186,11 @@ export const blogGuides: BlogGuideItem[] = [
     bodyParagraphs: [
       "Note: Full supplied text for Guide 9 was not attached in the prompt payload. Read our evidence-based guides on preventative Botox and facial balancing below.",
     ],
-    relatedSlugs: ["botox-30", "dermal-fillers-facial-balancing"],
+    relatedSlugs: [
+      "botox-30",
+      "dermal-fillers-facial-balancing",
+      "hifu-rf-skin-tightening",
+    ],
     bookingHref: "/appointment?category=plastic&service=Botox%20%26%20Fillers",
     bookingLabel: "Book a Botox & injectables consultation →",
   },

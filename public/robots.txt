@@ -5,6 +5,27 @@ Disallow: /dashboard
 Disallow: /dashboard/
 Disallow: /api/
 
+User-agent: Googlebot
+Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /api/
+
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /login
@@ -12,5 +33,47 @@ Disallow: /dashboard
 Disallow: /dashboard/
 Disallow: /api/
 
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /api/
+
 # Sitemaps
-Sitemap: https://truglowclinic.com/sitemap.xml
+Sitemap: https://truglow.co.in/sitemap.xml

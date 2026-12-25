@@ -14,11 +14,12 @@ const inter = Inter({
 
 import { AuthProvider } from "@/context/auth-context"
 import { SiteShell } from "@/components/layout/site-shell"
+import { SITE_URL } from "@/lib/seo"
 
 export const metadata = {
-  title: "Tru Glow Hair & Skin Clinic | Best Dermatology, Hair Transplant & Aesthetic Treatments in Hyderabad",
-  description: "Tru Glow Clinic offers expert hair transplant (FUE/DHI), advanced skin treatments, laser hair removal, plastic surgery, and IV drip therapy in Hyderabad. Book your consultation today!",
-  keywords: "Tru Glow Clinic, TruGlow, best skin clinic Hyderabad, best hair clinic Hyderabad, dermatologist Hyderabad, hair transplant Hyderabad, FUE hair transplant, DHI hair transplant, sapphire hair transplant, laser hair removal Hyderabad, plastic surgery Hyderabad, cosmetic surgery Hyderabad, IV drip therapy Hyderabad, PRP therapy Hyderabad, botox Hyderabad, fillers Hyderabad, anti-aging treatment Hyderabad, acne treatment Hyderabad, skin clinic Manikonda, skin clinic HITEC City, hair clinic Manikonda, hair clinic HITEC City, dermatologist Manikonda, dermatologist HITEC City, Dr Pranay Reddy dermatologist, Dr Vijay Bhattipolu plastic surgeon, Dr Vyshali Reddy dermatologist, Dr Anusha Vadlapatla maxillofacial surgeon, hair loss treatment Hyderabad, hair fall treatment, skin rejuvenation, medifacial Hyderabad, chemical peel Hyderabad, rhinoplasty Hyderabad, tummy tuck Hyderabad, body contouring Hyderabad, best dermatology clinic Telangana, advanced skin care Hyderabad, hair restoration Hyderabad",
+  title: "Tru Glow Clinic Hyderabad | Dermatology & Hair Transplant",
+  description: "Tru Glow Hair & Skin Clinic in Manikonda & HITEC City, Hyderabad. Dermatology, FUE/DHI hair transplant, laser care, and cosmetic surgery consultations.",
+  keywords: "Tru Glow Clinic, dermatology clinic Hyderabad, hair transplant Hyderabad, FUE DHI hair transplant, laser hair removal Hyderabad, cosmetic surgery Manikonda, skin clinic HITEC City",
   authors: [{ name: "Tru Glow Clinic" }],
   creator: "Tru Glow Clinic",
   publisher: "Tru Glow Clinic",
@@ -27,7 +28,7 @@ export const metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://truglowclinic.com'),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     title: "Tru Glow Hair & Skin Clinic | Best Dermatology & Aesthetic Treatments",
     description: "Expert hair transplant, skin treatments, laser procedures & plastic surgery in Hyderabad. Advanced dermatology solutions for all your aesthetic needs.",

@@ -5,19 +5,33 @@ import WhyChooseUs from "@/components/home/why-choose-us"
 import Testimonials from "@/components/home/testimonials"
 import ContactCta from "@/components/home/contact-cta"
 import Statistics from "@/components/home/statistics"
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
+import {
+  buildBreadcrumbSchema,
+  buildMedicalClinicsSchema,
+  buildOrganizationSchema,
+  buildPageMetadata,
+  buildWebSiteSchema,
+} from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Tru Glow Hair & Skin Clinic | Best Dermatology, Hair Transplant & Aesthetic Treatments in Hyderabad",
-  description: "Tru Glow Clinic offers expert hair transplant (FUE/DHI), advanced skin treatments, laser hair removal, plastic surgery, and IV drip therapy in Hyderabad. Book your consultation today!",
+  title: "Tru Glow Clinic Hyderabad | Dermatology & Hair Transplant",
+  description:
+    "Tru Glow Hair & Skin Clinic in Manikonda & HITEC City, Hyderabad. Dermatology, FUE/DHI hair transplant, laser care, and cosmetic surgery consultations.",
   path: "/",
   ogImage: "/hero-slide-1.webp",
 })
 
 export default function HomePage() {
+  const clinicSchemas = buildMedicalClinicsSchema()
+
   return (
-    <main>
+    <div>
+      <JsonLd data={buildWebSiteSchema()} />
+      <JsonLd data={buildOrganizationSchema()} />
+      {clinicSchemas.map((clinic) => (
+        <JsonLd key={clinic["@id"]} data={clinic} />
+      ))}
       <JsonLd data={buildBreadcrumbSchema([{ name: "Home", path: "/" }])} />
       <Hero />
       <Services />
@@ -25,6 +39,6 @@ export default function HomePage() {
       <Testimonials />
       <Statistics />
       <ContactCta />
-    </main>
+    </div>
   )
 }

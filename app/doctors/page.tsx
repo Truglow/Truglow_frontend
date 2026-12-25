@@ -17,7 +17,12 @@ import {
   doctors,
   doctorsOrderedForDirectory,
 } from "@/lib/doctors-data"
-import { buildBreadcrumbSchema, buildPageMetadata, SITE_URL } from "@/lib/seo"
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildPhysicianSchema,
+  SITE_URL,
+} from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
 import { DoctorNavPills } from "@/components/doctors/doctor-nav-pills"
 
@@ -29,12 +34,11 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = buildPageMetadata({
-  title:
-    "Our Doctors | Dermatologists & Plastic Surgeons at Tru Glow Clinic Hyderabad",
+  title: "Our Doctors | Tru Glow Clinic Hyderabad",
   description:
-    "Meet Tru Glow Clinic's medical specialists in Hyderabad: Dr. Vijay Bhattipolu, Dr. Pranay Reddy, Dr. Vyshali Reddy, and Dr. Anusha Vadlapatla across Manikonda & HITEC City.",
+    "Meet Tru Glow Clinic specialists in Hyderabad: Dr. Vijay Bhattipolu, Dr. Pranay Reddy, Dr. Vyshali Reddy, and Dr. Anusha Vadlapatla.",
   keywords:
-    "Tru Glow doctors, Dr Vijay Bhattipolu, Dr Pranay Reddy, Dr Vyshali Reddy, Dr Anusha Vadlapatla, dermatologist Hyderabad, plastic surgeon Hyderabad, hair transplant surgeon Hyderabad, maxillofacial surgeon Hyderabad, skin specialist Manikonda, dermatologist HITEC City",
+    "Tru Glow doctors, Dr Vijay Bhattipolu, Dr Pranay Reddy, Dr Vyshali Reddy, Dr Anusha Vadlapatla, dermatologist Hyderabad, plastic surgeon Hyderabad, hair transplant surgeon Hyderabad, maxillofacial surgeon Hyderabad",
   path: "/doctors",
   ogImage: "/doctor-vijay.webp",
 })
@@ -107,19 +111,7 @@ export default function DoctorsPage() {
     itemListElement: doctorsOrderedForDirectory.map((doctor, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      item: {
-        "@type": "Physician",
-        name: doctor.name,
-        image: `${SITE_URL}${doctor.image}`,
-        jobTitle: doctor.specialization,
-        description: doctor.description,
-        url: `${SITE_URL}/doctors#${doctor.slug}`,
-        worksFor: {
-          "@type": "MedicalClinic",
-          name: "Tru Glow Hair & Skin Clinic",
-          url: SITE_URL,
-        },
-      },
+      item: buildPhysicianSchema(doctor),
     })),
   }
 

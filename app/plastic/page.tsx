@@ -8,7 +8,7 @@ import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
 
 export const metadata: Metadata = buildPageMetadata({
-    title: "Expert Plastic & Cosmetic Surgery | Tru Glow Clinic Hyderabad",
+    title: "Plastic & Cosmetic Surgery | Tru Glow Hyderabad",
     description: "Transform your appearance with expert plastic surgery at Tru Glow Clinic. Botox, fillers, rhinoplasty, and body contouring procedures in Hyderabad.",
     keywords: "plastic surgery Hyderabad, cosmetic surgery Hyderabad, botox Hyderabad, botox cost Hyderabad, dermal fillers Hyderabad, lip fillers Hyderabad, rhinoplasty Hyderabad, nose job Hyderabad, tummy tuck Hyderabad, liposuction Hyderabad, body contouring Hyderabad, facelift Hyderabad, eyelid surgery Hyderabad, chin correction surgery, breast surgery Hyderabad, anti-wrinkle treatment Hyderabad, best plastic surgeon Hyderabad, cosmetic surgeon Manikonda, cosmetic surgeon HITEC City",
     path: "/plastic",

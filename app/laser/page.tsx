@@ -8,8 +8,8 @@ import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
 
 export const metadata: Metadata = buildPageMetadata({
-    title: "Advanced Laser Hair Removal & Scar Treatment | Tru Glow Clinic Hyderabad",
-    description: "Experience permanent hair reduction with full body laser hair removal at Tru Glow Clinic. Targeted laser treatments for face and body in Hyderabad.",
+    title: "Laser Hair Removal & Scar Care | Tru Glow Hyderabad",
+    description: "Targeted and full body laser hair reduction and scar treatments at Tru Glow Clinic in Manikonda & HITEC City, Hyderabad.",
     keywords: "laser hair removal Hyderabad, full body laser hair removal, laser hair removal cost Hyderabad, permanent hair removal Hyderabad, diode laser hair removal, laser treatment face, laser scar treatment Hyderabad, laser skin resurfacing, laser tattoo removal Hyderabad, laser pigmentation treatment, best laser clinic Hyderabad, laser clinic Manikonda, laser clinic HITEC City, painless laser hair removal, underarm laser hair removal Hyderabad",
     path: "/laser",
     ogImage: "/laser-hero.webp",

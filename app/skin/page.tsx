@@ -8,7 +8,7 @@ import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
 
 export const metadata: Metadata = buildPageMetadata({
-    title: "Advanced Skin Treatments & Dermatology | Tru Glow Clinic Hyderabad",
+    title: "Skin Treatments & Dermatology | Tru Glow Hyderabad",
     description: "Expert skin treatments at Tru Glow Clinic. Medifacials, acne scar reduction, pigmentation correction, anti-aging, and skin rejuvenation in Hyderabad.",
     keywords: "skin treatment Hyderabad, dermatologist Hyderabad, medifacial Hyderabad, acne treatment Hyderabad, acne scar treatment, pigmentation treatment Hyderabad, chemical peel Hyderabad, skin whitening treatment, skin rejuvenation Hyderabad, anti-aging treatment Hyderabad, dark spots removal, melasma treatment Hyderabad, skin glow treatment, hydrafacial Hyderabad, microdermabrasion Hyderabad, best skin clinic Manikonda, best skin clinic HITEC City",
     path: "/skin",

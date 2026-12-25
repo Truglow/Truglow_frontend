@@ -8,7 +8,7 @@ import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
 
 export const metadata: Metadata = buildPageMetadata({
-    title: "Best Hair Transplant & Restoration | Tru Glow Clinic Hyderabad",
+    title: "Hair Transplant & Restoration | Tru Glow Hyderabad",
     description: "Expert hair restoration at Tru Glow Clinic. FUE, DHI, and Sapphire hair transplants, hair loss treatments, and PRP therapy in Hyderabad.",
     keywords: "hair transplant Hyderabad, FUE hair transplant cost, DHI hair transplant Hyderabad, sapphire hair transplant, hair loss treatment Hyderabad, PRP therapy hair, hair fall solution Hyderabad, best hair transplant clinic Hyderabad, hair restoration Manikonda, hair restoration HITEC City, GFC therapy hair, scalp micropigmentation Hyderabad, alopecia treatment Hyderabad, baldness treatment Hyderabad, hair regrowth treatment, affordable hair transplant Hyderabad",
     path: "/hair",

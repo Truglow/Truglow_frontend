@@ -3,20 +3,32 @@ import ContactHero from "@/components/contact/contact-hero"
 import ContactForm from "@/components/contact/contact-form"
 import ContactInfo from "@/components/contact/contact-info"
 import ContactMap from "@/components/contact/contact-map"
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
+import {
+  buildBreadcrumbSchema,
+  buildMedicalClinicsSchema,
+  buildOrganizationSchema,
+  buildPageMetadata,
+} from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Tru Glow Clinic | Best Dermatologist in Manikonda & HITEC City, Hyderabad",
-  description: "Get in touch with Tru Glow Clinic in Manikonda and HITEC City, Hyderabad. Book consultations for hair transplant, skin treatments, and cosmetic surgery. Reach us at +91 7799427273.",
-  keywords: "contact Tru Glow Clinic, Tru Glow Clinic Manikonda, Tru Glow Clinic HITEC City, dermatologist near me Hyderabad, skin clinic near me Manikonda, hair clinic near me HITEC City, book appointment dermatologist Hyderabad, Tru Glow phone number, Tru Glow Clinic address, Alkapur Township clinic, SMR Vinay Technopolis clinic, Kothaguda skin clinic",
+  title: "Contact Tru Glow Clinic | Manikonda & HITEC City, Hyderabad",
+  description:
+    "Contact Tru Glow Clinic in Manikonda and HITEC City, Hyderabad for hair transplant, dermatology, laser, and cosmetic surgery consultations. Call +91 7799427273.",
+  keywords: "contact Tru Glow Clinic, Tru Glow Clinic Manikonda, Tru Glow Clinic HITEC City, dermatologist near me Hyderabad, Alkapur Township clinic, SMR Vinay Technopolis clinic",
   path: "/contact",
   ogImage: "/contact-hero-bg.webp",
 })
 
 export default function ContactPage() {
+  const clinicSchemas = buildMedicalClinicsSchema()
+
   return (
     <div className="flex flex-col min-h-screen">
+      <JsonLd data={buildOrganizationSchema()} />
+      {clinicSchemas.map((clinic) => (
+        <JsonLd key={clinic["@id"]} data={clinic} />
+      ))}
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
