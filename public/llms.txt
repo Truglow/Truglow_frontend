@@ -1,0 +1,50 @@
+# Tru Glow Hair & Skin Clinic
+
+> Dermatology, hair restoration, laser treatments, and plastic and reconstructive surgery clinic in Hyderabad, Telangana, India, operating across Manikonda and HITEC City.
+
+## Core Pages
+
+- [Home](https://truglow.co.in): Clinic overview, treatment categories, patient experience, and consultation booking.
+- [Our Doctors](https://truglow.co.in/doctors): Medical specialists at Tru Glow including qualifications and concern guide.
+- [Our Services & Procedures](https://truglow.co.in/procedure): Overview of Skin, Hair, Plastic Surgery, and Laser procedures.
+- [About Tru Glow](https://truglow.co.in/about): Clinic mission, vision, doctors, and facility overview.
+- [Tru Glow Journal / Blogs](https://truglow.co.in/blog): Patient education guides and dermatologist-authored articles.
+- [Frequently Asked Questions](https://truglow.co.in/faq): Answers covering consultations, hair restoration, hair transplant, skin care, and laser hair removal.
+- [Patient Gallery](https://truglow.co.in/gallery): Clinical facility photographs and procedure result gallery.
+- [Contact Us](https://truglow.co.in/contact): Clinic addresses, maps, phone numbers, and WhatsApp enquiry form.
+- [Book Appointment](https://truglow.co.in/appointment): Online consultation scheduling for Manikonda and HITEC City clinics.
+- [Terms & Conditions](https://truglow.co.in/terms): Clinic package terms and patient booking disclosures.
+
+## Treatment Categories
+
+- [Skin Treatments](https://truglow.co.in/skin): Anti-ageing, acne and scar revision, pigmentation correction, chemical peels, Hydrafacial, Medifacial, and skin rejuvenation.
+- [Hair Treatments & Transplant](https://truglow.co.in/hair): Hair loss evaluation, PRP therapy, GFC, Exosome therapy, FUE/DHI/Sapphire hair transplantation, and scalp care.
+- [Laser Treatments](https://truglow.co.in/laser): Full body and targeted diode/Nd:YAG laser hair reduction and laser scar reduction.
+- [Plastic & Cosmetic Surgery](https://truglow.co.in/plastic): Botox and fillers, rhinoplasty, facial contouring, scar revision, gynecomastia correction, and breast surgery.
+
+## Medical Specialists
+
+- [Dr. Vijay Bhattipolu](https://truglow.co.in/doctors#dr-vijay-bhattipolu): Plastic & Cosmetic Surgeon — MBBS, DNB (General Surgery), MCh (Plastic & Cosmetic Surgery), Fellowship in Aesthetic Surgery (Vienna, Austria).
+- [Dr. Pranay Reddy](https://truglow.co.in/doctors#dr-pranay-reddy): Dermatologist & Hair Transplant Surgeon — MBBS, MD (Dermatology, Venereology and Leprosy); languages: English, Telugu, Hindi, Kannada.
+- [Dr. Vyshali Reddy](https://truglow.co.in/doctors#dr-vyshali-reddy): Consultant Dermatologist — MD DVL.
+- [Dr. Anusha Vadlapatla](https://truglow.co.in/doctors#dr-anusha-vadlapatla): Maxillofacial Surgeon — MDS (Oral & Maxillofacial Surgery).
+
+## Selected Educational Articles
+
+- [FUE vs DHI Hair Transplant](https://truglow.co.in/blog/fue-dhi)
+- [Why You're Losing Hair: 7 Common Causes in India](https://truglow.co.in/blog/hair-loss-causes)
+- [Sapphire FUE Hair Transplant](https://truglow.co.in/blog/sapphire-fue-hair-transplant)
+- [GFC vs PRP for Hair Loss](https://truglow.co.in/blog/gfc-vs-prp-hair-loss)
+- [Hair Transplant Recovery Timeline](https://truglow.co.in/blog/transplant-recovery)
+- [How to Treat Acne Scars Permanently](https://truglow.co.in/blog/acne-scars)
+- [Treating Melasma Safely in Indian Skin](https://truglow.co.in/blog/melasma)
+- [Laser Hair Removal for Indian Skin](https://truglow.co.in/blog/laser-hair-removal-indian-skin)
+- [Rhinoplasty Guide](https://truglow.co.in/blog/rhinoplasty-guide)
+- [Gynecomastia Surgery Guide](https://truglow.co.in/blog/gynecomastia-surgery-guide)
+
+## Clinic Locations & Contact
+
+- **Manikonda Branch**: Tru Glow, Alkapur Township, Manikonda, Hyderabad, Telangana 500075
+- **HITEC City Branch**: Tru Glow, 1st Floor, SMR Vinay Technopolis, beside Google Office, Kothaguda, HITEC City, Hyderabad, Telangana 500084
+- **Phone**: +91 7799427273 / +91 7799127273
+- **Email**: truglowcs@gmail.com

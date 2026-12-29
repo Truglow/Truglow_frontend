@@ -1,14 +1,23 @@
 import type { Metadata } from "next"
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/json-ld"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms & Conditions | Tru Glow Clinic Hyderabad",
   description: "Read the clinical treatment guidelines, refund policies, package validity terms, and booking conditions at Tru Glow Hair & Skin Clinic.",
   keywords: "Tru Glow terms, package validity, clinical guidelines, refund policy, clinic regulations Hyderabad",
-}
+  path: "/terms",
+})
 
 export default function TermsPage() {
   return (
     <div className="min-h-screen bg-gray-50 py-12">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Terms & Conditions", path: "/terms" },
+        ])}
+      />
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-8 md:p-12">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">Terms & Conditions</h1>

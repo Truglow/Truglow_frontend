@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, Suspense, type ChangeEvent } from "react"
+import { useState, useEffect, useCallback, Suspense, type ChangeEvent } from "react"
 import { useSearchParams } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
@@ -11,6 +11,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import type { ServiceCategoryKey } from "@/lib/services-data"
 import { serviceCategoryOptions, serviceTitlesByCategory } from "@/lib/services-data"
+import { buildBreadcrumbSchema } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/json-ld"
 
 type AppointmentFormData = {
   name: string
@@ -22,6 +24,25 @@ type AppointmentFormData = {
   date: string
   time: string
   message: string
+}
+
+function AppointmentQueryPrefill({
+  onPrefill,
+}: {
+  onPrefill: (category: ServiceCategoryKey, service: string) => void
+}) {
+  const searchParams = useSearchParams()
+
+  useEffect(() => {
+    const category = searchParams.get("category") as ServiceCategoryKey | null
+    const service = searchParams.get("service")
+
+    if (category && service) {
+      onPrefill(category, service)
+    }
+  }, [searchParams, onPrefill])
+
+  return null
 }
 
 // Appointment Form Component
@@ -43,23 +64,16 @@ function AppointmentForm() {
   const [successMessage, setSuccessMessage] = useState<string>("")
   const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({})
 
-  // Router for URL parameters
-  const searchParams = useSearchParams()
-
-  // Auto-fill form from URL parameters
-  useEffect(() => {
-    const category = searchParams.get("category") as ServiceCategoryKey | null
-    const service = searchParams.get("service")
-
-    if (category && service) {
-      console.log('Auto-filling form with:', { category, service })
+  const handleQueryPrefill = useCallback(
+    (category: ServiceCategoryKey, service: string) => {
       setFormData((prev) => ({
         ...prev,
         serviceCategory: category,
-        service: service,
+        service,
       }))
-    }
-  }, [searchParams])
+    },
+    []
+  )
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = event.target
@@ -266,6 +280,9 @@ function AppointmentForm() {
 
   return (
     <div className="min-h-screen bg-gray-50 py-12">
+      <Suspense fallback={null}>
+        <AppointmentQueryPrefill onPrefill={handleQueryPrefill} />
+      </Suspense>
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
@@ -707,11 +724,16 @@ function AppointmentForm() {
   )
 }
 
-// Wrap in Suspense for useSearchParams
 export default function AppointmentPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+    <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Book Appointment", path: "/appointment" },
+        ])}
+      />
       <AppointmentForm />
-    </Suspense>
+    </>
   )
 }

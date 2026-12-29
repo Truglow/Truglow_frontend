@@ -40,6 +40,7 @@ export default function ContactMap() {
       <div className="h-64 bg-gray-200 rounded-lg overflow-hidden relative shadow-inner">
         <iframe
           src={maps[activeBranch]}
+          title={activeBranch === "manikonda" ? "Tru Glow Clinic Manikonda Location Map" : "Tru Glow Clinic HITEC City Location Map"}
           width="100%"
           height="100%"
           style={{ border: 0 }}

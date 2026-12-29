@@ -40,10 +40,29 @@ const nextConfig = {
       })
     }
 
+    const noIndexHeaders = [
+      {
+        key: 'X-Robots-Tag',
+        value: 'noindex, nofollow',
+      },
+    ]
+
     return [
       {
         source: '/(.*)',
         headers: securityHeaders,
+      },
+      {
+        source: '/login',
+        headers: noIndexHeaders,
+      },
+      {
+        source: '/dashboard/:path*',
+        headers: noIndexHeaders,
+      },
+      {
+        source: '/api/:path*',
+        headers: noIndexHeaders,
       },
     ]
   },

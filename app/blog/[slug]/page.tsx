@@ -1,9 +1,11 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { Calendar, Clock, ChevronLeft, User, Phone, CheckCircle } from "lucide-react"
+import { Calendar, Clock, ChevronLeft, Phone, CheckCircle, ArrowRight } from "lucide-react"
 import { blogPosts } from "@/lib/blogs-data"
 import { Button } from "@/components/ui/button"
 import type { Metadata } from "next"
+import { buildBlogPostingSchema, buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/json-ld"
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -24,14 +26,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) {
     return {
       title: "Article Not Found | Tru Glow Clinic",
+      robots: {
+        index: false,
+        follow: false,
+      },
     }
   }
 
-  return {
+  return buildPageMetadata({
     title: `${post.title} | Tru Glow Clinic Hyderabad`,
     description: post.excerpt,
     keywords: `${post.categoryLabel}, Tru Glow Hyderabad, dermatologist, cosmetic clinic, hair transplant, skin treatment, ${post.author}`,
-  }
+    path: `/blog/${post.slug}`,
+    ogImage: post.image,
+    ogType: "article",
+    publishedTime: post.isoDate || "2024-06-15",
+    authors: [post.author],
+  })
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
@@ -42,8 +53,21 @@ export default async function BlogPostPage({ params }: PageProps) {
     notFound()
   }
 
+  const relatedPosts = blogPosts
+    .filter((p) => p.slug !== post.slug && p.category === post.category)
+    .slice(0, 3)
+
+  const blogPostingSchema = buildBlogPostingSchema(post)
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Blogs", path: "/blog" },
+    { name: post.title, path: `/blog/${post.slug}` },
+  ])
+
   return (
     <article className="min-h-screen bg-gray-50/50 pb-20">
+      <JsonLd data={blogPostingSchema} />
+      <JsonLd data={breadcrumbSchema} />
       {/* Blog Article Hero */}
       <div className="relative bg-amber-900 text-white overflow-hidden py-16 md:py-24">
         <div className="absolute inset-0 bg-gradient-to-b from-amber-950/90 via-amber-900/85 to-amber-950/90"></div>
@@ -182,14 +206,59 @@ export default async function BlogPostPage({ params }: PageProps) {
                 <div>
                   <h5 className="font-bold text-gray-900 text-sm">{post.author}</h5>
                   <p className="text-xs text-gray-500 mb-2">{post.authorRole}</p>
-                  <p className="text-xs text-gray-600 leading-relaxed">
+                  <p className="text-xs text-gray-600 leading-relaxed mb-3">
                     This article has been medically reviewed for accurate details of clinical procedures, recovery expectations, and safety guidelines.
                   </p>
+                  <Link
+                    href="/doctors"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 hover:text-amber-800 hover:underline"
+                  >
+                    View Our Doctors <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Related Articles Navigation */}
+        {relatedPosts.length > 0 && (
+          <div className="max-w-6xl mx-auto mt-14 pt-10 border-t border-gray-200">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-2xl font-bold text-gray-900">Related Articles</h2>
+              <Link
+                href="/blog"
+                className="text-sm font-semibold text-amber-700 hover:text-amber-800 inline-flex items-center gap-1"
+              >
+                All Articles <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {relatedPosts.map((related) => (
+                <Link
+                  key={related.slug}
+                  href={`/blog/${related.slug}`}
+                  className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 hover:shadow-md hover:border-amber-200 transition-all flex flex-col justify-between group"
+                >
+                  <div>
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-1 rounded mb-3">
+                      {related.categoryLabel}
+                    </span>
+                    <h3 className="font-bold text-gray-900 group-hover:text-amber-700 transition-colors line-clamp-2 mb-2">
+                      {related.title}
+                    </h3>
+                    <p className="text-xs text-gray-600 line-clamp-2 mb-4">
+                      {related.excerpt}
+                    </p>
+                  </div>
+                  <span className="text-xs font-semibold text-amber-600 inline-flex items-center gap-1">
+                    Read Article <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </article>
   )

@@ -7,6 +7,8 @@ import { Search, ChevronDown, ChevronUp, MessageSquare, Phone, MapPin, ExternalL
 import { Button } from "@/components/ui/button"
 
 import { faqItems, type FAQItem } from "@/lib/faq-data"
+import { buildBreadcrumbSchema } from "@/lib/seo"
+import { JsonLd } from "@/components/seo/json-ld"
 
 export default function FAQPage() {
   const [activeCategory, setActiveCategory] = useState<"all" | "general" | "skin" | "hair" | "laser" | "transplant" | "iv">("all")
@@ -101,6 +103,12 @@ export default function FAQPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50/50">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "FAQs", path: "/faq" },
+        ])}
+      />
       {/* FAQ Schema for SEO */}
       <script
         type="application/ld+json"
