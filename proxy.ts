@@ -4,26 +4,19 @@ import { AUTH_COOKIE_NAME, verifySessionToken } from '@/lib/auth/jwt';
 import { canAccessRoute, getRoleDashboardRoute } from '@/lib/auth/roles';
 
 export async function proxy(request: NextRequest) {
-    const { pathname, search } = request.nextUrl;
+    const { pathname } = request.nextUrl;
 
-    // Enforce canonical host (https://truglow.co.in) and HTTPS in a single permanent redirect in production
-    const forwardedHost = request.headers.get('x-forwarded-host');
-    const hostHeader = (forwardedHost || request.headers.get('host') || request.nextUrl.host || '')
-        .split(',')[0]
-        .trim();
-    const hostname = hostHeader.split(':')[0].toLowerCase();
-    const proto = (request.headers.get('x-forwarded-proto') || request.nextUrl.protocol.replace(':', ''))
-        .split(',')[0]
-        .trim()
-        .toLowerCase();
-    const isWwwTruGlow = hostname === 'www.truglow.co.in';
+    // Force HTTPS only in production
+    const proto =
+        request.headers.get('x-forwarded-proto') ||
+        request.nextUrl.protocol.replace(':', '');
 
-    if (process.env.NODE_ENV === 'production' && (proto !== 'https' || isWwwTruGlow)) {
-        const targetHost = isWwwTruGlow ? 'truglow.co.in' : hostHeader;
+    if (process.env.NODE_ENV === 'production' && proto !== 'https') {
+        const host = request.headers.get('host') || request.nextUrl.host;
 
         return NextResponse.redirect(
-            `https://${targetHost}${pathname}${search}`,
-            308
+            `https://${host}${pathname}${request.nextUrl.search}`,
+            301
         );
     }
 
