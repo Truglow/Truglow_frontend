@@ -3,6 +3,19 @@ import type { NextRequest } from 'next/server';
 import { AUTH_COOKIE_NAME, verifySessionToken } from '@/lib/auth/jwt';
 import { canAccessRoute, getRoleDashboardRoute } from '@/lib/auth/roles';
 
+function extractHostname(hostValue: string): string {
+    const normalized = hostValue.trim().toLowerCase();
+    if (!normalized) return '';
+    if (normalized.startsWith('[')) {
+        const closingBracket = normalized.indexOf(']');
+        return closingBracket !== -1 ? normalized.slice(0, closingBracket + 1) : normalized;
+    }
+    if ((normalized.match(/:/g)?.length ?? 0) > 1) {
+        return normalized;
+    }
+    return normalized.split(':')[0];
+}
+
 export async function proxy(request: NextRequest) {
     const { pathname, search } = request.nextUrl;
     // Enforce HTTPS only when forwarded explicitly over plain HTTP on non-local hosts.
@@ -15,12 +28,16 @@ export async function proxy(request: NextRequest) {
     )
         .split(',')[0]
         .trim();
-    const hostname = hostHeader.split(':')[0].toLowerCase();
+    const hostname = extractHostname(hostHeader);
     const isLocalHost =
         hostname === 'localhost' ||
+        hostname.endsWith('.localhost') ||
         hostname === '127.0.0.1' ||
         hostname === '[::1]' ||
-        hostname === '::1';
+        hostname === '::1' ||
+        hostname === '[::ffff:127.0.0.1]' ||
+        hostname === '::ffff:127.0.0.1' ||
+        hostname === '0.0.0.0';
     const protoHeader = request.headers.get('x-forwarded-proto');
     const proto = (protoHeader || request.nextUrl.protocol.replace(':', ''))
         .split(',')[0]
