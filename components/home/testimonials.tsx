@@ -1,15 +1,59 @@
 "use client"
 
-import { useEffect } from "react"
-import { useScrollReveal } from "@/hooks/use-scroll-reveal"
+import React, { Component, memo, useEffect, useState } from "react"
+import Link from "next/link"
 
 // ==========================================
 // PASTE YOUR ELFSIGHT WIDGET ID HERE:
 // ==========================================
 const ELFSIGHT_WIDGET_ID: string = "36bbd19a-497d-4010-a9b7-415fadbc7c25"
+const ELFSIGHT_SCRIPT_ID = "elfsight-platform-script"
+const ELFSIGHT_SCRIPT_SRC = "https://elfsightcdn.com/platform.js"
+
+class TestimonialsErrorBoundary extends Component<
+  { fallback: React.ReactNode; children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { fallback: React.ReactNode; children: React.ReactNode }) {
+    super(props)
+    this.state = { hasError: false }
+  }
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true }
+  }
+
+  componentDidCatch(error: Error) {
+    console.error("Testimonials widget render error:", error)
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback
+    }
+    return this.props.children
+  }
+}
+
+const ElfsightWidgetEmbed = memo(function ElfsightWidgetEmbed({
+  widgetId,
+}: {
+  widgetId: string
+}) {
+  return (
+    <div className="max-w-6xl mx-auto">
+      {/* Elfsight widget injection point */}
+      <div
+        className={`elfsight-app-${widgetId}`}
+        data-elfsight-app-lazy
+        suppressHydrationWarning
+      />
+    </div>
+  )
+})
 
 export default function Testimonials() {
-  const { ref: sectionRef, isVisible: sectionVisible } = useScrollReveal()
+  const [scriptFailed, setScriptFailed] = useState(false)
 
   useEffect(() => {
     // Only load the script if a valid widget ID has been provided
@@ -17,23 +61,51 @@ export default function Testimonials() {
       return
     }
 
-    const script = document.createElement("script")
-    script.src = "https://elfsightcdn.com/platform.js"
-    script.async = true
-    script.defer = true
-    document.body.appendChild(script)
+    const existingScript =
+      document.getElementById(ELFSIGHT_SCRIPT_ID) as HTMLScriptElement | null ||
+      document.querySelector<HTMLScriptElement>(
+        `script[src="${ELFSIGHT_SCRIPT_SRC}"]`
+      )
+    const script = existingScript ?? document.createElement("script")
+
+    const handleError = () => {
+      setScriptFailed(true)
+    }
+
+    script.addEventListener("error", handleError)
+
+    if (!existingScript) {
+      script.id = ELFSIGHT_SCRIPT_ID
+      script.src = ELFSIGHT_SCRIPT_SRC
+      script.async = true
+      script.defer = true
+      document.body.appendChild(script)
+    }
 
     return () => {
-      try {
-        document.body.removeChild(script)
-      } catch (e) {
-        // Script might have already been cleaned up or moved
-      }
+      script.removeEventListener("error", handleError)
     }
   }, [])
 
+  const fallbackCard = (
+    <div className="max-w-xl mx-auto p-6 bg-white rounded-2xl border border-amber-200 text-center shadow-sm">
+      <h2 className="text-xl font-semibold text-gray-900 mb-2">
+        Patient Experiences at Tru Glow
+      </h2>
+      <p className="text-sm text-gray-600 mb-4 leading-relaxed">
+        Live external review feed is currently unavailable. You can view clinic contact details and schedule an in-person consultation at our Manikonda or HITEC City branches.
+      </p>
+      <Link
+        href="/contact"
+        className="inline-flex items-center justify-center rounded-full bg-amber-700 hover:bg-amber-800 text-white px-5 py-2 text-sm font-medium transition-colors"
+      >
+        Contact Our Clinics
+      </Link>
+    </div>
+  )
+
   return (
-    <section ref={sectionRef} className="py-20 bg-gradient-to-b from-white to-amber-50/30 overflow-hidden">
+    <section className="py-20 bg-gradient-to-b from-white to-amber-50/30 overflow-hidden">
       <div className="container mx-auto px-4 text-center">
 
         {(!ELFSIGHT_WIDGET_ID || ELFSIGHT_WIDGET_ID === "YOUR_WIDGET_ID_HERE") ? (
@@ -65,11 +137,12 @@ export default function Testimonials() {
               *While configuring, your static Google Reviews display can remain visible by reverting this commit.
             </p>
           </div>
+        ) : scriptFailed ? (
+          fallbackCard
         ) : (
-          <div className="max-w-6xl mx-auto">
-            {/* Elfsight widget injection point */}
-            <div className={`elfsight-app-${ELFSIGHT_WIDGET_ID}`} data-elfsight-app-lazy></div>
-          </div>
+          <TestimonialsErrorBoundary fallback={fallbackCard}>
+            <ElfsightWidgetEmbed widgetId={ELFSIGHT_WIDGET_ID} />
+          </TestimonialsErrorBoundary>
         )}
       </div>
     </section>

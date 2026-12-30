@@ -5,7 +5,6 @@ import { canAccessRoute, getRoleDashboardRoute } from '@/lib/auth/roles';
 
 export async function proxy(request: NextRequest) {
     const { pathname, search } = request.nextUrl;
-
     // Enforce HTTPS only when forwarded explicitly over plain HTTP on non-local hosts.
     // Canonical hostname routing (apex -> www) is managed by Vercel domain settings.
     const hostHeader = (
@@ -27,14 +26,12 @@ export async function proxy(request: NextRequest) {
         .split(',')[0]
         .trim()
         .toLowerCase();
-
     if (process.env.NODE_ENV === 'production' && !isLocalHost && proto === 'http' && hostHeader) {
         return NextResponse.redirect(
             `https://${hostHeader}${pathname}${search}`,
             308
         );
     }
-
     // Ignore static files, Next.js assets and API routes
     if (
         pathname.startsWith('/_next') ||
@@ -44,7 +41,6 @@ export async function proxy(request: NextRequest) {
     ) {
         return NextResponse.next();
     }
-
     // Get authentication token
     const tokenCookie = request.cookies.get(AUTH_COOKIE_NAME);
     const token = tokenCookie?.value;
@@ -66,7 +62,6 @@ export async function proxy(request: NextRequest) {
 
         return NextResponse.next();
     }
-
     // Handle protected dashboard routes
     if (pathname.startsWith('/dashboard')) {
         // Not logged in → redirect to login
