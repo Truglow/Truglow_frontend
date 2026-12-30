@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type { BlogPost } from "@/lib/blogs-data"
 import type { DoctorProfile } from "@/lib/doctors-data"
 
-export const SITE_URL = "https://truglow.co.in"
+export const SITE_URL = "https://www.truglow.co.in"
 export const SITE_NAME = "Tru Glow Clinic"
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`
 export const WEBSITE_ID = `${SITE_URL}/#website`

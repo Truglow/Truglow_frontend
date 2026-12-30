@@ -76,4 +76,4 @@ Disallow: /dashboard/
 Disallow: /api/
 
 # Sitemaps
-Sitemap: https://truglow.co.in/sitemap.xml
+Sitemap: https://www.truglow.co.in/sitemap.xml

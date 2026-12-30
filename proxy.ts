@@ -6,23 +6,31 @@ import { canAccessRoute, getRoleDashboardRoute } from '@/lib/auth/roles';
 export async function proxy(request: NextRequest) {
     const { pathname, search } = request.nextUrl;
 
-    // Enforce canonical host (https://truglow.co.in) and HTTPS in a single permanent redirect in production
-    const forwardedHost = request.headers.get('x-forwarded-host');
-    const hostHeader = (forwardedHost || request.headers.get('host') || request.nextUrl.host || '')
+    // Enforce HTTPS only when forwarded explicitly over plain HTTP on non-local hosts.
+    // Canonical hostname routing (apex -> www) is managed by Vercel domain settings.
+    const hostHeader = (
+        request.headers.get('x-forwarded-host') ||
+        request.headers.get('host') ||
+        request.nextUrl.host ||
+        ''
+    )
         .split(',')[0]
         .trim();
     const hostname = hostHeader.split(':')[0].toLowerCase();
-    const proto = (request.headers.get('x-forwarded-proto') || request.nextUrl.protocol.replace(':', ''))
+    const isLocalHost =
+        hostname === 'localhost' ||
+        hostname === '127.0.0.1' ||
+        hostname === '[::1]' ||
+        hostname === '::1';
+    const protoHeader = request.headers.get('x-forwarded-proto');
+    const proto = (protoHeader || request.nextUrl.protocol.replace(':', ''))
         .split(',')[0]
         .trim()
         .toLowerCase();
-    const isWwwTruGlow = hostname === 'www.truglow.co.in';
 
-    if (process.env.NODE_ENV === 'production' && (proto !== 'https' || isWwwTruGlow)) {
-        const targetHost = isWwwTruGlow ? 'truglow.co.in' : hostHeader;
-
+    if (process.env.NODE_ENV === 'production' && !isLocalHost && proto === 'http' && hostHeader) {
         return NextResponse.redirect(
-            `https://${targetHost}${pathname}${search}`,
+            `https://${hostHeader}${pathname}${search}`,
             308
         );
     }
