@@ -54,8 +54,9 @@ export default function WhyChooseUs() {
             <div className="relative w-full h-[300px] md:h-[500px] overflow-hidden rounded-lg shadow-xl transform transition-transform duration-500 hover:scale-[1.02]">
               <Image
                 src="/why-choose-us.webp"
-                alt="Tru Glow Facility"
+                alt="Tru Glow dermatology and aesthetic treatment clinic interior in Hyderabad"
                 fill
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>

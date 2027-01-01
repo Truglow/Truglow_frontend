@@ -19,8 +19,10 @@ import {
 } from "@/lib/doctors-data"
 import {
   buildBreadcrumbSchema,
+  buildOrganizationSchema,
   buildPageMetadata,
   buildPhysicianSchema,
+  buildWebPageSchema,
   SITE_URL,
 } from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
@@ -34,13 +36,14 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Our Doctors | Tru Glow Clinic Hyderabad",
+  title: "Dermatologists & Cosmetic Surgeons in Hyderabad | Tru Glow",
   description:
-    "Meet Tru Glow Clinic specialists in Hyderabad: Dr. Vijay Bhattipolu, Dr. Pranay Reddy, Dr. Vyshali Reddy, and Dr. Anusha Vadlapatla.",
+    "Meet Tru Glow specialists in Manikonda & HITEC City, Hyderabad: Dr. Vijay Bhattipolu, Dr. Pranay Reddy, Dr. Vyshali Reddy, and Dr. Anusha Vadlapatla.",
   keywords:
-    "Tru Glow doctors, Dr Vijay Bhattipolu, Dr Pranay Reddy, Dr Vyshali Reddy, Dr Anusha Vadlapatla, dermatologist Hyderabad, plastic surgeon Hyderabad, hair transplant surgeon Hyderabad, maxillofacial surgeon Hyderabad",
+    "dermatologist in Hyderabad, hair transplant surgeon Hyderabad, plastic surgeon Hyderabad, maxillofacial surgeon Hyderabad, Dr Vijay Bhattipolu, Dr Pranay Reddy, Dr Vyshali Reddy, Dr Anusha Vadlapatla",
   path: "/doctors",
   ogImage: "/doctor-vijay.webp",
+  ogImageAlt: "Medical specialists and dermatologists at Tru Glow Clinic Hyderabad",
 })
 
 const careSteps = [
@@ -98,14 +101,26 @@ const clinicStandards = [
 ]
 
 export default function DoctorsPage() {
-  const breadcrumbSchema = buildBreadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: "Our Doctors", path: "/doctors" },
-  ])
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: "Home", path: "/" },
+      { name: "Our Doctors", path: "/doctors" },
+    ],
+    "/doctors"
+  )
+
+  const doctorsWebPageSchema = buildWebPageSchema({
+    path: "/doctors",
+    name: "Dermatologists & Cosmetic Surgeons in Hyderabad | Tru Glow",
+    description:
+      "Meet Tru Glow specialists in Manikonda & HITEC City, Hyderabad: Dr. Vijay Bhattipolu, Dr. Pranay Reddy, Dr. Vyshali Reddy, and Dr. Anusha Vadlapatla.",
+    pageType: "CollectionPage",
+  })
 
   const medicalTeamSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    "@id": `${SITE_URL}/doctors#team`,
     name: "Tru Glow Clinic Doctors",
     url: `${SITE_URL}/doctors`,
     itemListElement: doctorsOrderedForDirectory.map((doctor, index) => ({
@@ -129,6 +144,8 @@ export default function DoctorsPage() {
     <div
       className={`${playfair.variable} min-h-screen bg-[#FAF8F3] text-[#4B3024]`}
     >
+      <JsonLd data={doctorsWebPageSchema} />
+      <JsonLd data={buildOrganizationSchema()} />
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={medicalTeamSchema} />
 
@@ -296,15 +313,22 @@ export default function DoctorsPage() {
                       </div>
                     </div>
 
-                    {/* Appointment Button */}
-                    <div className="pt-1">
+                    {/* Appointment & Profile Links */}
+                    <div className="pt-1 flex flex-wrap items-center gap-3">
                       <Link
-                        href="/appointment"
+                        href={`/appointment?doctor=${doctor.slug}&category=${doctor.defaultAppointmentCategory}`}
                         className="inline-flex items-center justify-center gap-2 rounded-full bg-[#4B3024] hover:bg-[#3A241B] text-[#FAF8F3] px-7 py-3 text-sm font-medium transition-colors shadow-xs"
                       >
                         <Calendar className="h-4 w-4" />
                         Book with {doctor.shortCtaName}
                         <ArrowRight className="h-4 w-4" />
+                      </Link>
+                      <Link
+                        href={`/doctors/${doctor.slug}`}
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#BFA891] hover:border-[#4B3024] bg-white/80 text-[#4B3024] px-5 py-3 text-sm font-medium transition-colors"
+                      >
+                        Full Profile &amp; Articles
+                        <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
                   </div>
@@ -380,12 +404,12 @@ export default function DoctorsPage() {
                               if (!doc) return null
                               return (
                                 <span key={slug} className="inline-flex items-center">
-                                  <a
-                                    href={`#${doc.slug}`}
+                                  <Link
+                                    href={`/doctors/${doc.slug}`}
                                     className="font-medium text-[#4B3024] hover:underline underline-offset-4"
                                   >
                                     {doc.name}
-                                  </a>
+                                  </Link>
                                   {docIdx < row.doctorSlugs.length - 1 && (
                                     <span className="text-[#9E8778] ml-1.5">·</span>
                                   )}
@@ -454,7 +478,9 @@ export default function DoctorsPage() {
               <p className="text-sm sm:text-[15px] leading-relaxed text-[#5E4539]">
                 Our aim is to be a trusted name in dermatology, aesthetics and
                 cosmetic surgery, known for reliable procedures, personalised
-                care and clear communication.
+                care and clear communication. Treatment recommendations and
+                results depend on an individual in-person diagnosis; no clinical
+                outcomes are guaranteed.
               </p>
             </div>
 

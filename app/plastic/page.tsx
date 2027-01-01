@@ -1,18 +1,26 @@
 import type { Metadata } from "next"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { serviceCategories } from "@/lib/services-data"
 import Image from "next/image"
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
+import {
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+  buildPageMetadata,
+  buildServicesListSchema,
+  buildWebPageSchema,
+} from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
+import { DepartmentSpecialists } from "@/components/doctors/department-specialists"
 
 export const metadata: Metadata = buildPageMetadata({
-    title: "Plastic & Cosmetic Surgery | Tru Glow Hyderabad",
-    description: "Transform your appearance with expert plastic surgery at Tru Glow Clinic. Botox, fillers, rhinoplasty, and body contouring procedures in Hyderabad.",
-    keywords: "plastic surgery Hyderabad, cosmetic surgery Hyderabad, botox Hyderabad, botox cost Hyderabad, dermal fillers Hyderabad, lip fillers Hyderabad, rhinoplasty Hyderabad, nose job Hyderabad, tummy tuck Hyderabad, liposuction Hyderabad, body contouring Hyderabad, facelift Hyderabad, eyelid surgery Hyderabad, chin correction surgery, breast surgery Hyderabad, anti-wrinkle treatment Hyderabad, best plastic surgeon Hyderabad, cosmetic surgeon Manikonda, cosmetic surgeon HITEC City",
+    title: "Plastic & Cosmetic Surgery Clinic in Hyderabad | Tru Glow",
+    description: "Plastic & cosmetic surgery in Hyderabad including Botox, dermal fillers, rhinoplasty, scar revision, gynecomastia, and breast surgery at Tru Glow.",
+    keywords: "plastic surgery clinic in Hyderabad, cosmetic surgery Hyderabad, botox Hyderabad, dermal fillers Hyderabad, rhinoplasty Hyderabad, gynecomastia correction Hyderabad, cosmetic surgeon Manikonda, plastic surgeon HITEC City",
     path: "/plastic",
     ogImage: "/plastic-hero.webp",
+    ogImageAlt: "Plastic and cosmetic surgery procedures at Tru Glow Clinic Hyderabad",
 })
 
 export default function PlasticPage() {
@@ -21,25 +29,47 @@ export default function PlasticPage() {
     return (
         <div className="min-h-screen bg-gray-50">
             <JsonLd
-                data={buildBreadcrumbSchema([
-                    { name: "Home", path: "/" },
-                    { name: "Plastic Surgery", path: "/plastic" },
-                ])}
+                data={buildWebPageSchema({
+                    path: "/plastic",
+                    name: "Plastic & Cosmetic Surgery Clinic in Hyderabad | Tru Glow",
+                    description:
+                        "Plastic & cosmetic surgery in Hyderabad including Botox, dermal fillers, rhinoplasty, scar revision, gynecomastia, and breast surgery at Tru Glow.",
+                    pageType: "MedicalWebPage",
+                })}
+            />
+            <JsonLd data={buildOrganizationSchema()} />
+            <JsonLd
+                data={buildServicesListSchema({
+                    path: "/plastic",
+                    listName: "Plastic and Cosmetic Surgery Services at Tru Glow Clinic Hyderabad",
+                    serviceType: "Plastic Surgery",
+                    services: plasticServices,
+                })}
+            />
+            <JsonLd
+                data={buildBreadcrumbSchema(
+                    [
+                        { name: "Home", path: "/" },
+                        { name: "Plastic Surgery", path: "/plastic" },
+                    ],
+                    "/plastic"
+                )}
             />
             {/* Hero Section */}
             <div className="relative bg-amber-900 text-white py-24 overflow-hidden">
                 <div className="absolute inset-0 opacity-20">
                     <Image
                         src="/plastic-hero.webp"
-                        alt="Plastic Surgery"
+                        alt="Plastic and cosmetic surgery procedures at Tru Glow Clinic Hyderabad"
                         fill
                         priority
+                        sizes="100vw"
                         className="object-cover"
                     />
                 </div>
                 <div className="container mx-auto px-4 relative z-10">
                     <div className="max-w-4xl mx-auto text-center">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-6">🏥 Plastic Surgery</h1>
+                        <h1 className="text-4xl md:text-5xl font-bold mb-6"><span aria-hidden="true">🏥 </span>Plastic Surgery</h1>
                         <p className="text-xl md:text-2xl mb-8">
                             Expert cosmetic and reconstructive surgery solutions
                         </p>
@@ -62,20 +92,19 @@ export default function PlasticPage() {
                                             src={service.icon}
                                             alt={service.title}
                                             fill
+                                            sizes="64px"
                                             className="object-contain"
                                         />
                                     </div>
-                                    <CardTitle className="text-2xl text-primary">{service.title}</CardTitle>
+                                    <h2 className="text-2xl font-semibold leading-none tracking-tight text-primary">{service.title}</h2>
                                     <p className="text-gray-600 mt-2">{service.description}</p>
                                 </CardHeader>
                                 <CardContent className="flex flex-col flex-grow">
-                                    <div className="space-y-4 flex-grow">
-                                        {service.details.slice(0, 2).map((detail, idx) => (
-                                            <p key={idx} className="text-sm text-gray-700">
-                                                • {detail}
-                                            </p>
+                                    <ul className="space-y-3 flex-grow list-disc pl-5 text-sm text-gray-700">
+                                        {service.details.map((detail, idx) => (
+                                            <li key={idx}>{detail}</li>
                                         ))}
-                                    </div>
+                                    </ul>
                                     <div className="mt-8 flex flex-col space-y-3">
                                         <Button asChild variant="outline" className="w-full border-primary text-primary hover:bg-primary/5 transition-colors">
                                             <Link href="/procedure?tab=plastic">
@@ -94,6 +123,13 @@ export default function PlasticPage() {
                     </div>
                 </div>
             </div>
+
+            {/* Department Specialists */}
+            <DepartmentSpecialists
+                category="plastic"
+                heading="Plastic, Cosmetic & Maxillofacial Surgeons"
+                subheading="Qualified reconstructive, aesthetic, and facial surgery specialists consulting across Manikonda & HITEC City, Hyderabad."
+            />
 
             {/* CTA Section */}
             <div className="bg-gradient-to-r from-primary to-primary/80 text-white py-20">

@@ -1,18 +1,26 @@
 import type { Metadata } from "next"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { serviceCategories } from "@/lib/services-data"
 import Image from "next/image"
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
+import {
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+  buildPageMetadata,
+  buildServicesListSchema,
+  buildWebPageSchema,
+} from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
+import { DepartmentSpecialists } from "@/components/doctors/department-specialists"
 
 export const metadata: Metadata = buildPageMetadata({
-    title: "Skin Treatments & Dermatology | Tru Glow Hyderabad",
-    description: "Expert skin treatments at Tru Glow Clinic. Medifacials, acne scar reduction, pigmentation correction, anti-aging, and skin rejuvenation in Hyderabad.",
-    keywords: "skin treatment Hyderabad, dermatologist Hyderabad, medifacial Hyderabad, acne treatment Hyderabad, acne scar treatment, pigmentation treatment Hyderabad, chemical peel Hyderabad, skin whitening treatment, skin rejuvenation Hyderabad, anti-aging treatment Hyderabad, dark spots removal, melasma treatment Hyderabad, skin glow treatment, hydrafacial Hyderabad, microdermabrasion Hyderabad, best skin clinic Manikonda, best skin clinic HITEC City",
+    title: "Skin Clinic & Dermatology Treatments in Hyderabad | Tru Glow",
+    description: "Dermatologist-led skin treatments in Manikonda & HITEC City, Hyderabad for acne scars, pigmentation, medifacials, Hydrafacial, and skin rejuvenation.",
+    keywords: "skin clinic in Hyderabad, dermatologist in Hyderabad, skin clinic in Manikonda, skin clinic in HITEC City, acne scar treatment Hyderabad, pigmentation treatment, hydrafacial Hyderabad",
     path: "/skin",
     ogImage: "/skin-hero.webp",
+    ogImageAlt: "Clinical dermatology and skin treatments at Tru Glow Hyderabad",
 })
 
 export default function SkinPage() {
@@ -21,25 +29,47 @@ export default function SkinPage() {
     return (
         <div className="min-h-screen bg-gray-50">
             <JsonLd
-                data={buildBreadcrumbSchema([
-                    { name: "Home", path: "/" },
-                    { name: "Skin Treatments", path: "/skin" },
-                ])}
+                data={buildWebPageSchema({
+                    path: "/skin",
+                    name: "Skin Clinic & Dermatology Treatments in Hyderabad | Tru Glow",
+                    description:
+                        "Dermatologist-led skin treatments in Manikonda & HITEC City, Hyderabad for acne scars, pigmentation, medifacials, Hydrafacial, and skin rejuvenation.",
+                    pageType: "MedicalWebPage",
+                })}
+            />
+            <JsonLd data={buildOrganizationSchema()} />
+            <JsonLd
+                data={buildServicesListSchema({
+                    path: "/skin",
+                    listName: "Skin Treatments at Tru Glow Clinic Hyderabad",
+                    serviceType: "Dermatology",
+                    services: skinServices,
+                })}
+            />
+            <JsonLd
+                data={buildBreadcrumbSchema(
+                    [
+                        { name: "Home", path: "/" },
+                        { name: "Skin Treatments", path: "/skin" },
+                    ],
+                    "/skin"
+                )}
             />
             {/* Hero Section */}
             <div className="relative bg-amber-900 text-white py-24 overflow-hidden">
                 <div className="absolute inset-0 opacity-20">
                     <Image
                         src="/skin-hero.webp"
-                        alt="Skin Treatments"
+                        alt="Clinical dermatology and skin treatments at Tru Glow Clinic Hyderabad"
                         fill
                         priority
+                        sizes="100vw"
                         className="object-cover"
                     />
                 </div>
                 <div className="container mx-auto px-4 relative z-10">
                     <div className="max-w-4xl mx-auto text-center">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-6">✨ Skin Treatments</h1>
+                        <h1 className="text-4xl md:text-5xl font-bold mb-6"><span aria-hidden="true">✨ </span>Skin Treatments</h1>
                         <p className="text-xl md:text-2xl mb-8">
                             Advanced dermatology solutions for radiant, healthy skin
                         </p>
@@ -62,20 +92,19 @@ export default function SkinPage() {
                                             src={service.icon}
                                             alt={service.title}
                                             fill
+                                            sizes="64px"
                                             className="object-contain"
                                         />
                                     </div>
-                                    <CardTitle className="text-2xl text-primary">{service.title}</CardTitle>
+                                    <h2 className="text-2xl font-semibold leading-none tracking-tight text-primary">{service.title}</h2>
                                     <p className="text-gray-600 mt-2">{service.description}</p>
                                 </CardHeader>
                                 <CardContent className="flex flex-col flex-grow">
-                                    <div className="space-y-4 flex-grow">
-                                        {service.details.slice(0, 2).map((detail, idx) => (
-                                            <p key={idx} className="text-sm text-gray-700">
-                                                • {detail}
-                                            </p>
+                                    <ul className="space-y-3 flex-grow list-disc pl-5 text-sm text-gray-700">
+                                        {service.details.map((detail, idx) => (
+                                            <li key={idx}>{detail}</li>
                                         ))}
-                                    </div>
+                                    </ul>
                                     <div className="mt-8 flex flex-col space-y-3">
                                         <Button asChild variant="outline" className="w-full border-primary text-primary hover:bg-primary/5 transition-colors">
                                             <Link href="/procedure?tab=skin">
@@ -94,6 +123,13 @@ export default function SkinPage() {
                     </div>
                 </div>
             </div>
+
+            {/* Department Specialists */}
+            <DepartmentSpecialists
+                category="skin"
+                heading="Dermatologists & Skin Care Specialists"
+                subheading="Every skin diagnosis, peel protocol, and rejuvenation plan is led by qualified specialists at Manikonda & HITEC City."
+            />
 
             {/* CTA Section */}
             <div className="bg-gradient-to-r from-primary to-primary/80 text-white py-20">

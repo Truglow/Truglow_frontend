@@ -15,7 +15,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { buildBreadcrumbSchema } from "@/lib/seo"
+import {
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+  buildServicesListSchema,
+  buildWebPageSchema,
+} from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
 
 type ServiceDetails = {
@@ -900,19 +905,46 @@ function ProcedureContent() {
         <ProcedureTabSync onTabChange={setActiveTab} />
       </Suspense>
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Our Services", path: "/procedure" },
-        ])}
+        data={buildWebPageSchema({
+          path: "/procedure",
+          name: "Skin, Hair, Laser & Plastic Surgery Procedures | Tru Glow",
+          description:
+            "Explore dermatology, FUE & DHI hair restoration, laser hair reduction, and cosmetic surgery procedures offered at Tru Glow Clinic in Hyderabad.",
+          pageType: "MedicalWebPage",
+        })}
+      />
+      <JsonLd data={buildOrganizationSchema()} />
+      <JsonLd
+        data={buildServicesListSchema({
+          path: "/procedure",
+          listName: "Treatment Procedures at Tru Glow Clinic Hyderabad",
+          serviceType: "Dermatology, Hair Restoration, Laser and Plastic Surgery",
+          services: [
+            ...services.skin,
+            ...services.hair,
+            ...services.plastic,
+            ...services.laser,
+          ],
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbSchema(
+          [
+            { name: "Home", path: "/" },
+            { name: "Our Services", path: "/procedure" },
+          ],
+          "/procedure"
+        )}
       />
       {/* Hero Section */}
       <div className="relative bg-amber-900 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-30">
           <Image
             src="/procedure-hero-bg.webp"
-            alt="Procedure Hero"
+            alt="Dermatology, hair transplant, laser, and plastic surgery procedures at Tru Glow Clinic Hyderabad"
             fill
             priority
+            sizes="100vw"
             className="object-cover"
           />
         </div>
@@ -942,6 +974,7 @@ function ProcedureContent() {
             </TabsList>
 
             <TabsContent value="skin" forceMount className="data-[state=inactive]:hidden">
+              <h2 className="sr-only">Skin Treatments and Dermatology Procedures</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {services.skin.map((service, index) => (
                   <div
@@ -954,6 +987,7 @@ function ProcedureContent() {
                           src={service.icon}
                           alt={service.title}
                           fill
+                          sizes="64px"
                           className="object-contain"
                         />
                       </div>
@@ -965,7 +999,7 @@ function ProcedureContent() {
                         className="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2.5 rounded-lg text-sm transition-all duration-300"
                         asChild
                       >
-                        <Link href="/appointment">Schedule Now</Link>
+                        <Link href={`/appointment?category=skin&service=${encodeURIComponent(service.title)}`}>Schedule Now</Link>
                       </Button>
                       <Button
                         variant="outline"
@@ -986,6 +1020,7 @@ function ProcedureContent() {
             </TabsContent>
 
             <TabsContent value="hair" forceMount className="data-[state=inactive]:hidden">
+              <h2 className="sr-only">Hair Restoration and Transplant Procedures</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {services.hair.map((service, index) => (
                   <div
@@ -998,6 +1033,7 @@ function ProcedureContent() {
                           src={service.icon}
                           alt={service.title}
                           fill
+                          sizes="64px"
                           className="object-contain"
                         />
                       </div>
@@ -1009,7 +1045,7 @@ function ProcedureContent() {
                         className="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2.5 rounded-lg text-sm transition-all duration-300"
                         asChild
                       >
-                        <Link href="/appointment">Schedule Now</Link>
+                        <Link href={`/appointment?category=hair&service=${encodeURIComponent(service.title)}`}>Schedule Now</Link>
                       </Button>
                       <Button
                         variant="outline"
@@ -1030,6 +1066,7 @@ function ProcedureContent() {
             </TabsContent>
 
             <TabsContent value="plastic" forceMount className="data-[state=inactive]:hidden">
+              <h2 className="sr-only">Plastic and Cosmetic Surgery Procedures</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {services.plastic.map((service, index) => (
                   <div
@@ -1042,6 +1079,7 @@ function ProcedureContent() {
                           src={service.icon}
                           alt={service.title}
                           fill
+                          sizes="64px"
                           className="object-contain"
                         />
                       </div>
@@ -1053,7 +1091,7 @@ function ProcedureContent() {
                         className="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2.5 rounded-lg text-sm transition-all duration-300"
                         asChild
                       >
-                        <Link href="/appointment">Schedule Now</Link>
+                        <Link href={`/appointment?category=plastic&service=${encodeURIComponent(service.title)}`}>Schedule Now</Link>
                       </Button>
                       <Button
                         variant="outline"
@@ -1074,6 +1112,7 @@ function ProcedureContent() {
             </TabsContent>
 
             <TabsContent value="laser" forceMount className="data-[state=inactive]:hidden">
+              <h2 className="sr-only">Laser Hair Removal and Skin Laser Procedures</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {services.laser.map((service, index) => (
                   <div
@@ -1086,6 +1125,7 @@ function ProcedureContent() {
                           src={service.icon}
                           alt={service.title}
                           fill
+                          sizes="64px"
                           className="object-contain"
                         />
                       </div>
@@ -1097,7 +1137,7 @@ function ProcedureContent() {
                         className="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2.5 rounded-lg text-sm transition-all duration-300"
                         asChild
                       >
-                        <Link href="/appointment">Schedule Now</Link>
+                        <Link href={`/appointment?category=laser&service=${encodeURIComponent(service.title)}`}>Schedule Now</Link>
                       </Button>
                       <Button
                         variant="outline"
@@ -1156,6 +1196,77 @@ function ProcedureContent() {
               Each step is carefully designed to ensure your comfort and satisfaction throughout the treatment process
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Crawlable Treatment Directory & Specialist Access */}
+      <section
+        aria-labelledby="procedure-directory-heading"
+        className="py-12 px-4 sm:px-6 lg:px-8 bg-[#F9F5F1] border-t border-amber-100"
+      >
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-3xl mb-8">
+            <h2 id="procedure-directory-heading" className="text-2xl font-bold text-gray-900 mb-2">
+              Browse Full Clinical Departments in Hyderabad
+            </h2>
+            <p className="text-sm md:text-base text-gray-700">
+              All treatments at Tru Glow Manikonda and HITEC City begin with an in-clinic doctor evaluation. Explore
+              full treatment descriptions across our dedicated medical pages:
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <Link
+              href="/skin"
+              className="bg-white rounded-xl p-5 border border-amber-200 hover:border-amber-500 transition-colors"
+            >
+              <h3 className="font-semibold text-gray-900 mb-1">Dermatology &amp; Skin Care</h3>
+              <p className="text-sm text-gray-600">
+                Acne scars, melasma, pigmentation, chemical peels, Hydrafacial, Botox, HIFU, and skin boosters.
+              </p>
+            </Link>
+            <Link
+              href="/hair"
+              className="bg-white rounded-xl p-5 border border-amber-200 hover:border-amber-500 transition-colors"
+            >
+              <h3 className="font-semibold text-gray-900 mb-1">Hair Restoration &amp; Transplants</h3>
+              <p className="text-sm text-gray-600">
+                FUE, Sapphire FUE, DHI transplants, beard &amp; eyebrow transplants, PRP, and GFC hair loss care.
+              </p>
+            </Link>
+            <Link
+              href="/laser"
+              className="bg-white rounded-xl p-5 border border-amber-200 hover:border-amber-500 transition-colors"
+            >
+              <h3 className="font-semibold text-gray-900 mb-1">US-FDA Laser Treatments</h3>
+              <p className="text-sm text-gray-600">
+                Full-body and targeted laser hair reduction, carbon laser peels, and safe Indian-skin settings.
+              </p>
+            </Link>
+            <Link
+              href="/plastic"
+              className="bg-white rounded-xl p-5 border border-amber-200 hover:border-amber-500 transition-colors"
+            >
+              <h3 className="font-semibold text-gray-900 mb-1">Plastic &amp; Facial Surgery</h3>
+              <p className="text-sm text-gray-600">
+                Rhinoplasty, gynecomastia surgery, liposuction, blepharoplasty, facelifts, and maxillofacial care.
+              </p>
+            </Link>
+          </div>
+          <p className="text-sm text-gray-700">
+            Have questions before booking? Review our{" "}
+            <Link href="/faq" className="text-amber-800 font-medium underline underline-offset-2">
+              Patient FAQs
+            </Link>
+            ,{" "}
+            <Link href="/doctors" className="text-amber-800 font-medium underline underline-offset-2">
+              Meet Our Doctors
+            </Link>
+            , or{" "}
+            <Link href="/contact" className="text-amber-800 font-medium underline underline-offset-2">
+              visit our Manikonda &amp; HITEC City clinics
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

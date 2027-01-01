@@ -14,7 +14,17 @@ export const faqItems: FAQItem[] = [
   {
     category: "general",
     question: "Where are your clinics located and what are the working hours?",
-    answer: "We have two state-of-the-art clinics in Hyderabad:\n\n• **Manikonda Branch:** Tru Glow, Alkapur Township, Manikonda.\n• **HITEC City Branch:** Tru Glow, 1st Floor, SMR Vinay Technopolis (beside Google Office), Kothaguda.\n\nBoth locations are open Monday through Sunday, from 9:00 AM to 7:00 PM.",
+    answer: "We operate two clinics in Hyderabad, Telangana (with no branches outside Hyderabad):\n\n• **Manikonda Branch:** Tru Glow, Alkapur Township, Manikonda, Hyderabad, Telangana 500075.\n• **HITEC City Branch:** Tru Glow, 1st floor, SMR Vinay Technopolis, beside Google Office, Kothaguda, HITEC City, Hyderabad, Telangana 500084.\n\nBoth locations are open Monday through Sunday, from 9:00 AM to 7:00 PM. See directions and phone numbers on our [Contact page](/contact).",
+  },
+  {
+    category: "general",
+    question: "Where is Tru Glow located?",
+    answer: "Tru Glow Hair & Skin Clinic operates two clinics in Hyderabad, Telangana:\n\n• **Manikonda:** Tru Glow, Alkapur Township, Manikonda, Hyderabad, Telangana 500075\n• **HITEC City:** Tru Glow, 1st floor, SMR Vinay Technopolis, beside Google Office, Kothaguda, HITEC City, Hyderabad, Telangana 500084\n\nTru Glow does not have a clinic in Visakhapatnam or outside Hyderabad. You can reach both Hyderabad clinics at +91 7799427273 or +91 7799127273, or [book an appointment online](/appointment).",
+  },
+  {
+    category: "general",
+    question: "What dermatology, hair, laser, and surgical services does Tru Glow provide?",
+    answer: "Tru Glow Hair & Skin Clinic provides doctor-led care across four core clinical areas in Hyderabad:\n\n• **Skin & Clinical Dermatology ([/skin](/skin)):** Acne scars, pigmentation, melasma, chemical peels, Hydrafacial, Medifacial, Botox, dermal fillers, HIFU, RF skin tightening, and skin boosters.\n• **Hair Restoration & Transplants ([/hair](/hair)):** FUE, Sapphire FUE, and DHI hair transplantation, PRP therapy, Growth Factor Concentrate (GFC), mesotherapy, and scalp diagnosis.\n• **Laser Treatments ([/laser](/laser)):** US-FDA approved laser hair reduction for Indian skin tones, carbon laser peel, laser toning, and laser tattoo removal.\n• **Plastic & Maxillofacial Surgery ([/plastic](/plastic)):** Rhinoplasty, gynecomastia correction, liposuction, blepharoplasty, chin augmentation, and jaw/facial procedures.\n\nMeet our dermatologists, plastic surgeon, and maxillofacial surgeon on our [Our Doctors page](/doctors).",
   },
   {
     category: "general",
@@ -23,8 +33,8 @@ export const faqItems: FAQItem[] = [
   },
   {
     category: "general",
-    question: "Why choose Truglow Hair & Skin Clinic for hair and skin treatments?",
-    answer: "Truglow Hair & Skin Clinic offers advanced dermatology, hair restoration, laser, and aesthetic treatments at both Hitech City and Manikonda locations. Our experienced dermatologists focus on personalized treatment plans, advanced technology, patient education, and evidence-based care to help patients achieve healthy skin, stronger hair, and long-term confidence.",
+    question: "Why choose Tru Glow Hair & Skin Clinic for hair and skin treatments?",
+    answer: "Tru Glow Hair & Skin Clinic offers advanced dermatology, hair restoration, laser, and aesthetic treatments at both HITEC City and Manikonda locations in Hyderabad. Our experienced specialists focus on personalized treatment plans, evidence-based technology, patient education, and safety to help patients achieve healthier skin and hair.",
   },
 
   // Hair Fall & Hair Growth Category
@@ -135,6 +145,11 @@ export const faqItems: FAQItem[] = [
     question: "How long does it take to see results after a hair transplant?",
     answer: "Hair transplant results appear gradually in stages. The implanted hairs will shed within the first 2 to 4 weeks (this is normal and called 'shock loss'). The roots remain healthy and active, and new hair shafts begin to emerge at 3 months. Visible density gains will be apparent at 6 months, and you will see the final, mature, high-density results at the 12-month mark.",
   },
+  {
+    category: "transplant",
+    question: "What should patients know before hair transplantation?",
+    answer: "Before undergoing a hair transplant, patients should ensure an accurate diagnosis of the cause of hair loss, confirm donor-area hair density and scalp health, and review any active scalp inflammation or nutritional deficiencies.\n\n• **Doctor-led assessment:** Both FUE and DHI are surgical procedures that require planning by a qualified hair transplant surgeon or dermatologist.\n• **Technique selection:** Choice between [FUE, Sapphire FUE, or DHI](/hair) depends on baldness grade, donor capacity, and coverage goals.\n• **Realistic timelines:** Shedding of transplanted shafts in weeks 2–4 is normal; visible regrowth typically develops between months 4 and 12.\n\nBook an in-person consultation via our [Appointment page](/appointment) or meet our surgical team on [Our Doctors](/doctors).",
+  },
 
   // Skin Care & Dermatology Category
   {
@@ -191,6 +206,11 @@ export const faqItems: FAQItem[] = [
     category: "skin",
     question: "Are chemical peels safe for sensitive skin?",
     answer: "Absolutely. Chemical peels are safe when chosen and administered by certified medical professionals. For sensitive skin, our dermatologists use gentle, superficial peels (such as Mandelic acid or Lactic acid) that lightly dissolve dead skin cells without stripping the skin barrier. We track your skin's healing and prescribe soothing barrier-repair creams and high-SPF sunscreens for post-peel care.",
+  },
+  {
+    category: "skin",
+    question: "Which skin treatments are available at Tru Glow Clinic?",
+    answer: "Tru Glow's [Skin Care & Dermatology department](/skin) in Manikonda and HITEC City, Hyderabad offers diagnostic and procedural skin treatments tailored after an in-clinic skin assessment:\n\n• **Acne & Scars:** Chemical peels, microneedling radiofrequency (MNRF), subcision, and fractional laser resurfacing.\n• **Pigmentation & Melasma:** Custom dermatologist protocols, gentle peels, Q-switched toning, and medical sun-protection plans.\n• **Hydration & Rejuvenation:** Hydrafacial MD, clinical Medifacial, Korean Glass Skin facial protocols, Vampire Facial (PRP microneedling), Skin Boosters, and Exosomes therapy.\n• **Anti-Ageing & Tightening:** HIFU, RF skin tightening, dermatologist-supervised Botox, and dermal fillers.",
   },
 
   // IV Therapy Category

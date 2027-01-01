@@ -7,49 +7,73 @@ import { useScrollReveal } from "@/hooks/use-scroll-reveal"
 import Image from "next/image"
 
 export default function Hero() {
-  const { ref, isVisible } = useScrollReveal()
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [loadAllSlides, setLoadAllSlides] = useState(false)
 
   const slides = [
-    "/hero-slide-1.webp",
-    "/hero-slide-2.webp",
-    "/hero-slide-3.webp",
-    "/hero-slide-4.webp",
+    {
+      src: "/hero-slide-1.webp",
+      alt: "Tru Glow Dermatology, Hair Transplant and Plastic Surgery Clinic in Hyderabad",
+    },
+    {
+      src: "/hero-slide-2.webp",
+      alt: "Dermatologist skin care and aesthetic consultation room at Tru Glow Hyderabad",
+    },
+    {
+      src: "/hero-slide-3.webp",
+      alt: "Modern hair restoration and FUE/DHI transplant facility at Tru Glow Hyderabad",
+    },
+    {
+      src: "/hero-slide-4.webp",
+      alt: "Advanced laser hair removal and aesthetic treatment suite at Tru Glow Hyderabad",
+    },
   ]
 
-  // Auto-scroll carousel every 5 seconds
+  // Defer secondary carousel slide images cleanly until after initial LCP paint
   useEffect(() => {
+    const preloadTimer = setTimeout(() => {
+      setLoadAllSlides(true)
+    }, 1500)
+
     const interval = setInterval(() => {
+      setLoadAllSlides(true)
       setCurrentSlide((prev) => (prev + 1) % slides.length)
     }, 5000)
 
-    return () => clearInterval(interval)
+    return () => {
+      clearTimeout(preloadTimer)
+      clearInterval(interval)
+    }
   }, [slides.length])
 
   return (
     <div className="relative text-white overflow-hidden min-h-[580px] md:min-h-[680px]">
       {/* Background Images Carousel */}
       <div className="absolute inset-0">
-        {slides.map((slide, index) => (
-          <Image
-            key={slide}
-            src={slide}
-            alt={`Tru Glow Clinic ${index + 1}`}
-            fill
-            priority={index === 0}
-            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${index === currentSlide ? "opacity-100" : "opacity-0"
-              }`}
-          />
-        ))}
+        {slides.map((slide, index) => {
+          if (index > 0 && !loadAllSlides && index !== currentSlide) {
+            return null
+          }
+          return (
+            <Image
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              priority={index === 0}
+              fetchPriority={index === 0 ? "high" : "low"}
+              loading={index === 0 ? "eager" : "lazy"}
+              sizes="100vw"
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${index === currentSlide ? "opacity-100" : "opacity-0"
+                }`}
+            />
+          )
+        })}
       </div>
 
       {/* Content */}
       <div className="container mx-auto px-4 py-16 md:py-24 relative z-10 flex items-center min-h-[580px] md:min-h-[680px]">
-        <div
-          ref={ref}
-          className={`max-w-3xl transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-            }`}
-        >
+        <div className="max-w-3xl">
           <div className="bg-black/40 md:bg-black/35 backdrop-blur-sm rounded-2xl p-6 md:p-10 shadow-xl border border-white/10">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 animate-fade-in-down delay-100 drop-shadow-lg">
               <span className="block">Dermatology &</span>

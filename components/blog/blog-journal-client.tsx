@@ -208,7 +208,7 @@ export function BlogJournalClient() {
                           {relatedPosts.length > 0 && (
                             <div className="pt-2 border-t border-[#EFE5D8] text-[13px] text-[#6E5649] space-y-1.5">
                               <p className="font-semibold text-[#503326]">
-                                Related dermatologist-reviewed articles:
+                                Related doctor-authored clinical guides:
                               </p>
                               <ul className="list-disc pl-5 space-y-1">
                                 {relatedPosts.map((post) => (
@@ -251,9 +251,12 @@ export function BlogJournalClient() {
           <h2 className="[font-family:var(--font-playfair),Georgia,serif] text-3xl sm:text-4xl font-medium text-white mb-3.5">
             Still have a question? Ask our doctors.
           </h2>
-          <p className="text-sm sm:text-base text-[#EAE0D3] mb-8">
+          <p className="text-sm sm:text-base text-[#EAE0D3] mb-4">
             Book a consultation at Manikonda or HITEC City. Open every day, 10 AM
             to 8 PM.
+          </p>
+          <p className="text-xs text-[#DFCDBA] max-w-xl mx-auto mb-8">
+            Medical disclaimer: Journal articles and clinic guides provide general patient information and do not replace an in-clinic diagnosis. Consult our specialists in person before starting any medical or surgical treatment.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">

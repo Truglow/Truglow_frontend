@@ -29,8 +29,9 @@ export default function Footer() {
             <div className="mb-6 relative h-14 w-40">
               <Image
                 src="/Asset_logo.svg"
-                alt="Tru Glow Logo"
+                alt="Tru Glow Hair, Skin & Laser Clinic Hyderabad Logo"
                 fill
+                sizes="160px"
                 className="object-contain"
               />
             </div>
@@ -124,6 +125,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/appointment" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                  <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
+                  Book Appointment
+                </Link>
+              </li>
+              <li>
                 <button
                   onClick={() => setIsPrivacyOpen(true)}
                   className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center w-full text-left group"
@@ -150,34 +157,34 @@ export default function Footer() {
             <ul className="space-y-2">
               {/* Skin Services */}
               <li>
-                <Link href="/procedure?tab=skin" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                <Link href="/skin" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
                   <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
-                  Anti-Ageing Treatments
+                  Skin &amp; Anti-Ageing Treatments
                 </Link>
               </li>
               <li>
-                <Link href="/procedure?tab=skin" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                <Link href="/skin" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
                   <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
-                  Acne & Scar Treatment
+                  Acne &amp; Scar Treatment
                 </Link>
               </li>
               <li>
-                <Link href="/procedure?tab=skin" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                <Link href="/skin" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
                   <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
                   Pigmentation Correction
                 </Link>
               </li>
               {/* Hair Services */}
               <li>
-                <Link href="/procedure?tab=hair" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                <Link href="/hair" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
                   <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
                   Hair Transplant
                 </Link>
               </li>
               <li>
-                <Link href="/procedure?tab=hair" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                <Link href="/hair" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
                   <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
-                  Hair Loss
+                  Hair Loss Treatments
                 </Link>
               </li>
               <li>
@@ -188,40 +195,40 @@ export default function Footer() {
               </li>
               {/* Plastic Surgery Services */}
               <li>
-                <Link href="/procedure?tab=plastic" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                <Link href="/plastic" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
                   <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
-                  Botox & Fillers
+                  Botox &amp; Fillers
                 </Link>
               </li>
               <li>
-                <Link href="/procedure?tab=plastic" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                <Link href="/plastic" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
                   <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
                   Breast Surgery
                 </Link>
               </li>
               <li>
-                <Link href="/procedure?tab=plastic" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                <Link href="/plastic" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
                   <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
                   Rhinoplasty (Nose Surgery)
                 </Link>
               </li>
               {/* Laser Services */}
               <li>
-                <Link href="/procedure?tab=laser" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                <Link href="/laser" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
                   <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
                   Full Body Laser Hair Removal
                 </Link>
               </li>
               <li>
-                <Link href="/procedure?tab=laser" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                <Link href="/laser" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
                   <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
-                  Face, Underarms & Bikini Laser
+                  Face, Underarms &amp; Bikini Laser
                 </Link>
               </li>
               <li>
-                <Link href="/procedure?tab=laser" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
+                <Link href="/procedure" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center group">
                   <ArrowRight className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:translate-x-1" />
-                  Laser Scar Reduction
+                  Browse All Procedures
                 </Link>
               </li>
             </ul>
@@ -232,20 +239,22 @@ export default function Footer() {
             <h3 className="text-xl font-bold mb-4">Contact Us</h3>
             <ul className="space-y-4 mb-6">
               <li className="flex flex-col space-y-3">
-                <div className="flex items-start">
-                  <MapPin className="h-5 w-5 text-white mr-3 mt-1 flex-shrink-0" />
-                  <div className="text-gray-300 text-sm">
-                    <span className="font-semibold text-white block">Manikonda Branch:</span>
-                    <span>Tru Glow, Alkapur Township, Manikonda, Hyderabad, Telangana 500075</span>
+                <address className="not-italic space-y-2.5">
+                  <div className="flex items-start">
+                    <MapPin className="h-5 w-5 text-white mr-3 mt-1 flex-shrink-0" />
+                    <div className="text-gray-300 text-sm">
+                      <span className="font-semibold text-white block">Manikonda Branch:</span>
+                      <span>Tru Glow, Alkapur Township, Manikonda, Hyderabad, Telangana 500075</span>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-start pt-2.5 border-t border-amber-800/40">
-                  <MapPin className="h-5 w-5 text-white mr-3 mt-1 flex-shrink-0" />
-                  <div className="text-gray-300 text-sm">
-                    <span className="font-semibold text-white block">HITEC City Branch:</span>
-                    <span>Tru Glow, 1st floor, SMR Vinay Technopolis, beside Google Office, HITEC City, Hyderabad, Kothaguda, Telangana 500084</span>
+                  <div className="flex items-start pt-2.5 border-t border-amber-800/40">
+                    <MapPin className="h-5 w-5 text-white mr-3 mt-1 flex-shrink-0" />
+                    <div className="text-gray-300 text-sm">
+                      <span className="font-semibold text-white block">HITEC City Branch:</span>
+                      <span>Tru Glow, 1st floor, SMR Vinay Technopolis, beside Google Office, HITEC City, Hyderabad, Kothaguda, Telangana 500084</span>
+                    </div>
                   </div>
-                </div>
+                </address>
               </li>
               <li className="flex">
                 <Phone className="h-5 w-5 text-white mr-3 flex-shrink-0" />
@@ -312,8 +321,9 @@ export default function Footer() {
             <div className="relative h-10 w-32 opacity-80">
               <Image
                 src="/Asset_logo.svg"
-                alt="Tru Glow Logo"
+                alt="Tru Glow Hair, Skin & Laser Clinic Hyderabad Logo"
                 fill
+                sizes="160px"
                 className="object-contain"
               />
             </div>

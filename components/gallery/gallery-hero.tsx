@@ -6,9 +6,10 @@ export default function GalleryHero() {
       <div className="absolute inset-0 opacity-20">
         <Image
           src="/gallery-hero-bg.webp"
-          alt="Gallery Hero"
+          alt="Tru Glow Clinic treatment rooms and patient results gallery in Hyderabad"
           fill
           priority
+          sizes="100vw"
           className="object-cover"
         />
       </div>

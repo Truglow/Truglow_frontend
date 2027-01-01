@@ -4,14 +4,21 @@ import { useState, useEffect, useCallback, Suspense, type ChangeEvent } from "re
 import { useSearchParams } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import Link from "next/link"
 import type { ServiceCategoryKey } from "@/lib/services-data"
 import { serviceCategoryOptions, serviceTitlesByCategory } from "@/lib/services-data"
-import { buildBreadcrumbSchema } from "@/lib/seo"
+import { doctors } from "@/lib/doctors-data"
+import {
+  buildBreadcrumbSchema,
+  buildMedicalClinicsSchema,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+} from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
 
 type AppointmentFormData = {
@@ -29,16 +36,21 @@ type AppointmentFormData = {
 function AppointmentQueryPrefill({
   onPrefill,
 }: {
-  onPrefill: (category: ServiceCategoryKey, service: string) => void
+  onPrefill: (
+    category: ServiceCategoryKey | null,
+    service: string | null,
+    doctorSlug: string | null
+  ) => void
 }) {
   const searchParams = useSearchParams()
 
   useEffect(() => {
     const category = searchParams.get("category") as ServiceCategoryKey | null
     const service = searchParams.get("service")
+    const doctorSlug = searchParams.get("doctor")
 
-    if (category && service) {
-      onPrefill(category, service)
+    if (category || service || doctorSlug) {
+      onPrefill(category, service, doctorSlug)
     }
   }, [searchParams, onPrefill])
 
@@ -59,18 +71,39 @@ function AppointmentForm() {
     message: "",
   })
 
+  const [preferredDoctorSlug, setPreferredDoctorSlug] = useState<string>("")
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [validationError, setValidationError] = useState<string>("")
   const [successMessage, setSuccessMessage] = useState<string>("")
   const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({})
 
+  const preferredDoctor = doctors.find((d) => d.slug === preferredDoctorSlug) ?? null
+
   const handleQueryPrefill = useCallback(
-    (category: ServiceCategoryKey, service: string) => {
-      setFormData((prev) => ({
-        ...prev,
-        serviceCategory: category,
-        service,
-      }))
+    (
+      category: ServiceCategoryKey | null,
+      service: string | null,
+      doctorSlug: string | null
+    ) => {
+      const matchedDoctor = doctorSlug
+        ? doctors.find((d) => d.slug === doctorSlug)
+        : undefined
+      const resolvedCategory =
+        category || matchedDoctor?.defaultAppointmentCategory || ""
+
+      if (matchedDoctor) {
+        setPreferredDoctorSlug(matchedDoctor.slug)
+      }
+
+      if (resolvedCategory || service) {
+        setFormData((prev) => ({
+          ...prev,
+          ...(resolvedCategory
+            ? { serviceCategory: resolvedCategory as ServiceCategoryKey }
+            : {}),
+          ...(service ? { service } : {}),
+        }))
+      }
     },
     []
   )
@@ -226,6 +259,11 @@ function AppointmentForm() {
         ? serviceCategoryOptions.find((option) => option.value === formData.serviceCategory)?.label
         : ""
 
+      const finalMessage =
+        preferredDoctor && !formData.message.includes(preferredDoctor.name)
+          ? `Preferred Specialist: ${preferredDoctor.name}${formData.message.trim() ? `\n${formData.message.trim()}` : ""}`
+          : formData.message
+
       const response = await fetch("/api/appointments", {
         method: "POST",
         headers: {
@@ -240,7 +278,7 @@ function AppointmentForm() {
           service: formData.service,
           date: formData.date,
           time: formData.time,
-          message: formData.message,
+          message: finalMessage,
         }),
       })
 
@@ -296,7 +334,28 @@ function AppointmentForm() {
             {/* Appointment Form */}
             <Card className="border-none shadow-md">
               <CardHeader>
-                <CardTitle className="text-2xl text-primary">Appointment Details</CardTitle>
+                <h2 className="text-2xl font-semibold leading-none tracking-tight text-primary">Appointment Details</h2>
+                {preferredDoctor && (
+                  <div className="mt-3 rounded-lg bg-amber-50 border border-amber-200 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+                    <div>
+                      <span className="font-semibold text-gray-900">Preferred Specialist: </span>
+                      <Link
+                        href={`/doctors/${preferredDoctor.slug}`}
+                        className="font-semibold text-primary underline underline-offset-2"
+                      >
+                        {preferredDoctor.name}
+                      </Link>
+                      <span className="text-gray-600"> ({preferredDoctor.specialization})</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setPreferredDoctorSlug("")}
+                      className="text-gray-500 hover:text-gray-800 underline"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                )}
               </CardHeader>
               <CardContent>
                 <form className="space-y-6" onSubmit={(event) => event.preventDefault()}>
@@ -315,7 +374,7 @@ function AppointmentForm() {
 
                           {/* Error Content */}
                           <div className="flex-1 pt-1">
-                            <h4 className="text-sm font-semibold text-red-800 mb-1">Validation Error</h4>
+                            <p className="text-sm font-semibold text-red-800 mb-1">Validation Error</p>
                             <p className="text-sm text-red-700 leading-relaxed">{validationError}</p>
                           </div>
 
@@ -351,7 +410,7 @@ function AppointmentForm() {
 
                           {/* Success Content */}
                           <div className="flex-1 pt-1">
-                            <h4 className="text-sm font-semibold text-green-800 mb-1">Success!</h4>
+                            <p className="text-sm font-semibold text-green-800 mb-1">Success!</p>
                             <p className="text-sm text-green-700 leading-relaxed">{successMessage}</p>
                           </div>
 
@@ -625,7 +684,7 @@ function AppointmentForm() {
             <div className="space-y-6">
               <Card className="border-none shadow-md">
                 <CardHeader>
-                  <CardTitle className="text-2xl text-primary">Contact Information</CardTitle>
+                  <h2 className="text-2xl font-semibold leading-none tracking-tight text-primary">Contact Information</h2>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -693,7 +752,7 @@ function AppointmentForm() {
 
               <Card className="border-none shadow-md">
                 <CardHeader>
-                  <CardTitle className="text-2xl text-primary">Why Choose Us?</CardTitle>
+                  <h2 className="text-2xl font-semibold leading-none tracking-tight text-primary">Why Choose Us?</h2>
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-3">
@@ -725,13 +784,31 @@ function AppointmentForm() {
 }
 
 export default function AppointmentPage() {
+  const clinicSchemas = buildMedicalClinicsSchema()
+
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Book Appointment", path: "/appointment" },
-        ])}
+        data={buildWebPageSchema({
+          path: "/appointment",
+          name: "Book Dermatology & Hair Consultation Hyderabad | Tru Glow",
+          description:
+            "Schedule your dermatology, hair restoration, laser, or cosmetic surgery consultation online at Tru Glow Manikonda or HITEC City, Hyderabad.",
+          pageType: "WebPage",
+        })}
+      />
+      <JsonLd data={buildOrganizationSchema()} />
+      {clinicSchemas.map((clinic) => (
+        <JsonLd key={clinic["@id"]} data={clinic} />
+      ))}
+      <JsonLd
+        data={buildBreadcrumbSchema(
+          [
+            { name: "Home", path: "/" },
+            { name: "Book Appointment", path: "/appointment" },
+          ],
+          "/appointment"
+        )}
       />
       <AppointmentForm />
     </>

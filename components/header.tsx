@@ -70,8 +70,9 @@ export default function Header() {
             <div className="relative h-16 w-48 transition-transform duration-300 group-hover:scale-105">
               <Image
                 src="/Asset_logo_2.svg"
-                alt="Tru Glow Logo"
+                alt="Tru Glow Hair, Skin & Laser Clinic Hyderabad Logo"
                 fill
+                sizes="192px"
                 className="object-contain"
                 priority
               />

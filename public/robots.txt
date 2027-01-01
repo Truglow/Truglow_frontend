@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Allow: /_next/static/
+Allow: /_next/image
 Disallow: /login
 Disallow: /dashboard
 Disallow: /dashboard/
@@ -7,6 +9,8 @@ Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
+Allow: /_next/static/
+Allow: /_next/image
 Disallow: /login
 Disallow: /dashboard
 Disallow: /dashboard/
@@ -14,6 +18,8 @@ Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Allow: /_next/static/
+Allow: /_next/image
 Disallow: /login
 Disallow: /dashboard
 Disallow: /dashboard/
@@ -70,6 +76,24 @@ Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Allow: /llms.txt
+Allow: /_next/static/
+Allow: /_next/image
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Allow: /llms.txt
 Disallow: /login
 Disallow: /dashboard
 Disallow: /dashboard/

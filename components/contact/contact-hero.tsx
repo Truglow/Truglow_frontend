@@ -6,9 +6,10 @@ export default function ContactHero() {
       <div className="absolute inset-0 opacity-30">
         <Image
           src="/contact-hero-bg.webp"
-          alt="Contact Tru Glow Clinic"
+          alt="Contact Tru Glow Skin and Hair Clinic in Manikonda and HITEC City, Hyderabad"
           fill
           priority
+          sizes="100vw"
           className="object-cover"
         />
       </div>

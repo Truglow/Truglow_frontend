@@ -119,8 +119,9 @@ export default function GalleryGrid() {
                           >
                             <Image
                               src={image.src}
-                              alt={image.title}
+                              alt={`${image.title} — ${image.description} at Tru Glow Clinic Hyderabad`}
                               fill
+                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                               className="object-cover transition-transform duration-500 group-hover:scale-110"
                             />
                             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all flex items-center justify-center">
@@ -135,8 +136,9 @@ export default function GalleryGrid() {
                             {selectedImage && (
                               <Image
                                 src={selectedImage}
-                                alt="Enlarged view"
+                                alt={`${image.title} — ${image.description} at Tru Glow Clinic Hyderabad`}
                                 fill
+                                sizes="(max-width: 1024px) 95vw, 896px"
                                 className="object-contain"
                               />
                             )}
@@ -144,7 +146,7 @@ export default function GalleryGrid() {
                         </DialogContent>
                       </Dialog>
                       <div className="p-4 bg-white">
-                        <h3 className="font-semibold text-gray-900">{image.title}</h3>
+                        <h2 className="font-semibold text-gray-900">{image.title}</h2>
                         <p className="text-sm text-gray-600">{image.description}</p>
                       </div>
                     </div>

@@ -1,22 +1,42 @@
 import type { Metadata } from "next"
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
+import {
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+  buildPageMetadata,
+  buildWebPageSchema,
+} from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Terms & Conditions | Tru Glow Clinic Hyderabad",
-  description: "Read the clinical treatment guidelines, refund policies, package validity terms, and booking conditions at Tru Glow Hair & Skin Clinic.",
-  keywords: "Tru Glow terms, package validity, clinical guidelines, refund policy, clinic regulations Hyderabad",
+  title: "Clinic Terms & Booking Guidelines | Tru Glow Hyderabad",
+  description: "Read the clinical treatment guidelines, refund policies, package validity terms, and booking conditions at Tru Glow Hair & Skin Clinic in Hyderabad.",
+  keywords: "Tru Glow terms and conditions, package validity, clinical guidelines Hyderabad, Tru Glow clinic policy",
   path: "/terms",
+  ogImage: "/hero-slide-1.webp",
+  ogImageAlt: "Tru Glow Hair & Skin Clinic Hyderabad terms and patient guidelines",
 })
 
 export default function TermsPage() {
   return (
     <div className="min-h-screen bg-gray-50 py-12">
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Terms & Conditions", path: "/terms" },
-        ])}
+        data={buildWebPageSchema({
+          path: "/terms",
+          name: "Clinic Terms & Booking Guidelines | Tru Glow Hyderabad",
+          description:
+            "Read the clinical treatment guidelines, refund policies, package validity terms, and booking conditions at Tru Glow Hair & Skin Clinic in Hyderabad.",
+          pageType: "WebPage",
+        })}
+      />
+      <JsonLd data={buildOrganizationSchema()} />
+      <JsonLd
+        data={buildBreadcrumbSchema(
+          [
+            { name: "Home", path: "/" },
+            { name: "Terms & Conditions", path: "/terms" },
+          ],
+          "/terms"
+        )}
       />
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-8 md:p-12">

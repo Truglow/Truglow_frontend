@@ -7,7 +7,11 @@ import { Search, ChevronDown, ChevronUp, MessageSquare, Phone, MapPin, ExternalL
 import { Button } from "@/components/ui/button"
 
 import { faqItems, type FAQItem } from "@/lib/faq-data"
-import { buildBreadcrumbSchema } from "@/lib/seo"
+import {
+  buildBreadcrumbSchema,
+  buildFaqPageSchema,
+  buildOrganizationSchema,
+} from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
 
 export default function FAQPage() {
@@ -103,29 +107,16 @@ export default function FAQPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50/50">
+      <JsonLd data={buildFaqPageSchema(faqItems)} />
+      <JsonLd data={buildOrganizationSchema()} />
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "FAQs", path: "/faq" },
-        ])}
-      />
-      {/* FAQ Schema for SEO */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": faqItems.map((item) => ({
-              "@type": "Question",
-              "name": item.question,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": item.answer.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1"),
-              },
-            })),
-          }),
-        }}
+        data={buildBreadcrumbSchema(
+          [
+            { name: "Home", path: "/" },
+            { name: "FAQs", path: "/faq" },
+          ],
+          "/faq"
+        )}
       />
       {/* FAQ Hero Header */}
       <div className="relative bg-amber-900 text-white overflow-hidden py-16 md:py-24">
@@ -133,9 +124,10 @@ export default function FAQPage() {
         <div className="absolute inset-0 opacity-20">
           <Image
             src="/procedure-hero-bg.webp"
-            alt="FAQ Banner Bg"
+            alt="Frequently asked questions on dermatology and hair transplant care at Tru Glow Hyderabad"
             fill
             priority
+            sizes="100vw"
             className="object-cover"
           />
         </div>
@@ -171,9 +163,9 @@ export default function FAQPage() {
           {/* Filters Column */}
           <div className="lg:col-span-4 space-y-6">
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 sticky top-28">
-              <h3 className="font-bold text-gray-900 text-lg mb-4 pb-2 border-b border-gray-100">
+              <h2 className="font-bold text-gray-900 text-lg mb-4 pb-2 border-b border-gray-100">
                 FAQ Categories
-              </h3>
+              </h2>
               <div className="flex flex-col gap-2">
                 {categories.map((cat) => (
                   <button
@@ -219,9 +211,9 @@ export default function FAQPage() {
                         onClick={() => toggleAccordion(idx)}
                         className="w-full flex items-center justify-between p-6 text-left focus:outline-none group"
                       >
-                        <h4 className="text-base md:text-lg font-bold text-gray-900 group-hover:text-amber-700 transition-colors pr-6">
+                        <h3 className="text-base md:text-lg font-bold text-gray-900 group-hover:text-amber-700 transition-colors pr-6">
                           {faq.question}
-                        </h4>
+                        </h3>
                         <span className="flex-shrink-0 w-8 h-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center transition-transform group-hover:bg-amber-100">
                           {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                         </span>
@@ -247,7 +239,7 @@ export default function FAQPage() {
                 <div className="w-16 h-16 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-6 text-amber-600 text-3xl">
                   ❓
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">No Matching FAQs</h3>
+                <h2 className="text-lg font-bold text-gray-900 mb-2">No Matching FAQs</h2>
                 <p className="text-gray-600 text-sm mb-6">
                   We couldn't find any FAQs matching your query "{searchQuery}". Please browse the categories on the left or try another search term.
                 </p>
@@ -266,16 +258,31 @@ export default function FAQPage() {
             {/* Quick Contact CTA Footer */}
             <div className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-100 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 mt-12 shadow-sm">
               <div className="space-y-2 text-center md:text-left">
-                <h4 className="text-xl font-bold text-amber-900 flex items-center gap-2 justify-center md:justify-start">
+                <h2 className="text-xl font-bold text-amber-900 flex items-center gap-2 justify-center md:justify-start">
                   <MessageSquare className="h-5 w-5 text-amber-600" /> Still Have Questions?
-                </h4>
+                </h2>
                 <p className="text-sm text-amber-800/80 leading-relaxed max-w-md">
-                  Our clinical coordinators are available to answer any questions about treatments, branch availability, or appointment rescheduling.
+                  Our clinical coordinators are available to answer questions about treatments,{" "}
+                  <Link href="/doctors" className="underline font-medium text-amber-900">
+                    specialist doctors
+                  </Link>
+                  ,{" "}
+                  <Link href="/contact" className="underline font-medium text-amber-900">
+                    Manikonda &amp; HITEC City clinics
+                  </Link>
+                  , or scheduling.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
                 <Button
                   className="bg-amber-600 hover:bg-amber-700 text-white rounded-lg flex items-center gap-2 justify-center py-5 shadow-md shadow-amber-600/10"
+                  asChild
+                >
+                  <Link href="/appointment">Book Appointment</Link>
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-amber-200 hover:bg-amber-100/50 text-amber-800 rounded-lg flex items-center gap-2 justify-center py-5"
                   asChild
                 >
                   <a href="https://wa.me/917799427273" target="_blank" rel="noopener noreferrer">

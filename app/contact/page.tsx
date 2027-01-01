@@ -8,16 +8,19 @@ import {
   buildMedicalClinicsSchema,
   buildOrganizationSchema,
   buildPageMetadata,
+  buildWebPageSchema,
 } from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Tru Glow Clinic | Manikonda & HITEC City, Hyderabad",
+  title: "Contact Dermatologists in Manikonda & HITEC City | Tru Glow",
   description:
-    "Contact Tru Glow Clinic in Manikonda and HITEC City, Hyderabad for hair transplant, dermatology, laser, and cosmetic surgery consultations. Call +91 7799427273.",
-  keywords: "contact Tru Glow Clinic, Tru Glow Clinic Manikonda, Tru Glow Clinic HITEC City, dermatologist near me Hyderabad, Alkapur Township clinic, SMR Vinay Technopolis clinic",
+    "Visit Tru Glow Skin & Hair Clinic in Alkapur Township, Manikonda or SMR Vinay Technopolis near Kothaguda, HITEC City, Hyderabad. Call +91 7799427273.",
+  keywords:
+    "dermatologist in Manikonda, skin clinic in Manikonda, skin clinic in HITEC City, dermatologist near Kothaguda, contact Tru Glow Clinic Hyderabad",
   path: "/contact",
   ogImage: "/contact-hero-bg.webp",
+  ogImageAlt: "Tru Glow Clinic contact details for Manikonda and HITEC City, Hyderabad",
 })
 
 export default function ContactPage() {
@@ -25,15 +28,27 @@ export default function ContactPage() {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <JsonLd
+        data={buildWebPageSchema({
+          path: "/contact",
+          name: "Contact Dermatologists in Manikonda & HITEC City | Tru Glow",
+          description:
+            "Visit Tru Glow Skin & Hair Clinic in Alkapur Township, Manikonda or SMR Vinay Technopolis near Kothaguda, HITEC City, Hyderabad. Call +91 7799427273.",
+          pageType: "ContactPage",
+        })}
+      />
       <JsonLd data={buildOrganizationSchema()} />
       {clinicSchemas.map((clinic) => (
         <JsonLd key={clinic["@id"]} data={clinic} />
       ))}
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Contact Us", path: "/contact" },
-        ])}
+        data={buildBreadcrumbSchema(
+          [
+            { name: "Home", path: "/" },
+            { name: "Contact Us", path: "/contact" },
+          ],
+          "/contact"
+        )}
       />
       <ContactHero />
       <div className="container mx-auto px-4 py-12 grid md:grid-cols-2 gap-8">

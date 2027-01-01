@@ -48,7 +48,7 @@ export const blogGuides: BlogGuideItem[] = [
     quickAnswer:
       "Complete reference quick-answer copy has not yet been provided in this repository. Evaluation for hair transplantation at Tru Glow is led by qualified dermatologists and surgeons at our Manikonda and HITEC City clinics using trichoscopy, donor density planning, and FUE, Sapphire FUE, or DHI techniques.",
     bodyParagraphs: [
-      "Note: Full supplied text for Guide 1 was not attached in the prompt payload, so unverified claims are omitted. You can read our dermatologist-reviewed deep-dive articles below for verified procedural details, recovery timelines, and technique comparisons.",
+      "Note: Full supplied text for Guide 1 was not attached in the prompt payload, so unverified claims are omitted. You can read our doctor-authored clinical guides below for procedural details, recovery timelines, and technique comparisons.",
     ],
     relatedSlugs: ["fue-dhi", "sapphire-fue-hair-transplant", "transplant-recovery"],
     bookingHref: "/appointment?category=hair&service=Hair%20Regrowth%20%26%20Transplantation",

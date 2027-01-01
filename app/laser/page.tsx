@@ -1,18 +1,26 @@
 import type { Metadata } from "next"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { serviceCategories } from "@/lib/services-data"
 import Image from "next/image"
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
+import {
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+  buildPageMetadata,
+  buildServicesListSchema,
+  buildWebPageSchema,
+} from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
+import { DepartmentSpecialists } from "@/components/doctors/department-specialists"
 
 export const metadata: Metadata = buildPageMetadata({
-    title: "Laser Hair Removal & Scar Care | Tru Glow Hyderabad",
-    description: "Targeted and full body laser hair reduction and scar treatments at Tru Glow Clinic in Manikonda & HITEC City, Hyderabad.",
-    keywords: "laser hair removal Hyderabad, full body laser hair removal, laser hair removal cost Hyderabad, permanent hair removal Hyderabad, diode laser hair removal, laser treatment face, laser scar treatment Hyderabad, laser skin resurfacing, laser tattoo removal Hyderabad, laser pigmentation treatment, best laser clinic Hyderabad, laser clinic Manikonda, laser clinic HITEC City, painless laser hair removal, underarm laser hair removal Hyderabad",
+    title: "Laser Hair Removal & Laser Care in Hyderabad | Tru Glow",
+    description: "Full body and targeted laser hair removal for face, underarms, and bikini plus laser scar care at Tru Glow in Manikonda & HITEC City, Hyderabad.",
+    keywords: "laser hair removal Hyderabad, full body laser hair removal Hyderabad, laser clinic Manikonda, laser clinic HITEC City, diode laser hair reduction, laser scar treatment Hyderabad",
     path: "/laser",
     ogImage: "/laser-hero.webp",
+    ogImageAlt: "Laser hair removal and scar care treatments at Tru Glow Hyderabad",
 })
 
 export default function LaserPage() {
@@ -21,25 +29,47 @@ export default function LaserPage() {
     return (
         <div className="min-h-screen bg-gray-50">
             <JsonLd
-                data={buildBreadcrumbSchema([
-                    { name: "Home", path: "/" },
-                    { name: "Laser Treatments", path: "/laser" },
-                ])}
+                data={buildWebPageSchema({
+                    path: "/laser",
+                    name: "Laser Hair Removal & Laser Care in Hyderabad | Tru Glow",
+                    description:
+                        "Full body and targeted laser hair removal for face, underarms, and bikini plus laser scar care at Tru Glow in Manikonda & HITEC City, Hyderabad.",
+                    pageType: "MedicalWebPage",
+                })}
+            />
+            <JsonLd data={buildOrganizationSchema()} />
+            <JsonLd
+                data={buildServicesListSchema({
+                    path: "/laser",
+                    listName: "Laser Hair Removal & Laser Services at Tru Glow Clinic Hyderabad",
+                    serviceType: "Laser Dermatology",
+                    services: laserServices,
+                })}
+            />
+            <JsonLd
+                data={buildBreadcrumbSchema(
+                    [
+                        { name: "Home", path: "/" },
+                        { name: "Laser Treatments", path: "/laser" },
+                    ],
+                    "/laser"
+                )}
             />
             {/* Hero Section */}
             <div className="relative bg-amber-900 text-white py-24 overflow-hidden">
                 <div className="absolute inset-0 opacity-20">
                     <Image
                         src="/laser-hero.webp"
-                        alt="Laser Treatments"
+                        alt="Laser hair removal and laser skin care at Tru Glow Clinic Hyderabad"
                         fill
                         priority
+                        sizes="100vw"
                         className="object-cover"
                     />
                 </div>
                 <div className="container mx-auto px-4 relative z-10">
                     <div className="max-w-4xl mx-auto text-center">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-6">⚡ Laser Treatments</h1>
+                        <h1 className="text-4xl md:text-5xl font-bold mb-6"><span aria-hidden="true">⚡ </span>Laser Treatments</h1>
                         <p className="text-xl md:text-2xl mb-8">
                             Advanced laser technology for skin perfection
                         </p>
@@ -62,20 +92,19 @@ export default function LaserPage() {
                                             src={service.icon}
                                             alt={service.title}
                                             fill
+                                            sizes="64px"
                                             className="object-contain"
                                         />
                                     </div>
-                                    <CardTitle className="text-2xl text-primary">{service.title}</CardTitle>
+                                    <h2 className="text-2xl font-semibold leading-none tracking-tight text-primary">{service.title}</h2>
                                     <p className="text-gray-600 mt-2">{service.description}</p>
                                 </CardHeader>
                                 <CardContent className="flex flex-col flex-grow">
-                                    <div className="space-y-4 flex-grow">
-                                        {service.details.slice(0, 2).map((detail, idx) => (
-                                            <p key={idx} className="text-sm text-gray-700">
-                                                • {detail}
-                                            </p>
+                                    <ul className="space-y-3 flex-grow list-disc pl-5 text-sm text-gray-700">
+                                        {service.details.map((detail, idx) => (
+                                            <li key={idx}>{detail}</li>
                                         ))}
-                                    </div>
+                                    </ul>
                                     <div className="mt-8 flex flex-col space-y-3">
                                         <Button asChild variant="outline" className="w-full border-primary text-primary hover:bg-primary/5 transition-colors">
                                             <Link href="/procedure?tab=laser">
@@ -94,6 +123,13 @@ export default function LaserPage() {
                     </div>
                 </div>
             </div>
+
+            {/* Department Specialists */}
+            <DepartmentSpecialists
+                category="laser"
+                heading="Doctors Overseeing Laser Treatments"
+                subheading="Laser wavelengths, patch testing, and skin-type settings calibrated under dermatologist supervision."
+            />
 
             {/* CTA Section */}
             <div className="bg-gradient-to-r from-primary to-primary/80 text-white py-20">

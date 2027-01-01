@@ -4,19 +4,33 @@ export type BlogContentBlock =
   | { type: "list"; items: string[] }
   | { type: "quote"; text: string }
 
+export type BlogReference = {
+  title: string
+  publisher: string
+  url: string
+}
+
 export type BlogPost = {
   slug: string
   title: string
+  seoTitle?: string
   excerpt: string
+  seoDescription?: string
   category: "skin" | "hair" | "laser" | "plastic" | "drips"
   categoryLabel: string
   image: string
   emoji: string
   author: string
   authorRole: string
+  reviewedBy?: string
+  reviewedRole?: string
+  reviewedBySlug?: string
   date: string
   isoDate?: string
+  lastReviewed?: string
+  lastReviewedIso?: string
   readTime: string
+  references?: BlogReference[]
   content: BlogContentBlock[]
 }
 
@@ -24,35 +38,55 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "fue-dhi",
     title: "FUE vs DHI Hair Transplant: Which One is Right for You?",
-    excerpt: "Both FUE and DHI are world-class hair restoration techniques — but they work differently and suit different patients. Here's everything you need to know before deciding.",
+    seoTitle: "FUE vs DHI Hair Transplant in Hyderabad | Tru Glow",
+    excerpt: "Both FUE and DHI are modern hair restoration techniques — but they work differently and suit different patients. Here's what to know before deciding.",
+    seoDescription: "Compare FUE (Follicular Unit Excision) and DHI hair transplant methods, graft survival, density planning, and recovery with Dr. Pranay Reddy in Hyderabad.",
     category: "hair",
     categoryLabel: "Hair Transplant",
     image: "/hair-hero.webp",
     emoji: "💆",
     author: "Dr. Pranay Reddy",
-    authorRole: "Consultant Hair Transplant Surgeon",
-    date: "June 2024",
+    authorRole: "Dermatologist & Hair Transplant Surgeon",
+    date: "June 15, 2024",
+    isoDate: "2024-06-15",
     readTime: "8 min read",
+    references: [
+      {
+        title: "Follicular Unit Transplantation & Excision (FUT vs FUE)",
+        publisher: "International Society of Hair Restoration Surgery (ISHRS)",
+        url: "https://ishrs.org/follicular-unit-transplantation-extraction/",
+      },
+      {
+        title: "Surgical Treatments for Hair Loss",
+        publisher: "International Society of Hair Restoration Surgery (ISHRS)",
+        url: "https://ishrs.org/patients/treatments-for-hair-loss/surgical-treatments/",
+      },
+      {
+        title: "Hair Transplant Surgery Overview",
+        publisher: "NHS UK",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/hair-transplant/",
+      },
+    ],
     content: [
       {
         type: "paragraph",
-        text: "If you've researched hair transplants, you've almost certainly come across two acronyms: FUE (Follicular Unit Extraction) and DHI (Direct Hair Implantation). Both are modern, minimally invasive, and highly effective — but they differ in technique, ideal candidate profile, and what kind of result they're best suited to deliver.",
+        text: "If you've researched <a href=\"/hair\">hair transplant treatments in Hyderabad</a>, you've almost certainly come across two acronyms: FUE (Follicular Unit Excision, also widely referred to as Follicular Unit Extraction) and DHI (Direct Hair Implantation). Both are minimally invasive surgical approaches — but they differ in how recipient sites are created and which candidate profiles they suit best.",
       },
       {
         type: "heading",
-        text: "What is FUE?",
+        text: "What is FUE (Follicular Unit Excision)?",
       },
       {
         type: "paragraph",
-        text: "FUE is the world's most widely performed hair transplant technique. Individual hair follicles are extracted one by one from the donor area (typically the back and sides of the scalp) using a precision micro-punch tool — typically 0.6–0.9mm in diameter. These grafts are then implanted into pre-made recipient channels at the front, top, or crown of the scalp.",
+        text: "FUE is the most widely performed modern hair transplant technique. Individual hair follicles are harvested one by one from the permanent donor area (typically the back and sides of the scalp) using a precision micro-punch tool — typically 0.6–0.9mm in diameter. These grafts are then placed into pre-made recipient channels across the hairline, mid-scalp, or crown. Surgeons may use steel slits or crystal blades, as explained in our <a href=\"/blog/sapphire-fue-hair-transplant\">Sapphire FUE guide</a>.",
       },
       {
         type: "paragraph",
-        text: "Key advantages of FUE: no linear scar, faster recovery than older strip techniques, highly natural results when performed by an experienced surgeon, and the ability to harvest up to 4000+ grafts in a single session.",
+        text: "Key advantages of FUE include no linear strip scar, quicker donor recovery than traditional strip surgery, natural growth direction when planned carefully, and the flexibility to harvest larger graft numbers when donor density safely allows.",
       },
       {
         type: "heading",
-        text: "What is DHI?",
+        text: "What is DHI (Direct Hair Implantation)?",
       },
       {
         type: "paragraph",
@@ -91,22 +125,37 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "The honest truth? At Tru Glow, both techniques deliver outstanding results in the right hands. The most important factor is <em>who</em> performs your transplant — not which acronym they use. During your consultation, our surgeon will assess your hair loss pattern, donor density, and goals to recommend the right approach for you specifically.",
+        text: "The honest clinical takeaway: at Tru Glow, technique selection follows anatomy rather than marketing trends. Who plans your hairline, protects your donor area, and handles grafts matters most. During your visit with <a href=\"/doctors/dr-pranay-reddy\">Dr. Pranay Reddy</a> or our surgical team, we evaluate your thinning pattern, donor density, and <a href=\"/blog/transplant-recovery\">recovery timeline expectations</a> before recommending <a href=\"/appointment?doctor=dr-pranay-reddy&category=hair\">an individualized surgical plan</a>.",
       },
     ],
   },
   {
     slug: "hair-loss-causes",
     title: "Why You're Losing Hair: The 7 Most Common Causes in India",
+    seoTitle: "7 Common Causes of Hair Loss in India | Tru Glow Hyderabad",
     excerpt: "From hormonal imbalances to diet deficiencies and stress — hair loss has many triggers. Understanding yours is the first step to stopping it.",
+    seoDescription: "Explore 7 common causes of hair loss in India including androgenetic alopecia, iron/B12 deficiencies, thyroid imbalance, PCOS, and telogen effluvium.",
     category: "hair",
     categoryLabel: "Hair Loss",
     image: "/real-photos/13.webp",
     emoji: "🔬",
     author: "Dr. Pranay Reddy",
-    authorRole: "Consultant Hair Transplant Surgeon",
-    date: "June 2024",
+    authorRole: "Dermatologist & Hair Transplant Surgeon",
+    date: "June 15, 2024",
+    isoDate: "2024-06-15",
     readTime: "10 min read",
+    references: [
+      {
+        title: "Hair Loss: Diagnosis and Treatment",
+        publisher: "American Academy of Dermatology (AAD)",
+        url: "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat",
+      },
+      {
+        title: "Patient Education Guide: Hair Loss",
+        publisher: "Indian Association of Dermatologists, Venereologists and Leprologists (IADVL)",
+        url: "https://public.iadvl.org/hair-loss",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -118,7 +167,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "The most common cause — responsible for roughly 95% of hair loss in men and a significant proportion in women. It's genetic and driven by DHT (dihydrotestosterone), a hormone that miniaturises hair follicles over time. In men, it follows the classic Norwood pattern; in women, diffuse thinning across the top of the scalp. Treatment: FUE/DHI transplant, PRP, Minoxidil, Finasteride (men), Spironolactone (women).",
+        text: "The most common cause — responsible for a large majority of genetic hair loss in men and a significant proportion in women. Driven by sensitivity to DHT (dihydrotestosterone), hair follicles miniaturise gradually over time. Depending on stage and dermoscopy findings, management options discussed with a specialist can include prescription therapies, <a href=\"/blog/prp-review\">PRP</a> or <a href=\"/blog/gfc-vs-prp-hair-loss\">GFC therapy</a>, or <a href=\"/blog/fue-dhi\">FUE/DHI hair transplantation</a>.",
       },
       {
         type: "heading",
@@ -174,26 +223,41 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "If you're losing more than 100 hairs per day, noticing a widening parting, visible thinning at the temples or crown, or patchy loss — book a trichology consultation at Tru Glow. We'll run a complete scalp analysis, blood panel review, and dermoscopy to identify your specific cause and recommend the right treatment plan.",
+        text: "If you're losing noticeably more hair than usual, seeing a widening parting, thinning at the temples or crown, or patchy shedding — book a scalp evaluation with <a href=\"/doctors/dr-pranay-reddy\">Dr. Pranay Reddy</a> at Tru Glow (<a href=\"/contact\">Manikonda or HITEC City</a>). We combine clinical dermoscopy, blood-work review, and targeted <a href=\"/hair\">hair restoration treatments</a> via <a href=\"/appointment?doctor=dr-pranay-reddy&category=hair\">online booking</a>.",
       },
     ],
   },
   {
     slug: "acne-scars",
     title: "Acne Scars in Your 20s & 30s: What Actually Works",
-    excerpt: "Not all acne scar treatments are created equal. A dermatologist's honest guide to what works, what doesn't, and what to expect from professional treatment.",
+    seoTitle: "Acne Scar Treatment Guide: Lasers & Subcision | Tru Glow",
+    excerpt: "Not all acne scar treatments are created equal. A dermatologist's honest guide to scar types, clinical procedures, and realistic expectations.",
+    seoDescription: "Learn how dermatologists treat ice-pick, boxcar, and rolling acne scars plus post-acne marks with fractional laser, subcision, TCA CROSS, and PRP in Hyderabad.",
     category: "skin",
     categoryLabel: "Skin Care",
     image: "/real-photos/11.webp",
     emoji: "✨",
     author: "Dr. Vyshali Reddy",
-    authorRole: "Senior Aesthetic Dermatologist",
-    date: "June 2024",
+    authorRole: "Consultant Dermatologist",
+    date: "June 15, 2024",
+    isoDate: "2024-06-15",
     readTime: "7 min read",
+    references: [
+      {
+        title: "Acne Scars: Diagnosis and Treatment",
+        publisher: "American Academy of Dermatology (AAD)",
+        url: "https://www.aad.org/public/diseases/acne/derm-treat/scars/treatment",
+      },
+      {
+        title: "Acne Vulgaris Patient Information",
+        publisher: "Indian Association of Dermatologists, Venereologists and Leprologists (IADVL)",
+        url: "https://public.iadvl.org/acne",
+      },
+    ],
     content: [
       {
         type: "paragraph",
-        text: "Acne scars are one of the most emotionally difficult skin concerns — and one of the most commonly under-treated. Many patients spend years covering them with makeup or accepting them as permanent, when in reality, today's dermatological treatments can dramatically reduce even the deepest scars.",
+        text: "Acne scars are one of the most frustrating skin concerns — and frequently under-treated. Before scarring procedures begin, dermatologists stabilize active breakouts first. Once skin is calm, <a href=\"/skin\">targeted clinical acne scar treatments</a> can noticeably smooth depressed scars and fade post-acne marks.",
       },
       {
         type: "heading",
@@ -218,43 +282,51 @@ export const blogPosts: BlogPost[] = [
         text: "The Treatments That Actually Work",
       },
       {
-        type: "paragraph",
-        text: "<strong>Fractional CO2 Laser:</strong> The most powerful resurfacing tool available. Ablates damaged skin in a controlled pattern, stimulating significant collagen remodelling. 3–5 sessions with 4–6 weeks between each typically achieve 50–70% improvement in boxcar and rolling scars. Requires 5–7 days downtime per session.",
-      },
-      {
-        type: "paragraph",
-        text: "<strong>Subcision:</strong> A needle is inserted under rolling scars to cut the fibrous bands tethering the scar to deeper tissue. Often the most dramatic single-treatment improvement for rolling scars. Usually combined with filler or PRP to prevent re-attachment.",
-      },
-      {
-        type: "paragraph",
-        text: "<strong>TCA CROSS:</strong> High-concentration TCA is applied precisely to the base of ice-pick scars with a toothpick, causing controlled destruction and regrowth of healthier tissue within the scar column. 3–5 monthly sessions typical.",
-      },
-      {
-        type: "paragraph",
-        text: "<strong>PRP Micro-needling:</strong> Micro-needles create controlled wound channels that trigger collagen synthesis; simultaneously PRP is infused to accelerate healing. Excellent for diffuse shallow scarring and PIH. Minimal downtime — redness for 24 hours.",
+        type: "list",
+        items: [
+          "<strong>Fractional CO2 Laser:</strong> Resurfaces uneven texture and stimulates controlled dermal collagen remodelling. Staged sessions (typically spaced 4–6 weeks apart) improve boxcar and rolling scars, with around 5–7 days of social downtime per sitting.",
+          "<strong>Subcision:</strong> A fine sterile needle releases fibrous bands tethering depressed rolling scars beneath the skin, often paired with PRP or biostimulatory support to limit re-tethering.",
+          "<strong>TCA CROSS:</strong> Targeted high-strength trichloroacetic acid placed within narrow ice-pick scar bases prompts focal collagen repair across spaced monthly visits.",
+          "<strong>PRP Microneedling & Chemical Peels:</strong> Microneedling triggers controlled healing while <a href=\"/blog/chemical-peels-hyperpigmentation-acne\">medical chemical peels</a> and Q-switched laser toning help clear co-existing post-inflammatory dark marks.",
+        ],
       },
       {
         type: "heading",
-        text: "Realistic Expectations",
+        text: "Realistic Expectations & Next Steps",
       },
       {
         type: "paragraph",
-        text: "No treatment achieves 100% scar removal — but 60–80% improvement is realistic with a well-designed protocol. At Tru Glow, we create a combined treatment plan that addresses all scar types simultaneously, maximising your result across a 4–6 month course of treatment.",
+        text: "No treatment achieves 100% scar removal — meaningful improvement (often 60–80% depending on scar depth, skin type, and adherence) builds gradually across a 4–6 month combined protocol. Schedule an assessment with <a href=\"/doctors/dr-vyshali-reddy\">Dr. Vyshali Reddy</a> via our <a href=\"/appointment?doctor=dr-vyshali-reddy&category=skin\">appointment page</a> to map which scar types are present.",
       },
     ],
   },
   {
     slug: "melasma",
     title: "Melasma & Pigmentation: Why It Keeps Coming Back (And How to Stop It)",
-    excerpt: "Melasma is one of the most stubborn skin concerns — especially for Indian women. Here's the dermatologist-approved protocol that actually works long-term.",
+    seoTitle: "Melasma & Pigmentation Care in Indian Skin | Tru Glow",
+    excerpt: "Melasma is one of the most stubborn skin concerns — especially in Indian skin tones. Learn why pigment rebounds and how dermatologists manage it long-term.",
+    seoDescription: "Why melasma recurs in Indian skin tones and how broad-spectrum SPF, medical topicals, chemical peels, and low-fluence laser toning control pigmentation.",
     category: "skin",
     categoryLabel: "Skin Care",
     image: "/real-photos/7.webp",
     emoji: "☀️",
     author: "Dr. Vyshali Reddy",
-    authorRole: "Senior Aesthetic Dermatologist",
-    date: "June 2024",
+    authorRole: "Consultant Dermatologist",
+    date: "June 15, 2024",
+    isoDate: "2024-06-15",
     readTime: "6 min read",
+    references: [
+      {
+        title: "Melasma: Overview, Triggers & Management",
+        publisher: "American Academy of Dermatology (AAD)",
+        url: "https://www.aad.org/public/diseases/a-z/melasma-overview",
+      },
+      {
+        title: "Melasma Patient Information",
+        publisher: "Indian Association of Dermatologists, Venereologists and Leprologists (IADVL)",
+        url: "https://public.iadvl.org/melasma",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -306,26 +378,41 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Melasma can be controlled — but it requires a committed, multi-pronged approach and a dermatologist who understands its nuances. At Tru Glow, we have refined our melasma protocol over thousands of patients and consistently achieve lasting, visible clearing that patients maintain with simple monthly maintenance sessions.",
+        text: "Melasma requires consistent, multi-pronged medical control rather than one-off facials or harsh over-the-counter bleaching creams. At Tru Glow, <a href=\"/doctors/dr-vyshali-reddy\">Dr. Vyshali Reddy</a> and our dermatology team design tailored <a href=\"/skin\">pigmentation &amp; melasma care plans</a> combining photoprotection, <a href=\"/blog/chemical-peels-hyperpigmentation-acne\">gentle clinical peels</a>, and calibrated laser toning — book an evaluation on our <a href=\"/appointment?doctor=dr-vyshali-reddy&category=skin\">appointment scheduler</a>.",
       },
     ],
   },
   {
     slug: "transplant-recovery",
     title: "Hair Transplant Recovery: Week-by-Week Timeline & What to Expect",
-    excerpt: "The complete guide to hair transplant recovery — from the first 24 hours to month 12 when your results fully reveal themselves. No surprises.",
+    seoTitle: "Hair Transplant Recovery Timeline: Week by Week | Tru Glow",
+    excerpt: "The complete guide to hair transplant recovery — from the first 24 hours to month 12 when results mature. Know what is normal at each stage.",
+    seoDescription: "Week-by-week FUE and DHI hair transplant recovery timeline covering swelling, scab shedding, shock loss, early regrowth, and 12-month results at Tru Glow.",
     category: "hair",
     categoryLabel: "Hair Transplant",
     image: "/real-photos/2.webp",
     emoji: "🌱",
     author: "Dr. Pranay Reddy",
-    authorRole: "Consultant Hair Transplant Surgeon",
-    date: "June 2024",
+    authorRole: "Dermatologist & Hair Transplant Surgeon",
+    date: "June 15, 2024",
+    isoDate: "2024-06-15",
     readTime: "9 min read",
+    references: [
+      {
+        title: "What Is FUE (Follicular Unit Excision)?",
+        publisher: "International Society of Hair Restoration Surgery (ISHRS)",
+        url: "https://ishrs.org/fue-what-is-it/",
+      },
+      {
+        title: "Hair Transplant Recovery & Safety Guide",
+        publisher: "NHS UK",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/hair-transplant/",
+      },
+    ],
     content: [
       {
         type: "paragraph",
-        text: "One of the most common questions our hair transplant patients ask is: 'What exactly happens after the procedure?' The honest answer is that recovery is straightforward — but understanding the timeline helps manage expectations and avoid unnecessary anxiety.",
+        text: "One of the most common questions patients ask when comparing <a href=\"/blog/fue-dhi\">FUE and DHI hair transplants</a> is: 'What happens week by week after surgery?' Recovery is usually straightforward, and understanding each healing stage helps avoid unnecessary worry.",
       },
       {
         type: "heading",
@@ -373,22 +460,37 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "By month 9, 80% of your result is visible. The final, complete result — in terms of density, texture, and coverage — is typically seen at month 12. At Tru Glow, we schedule a 12-month follow-up to assess your result and recommend any supplementary treatments (such as PRP maintenance) if desired.",
+        text: "By month 9, roughly 80% of visible maturation is typically reached, with full texture and density maturing around month 12 (timing varies per individual). Follow-up visits with <a href=\"/doctors/dr-pranay-reddy\">Dr. Pranay Reddy</a> monitor healing and evaluate whether supportive <a href=\"/blog/prp-review\">PRP maintenance</a> fits your <a href=\"/hair\">hair restoration plan</a>. Have specific questions? Explore our <a href=\"/faq\">transplant FAQs</a> or <a href=\"/appointment?doctor=dr-pranay-reddy&category=hair\">book a follow-up consultation</a>.",
       },
     ],
   },
   {
     slug: "rhinoplasty-guide",
     title: "Rhinoplasty in India: What's Possible, What's Not, and How to Choose Your Surgeon",
-    excerpt: "Nose surgery is one of the most requested and most misunderstood cosmetic procedures. An honest, detailed guide from our board-certified plastic surgeon.",
+    seoTitle: "Rhinoplasty Guide: Open vs Closed & Recovery | Tru Glow",
+    excerpt: "Nose surgery is one of the most technically demanding cosmetic procedures. An honest guide to functional and aesthetic rhinoplasty by our MCh plastic surgeon.",
+    seoDescription: "Understand what rhinoplasty can address, open vs closed surgical techniques, healing timelines, and how to choose a qualified plastic surgeon in Hyderabad.",
     category: "plastic",
     categoryLabel: "Plastic Surgery",
     image: "/plastic-hero.webp",
     emoji: "🌟",
     author: "Dr. Vijay Bhattipolu",
-    authorRole: "Consultant Surgeon",
-    date: "June 2024",
+    authorRole: "Plastic & Cosmetic Surgeon",
+    date: "June 15, 2024",
+    isoDate: "2024-06-15",
     readTime: "8 min read",
+    references: [
+      {
+        title: "Nose Reshaping (Rhinoplasty) Overview & Risks",
+        publisher: "NHS UK",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/nose-reshaping-rhinoplasty/",
+      },
+      {
+        title: "Choosing Who Will Do Your Cosmetic Procedure",
+        publisher: "NHS UK",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/choosing-who-will-do-your-procedure/",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -444,22 +546,37 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "This is the most important decision. Look for: board certification in plastic surgery (not just general surgery), specific rhinoplasty experience and volume, before-and-after photos from their own patients (not stock photos), and a surgeon who listens more than they talk in your consultation. At Tru Glow, we offer computer simulated previews so you can see and approve your likely result before committing to surgery.",
+        text: "Choosing a surgeon is the single most important decision in <a href=\"/plastic\">rhinoplasty and facial plastic surgery</a>. Look for dedicated MCh qualification in plastic and reconstructive surgery (not just general surgery), clear explanations of both nasal function and facial proportion, and honest discussion of limitations. During consultations with <a href=\"/doctors/dr-vijay-bhattipolu\">Dr. Vijay Bhattipolu</a> at Tru Glow, we review airway health, anatomical possibilities, and recovery requirements in detail — you can also compare surgical vs non-surgical balance in our <a href=\"/blog/dermal-fillers-facial-balancing\">facial balancing guide</a> or <a href=\"/appointment?doctor=dr-vijay-bhattipolu&category=plastic\">schedule an evaluation</a>.",
       },
     ],
   },
   {
     slug: "prp-review",
     title: "PRP for Hair Loss: Is It Worth It? An Evidence-Based Review",
-    excerpt: "PRP is everywhere — but does the science support the hype? Our dermatologist breaks down the research, realistic expectations, and who it works best for.",
+    seoTitle: "PRP for Hair Loss: Science, Candidacy & Results | Tru Glow",
+    excerpt: "Does Platelet-Rich Plasma support hair growth? Our dermatologist reviews clinical evidence, realistic expectations, and how PRP compares with GFC.",
+    seoDescription: "Evidence-based review of PRP therapy for early hair thinning, who responds best, typical session timelines, and how it compares to GFC in Hyderabad.",
     category: "hair",
     categoryLabel: "Hair Loss",
     image: "/real-photos/4.webp",
     emoji: "💊",
     author: "Dr. Vyshali Reddy",
-    authorRole: "Senior Aesthetic Dermatologist",
-    date: "June 2024",
+    authorRole: "Consultant Dermatologist",
+    date: "June 15, 2024",
+    isoDate: "2024-06-15",
     readTime: "7 min read",
+    references: [
+      {
+        title: "Hair Loss: Diagnosis and Treatment Options",
+        publisher: "American Academy of Dermatology (AAD)",
+        url: "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat",
+      },
+      {
+        title: "Patient Education Guide: Hair Loss",
+        publisher: "Indian Association of Dermatologists, Venereologists and Leprologists (IADVL)",
+        url: "https://public.iadvl.org/hair-loss",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -517,22 +634,37 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "For the right patient — yes. PRP is one of the most evidence-supported non-surgical hair loss treatments available, with a strong safety profile and measurable results. It's not a replacement for a transplant in advanced cases, but as a standalone treatment for early loss or as an adjunct to a transplant, it's genuinely excellent.",
+        text: "For properly selected patients with viable follicles, yes — PRP is one of the better-studied non-surgical <a href=\"/hair\">hair restoration therapies</a>. It does not replace a <a href=\"/blog/fue-dhi\">hair transplant</a> in advanced baldness, and many patients also ask how it compares with acellular <a href=\"/blog/gfc-vs-prp-hair-loss\">GFC therapy</a>. Schedule a dermoscopy check with <a href=\"/doctors/dr-vyshali-reddy\">Dr. Vyshali Reddy</a> or <a href=\"/doctors/dr-pranay-reddy\">Dr. Pranay Reddy</a> via our <a href=\"/appointment?doctor=dr-vyshali-reddy&category=hair\">booking page</a>.",
       },
     ],
   },
   {
     slug: "botox-30",
     title: "Botox at 30: Should You Start Early? A Dermatologist's Honest Answer",
-    excerpt: "Preventative Botox is trending among younger patients. Is it a smart investment or an overreaction? We look at the evidence and give you a straight answer.",
+    seoTitle: "Preventative Botox in Your 30s: Clinical Guide | Tru Glow",
+    excerpt: "Is preventative Botox in your late 20s or 30s helpful or unnecessary? Learn how dynamic lines form and when a dermatologist recommends conservative dosing.",
+    seoDescription: "Dermatologist guidance on preventative and Baby Botox for expression lines in your 30s, natural movement, and when SPF and skincare come first.",
     category: "skin",
     categoryLabel: "Anti-Ageing",
     image: "/real-photos/3.webp",
     emoji: "💎",
     author: "Dr. Vyshali Reddy",
-    authorRole: "Senior Aesthetic Dermatologist",
-    date: "June 2024",
+    authorRole: "Consultant Dermatologist",
+    date: "June 15, 2024",
+    isoDate: "2024-06-15",
     readTime: "6 min read",
+    references: [
+      {
+        title: "Botulinum Toxin Therapy Overview",
+        publisher: "American Academy of Dermatology (AAD)",
+        url: "https://www.aad.org/public/cosmetic/wrinkles/botulinum-toxin-overview",
+      },
+      {
+        title: "Choosing Who Will Do Your Cosmetic Procedure",
+        publisher: "NHS UK",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/choosing-who-will-do-your-procedure/",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -576,22 +708,37 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "If you're in your late 20s or 30s and see lines forms when you smile, frown, or squint — a conservative amount of Botox is a genuinely sensible preventative investment. If you're younger with no dynamic lines — focus on skincare, SPF, and sleep first. Come in for a consultation; we'll give you an honest assessment and recommend only what you actually need.",
+        text: "If you're in your late 20s or 30s and see dynamic lines forming when you smile, frown, or squint — a conservative dose may help soften crease progression. If you have no etched expression lines yet, consistent sunscreen and barrier care come first. Explore our <a href=\"/skin\">anti-ageing care</a>, compare structural options in our <a href=\"/blog/dermal-fillers-facial-balancing\">dermal fillers guide</a> and <a href=\"/blog/hifu-rf-skin-tightening\">HIFU vs RF article</a>, or consult <a href=\"/doctors/dr-vyshali-reddy\">Dr. Vyshali Reddy</a> (<a href=\"/appointment?doctor=dr-vyshali-reddy&category=plastic\">book online</a>).",
       },
     ],
   },
   {
     slug: "glutathione",
     title: "IV Glutathione for Skin Brightening: What the Science Actually Says",
-    excerpt: "Glutathione IV is the most requested beauty drip in Hyderabad. Here's what it does, what it doesn't do, how many sessions you need, and who it's best for.",
+    seoTitle: "IV Glutathione Skin Brightening: Clinical Facts | Tru Glow",
+    excerpt: "Understand how glutathione affects melanin biology, why evidence for cosmetic lightening remains mixed, and why physician screening is essential before any IV drip.",
+    seoDescription: "Objective overview of IV glutathione antioxidant mechanism, realistic brightening limits, clinical screening requirements, and dermatology alternatives in Hyderabad.",
     category: "drips",
     categoryLabel: "IV Drips",
     image: "/ivdrips-hero.webp",
     emoji: "💧",
     author: "Dr. Vyshali Reddy",
-    authorRole: "Senior Aesthetic Dermatologist",
-    date: "June 2024",
+    authorRole: "Consultant Dermatologist",
+    date: "June 15, 2024",
+    isoDate: "2024-06-15",
     readTime: "5 min read",
+    references: [
+      {
+        title: "Choosing Who Will Do Your Cosmetic Procedure",
+        publisher: "NHS UK",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/choosing-who-will-do-your-procedure/",
+      },
+      {
+        title: "Melasma: Overview, Triggers & Management",
+        publisher: "American Academy of Dermatology (AAD)",
+        url: "https://www.aad.org/public/diseases/a-z/melasma-overview",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -611,7 +758,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Oral glutathione supplements are poorly absorbed — the digestive system breaks them down before they reach systemic circulation. IV delivery bypasses digestion entirely, achieving near 100% bioavailability. This is why the results of IV glutathione are significantly more noticeable than oral supplementation.",
+        text: "Oral glutathione supplements are poorly absorbed — the digestive system breaks them down before they reach systemic circulation. IV delivery bypasses gastrointestinal breakdown directly into systemic circulation. However, clinical evidence for cosmetic skin brightening remains mixed, and any infusion should only follow physician eligibility screening.",
       },
       {
         type: "heading",
@@ -637,35 +784,49 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "heading",
-        text: "How Many Sessions?",
+        text: "Session Planning & Clinical Context",
       },
       {
         type: "paragraph",
-        text: "Visible brightening typically begins around session 4–6, with significant improvement by session 10–12 for most patients. At Tru Glow, our Shine drip combines high-dose Glutathione with Vitamin C (which dramatically potentiates its effect) and Alpha Lipoic Acid for a synergistic brightening and antioxidant result that patients consistently describe as the most visible single-treatment glow they've experienced.",
+        text: "Patients typically discuss gradual session plans with their doctor rather than expecting instant shade shifts, and topical sunscreen plus targeted <a href=\"/skin\">dermatological pigmentation treatments</a> (see our <a href=\"/blog/melasma\">melasma guide</a>) remain foundational. Review medical eligibility details in our <a href=\"/blog/iv-drip-therapy-clinical-guide\">clinical IV drip safety guide</a>.",
       },
       {
         type: "heading",
-        text: "Is It Safe?",
+        text: "Safety Precautions & Medical Oversight",
       },
       {
         type: "paragraph",
-        text: "Yes — when administered by qualified medical professionals in a clinical setting, IV glutathione has a strong safety profile. It is not safe when administered by unqualified practitioners or in non-clinical environments. All Tru Glow IV sessions are administered by registered nurses under physician supervision.",
+        text: "IV antioxidant infusions require physician screening, sterile pharmaceutical sourcing, and medical monitoring. Regulatory authorities note limited high-quality trial evidence supporting injectable glutathione specifically for skin lightening and warn strongly against unregulated or non-clinical drip kits. Any infusion at Tru Glow requires in-clinic physician assessment first by <a href=\"/doctors/dr-vyshali-reddy\">Dr. Vyshali Reddy</a> or our clinical team (<a href=\"/appointment?doctor=dr-vyshali-reddy&category=skin\">schedule a consultation</a>).",
       },
     ],
   },
   {
     slug: "laser-hair-removal-indian-skin",
     title: "Laser Hair Removal for Indian Skin: Safety, Technology & What to Expect",
-    excerpt: "Melanin-rich Indian skin needs calibrated laser wavelengths and active cooling for safe hair reduction. A dermatologist's guide to diode and Nd:YAG protocols, prep, and realistic expectations.",
+    seoTitle: "Laser Hair Removal for Indian Skin in Hyderabad | Tru Glow",
+    excerpt: "Melanin-rich Indian skin needs calibrated wavelengths and active cooling for safe hair reduction. A dermatologist's guide to diode/Nd:YAG prep and expectations.",
+    seoDescription: "Safe diode and Nd:YAG laser hair removal for Indian skin tones in Hyderabad: prep steps, session-day expectations, pain comfort, and PCOS planning.",
     category: "laser",
     categoryLabel: "Laser Treatments",
     image: "/laser-hero.webp",
     emoji: "⚡",
     author: "Dr. Vyshali Reddy",
-    authorRole: "Senior Aesthetic Dermatologist",
-    date: "December 2026",
+    authorRole: "Consultant Dermatologist",
+    date: "December 2, 2026",
     isoDate: "2026-12-02",
     readTime: "7 min read",
+    references: [
+      {
+        title: "Laser Hair Removal: Overview, Candidacy & Safety",
+        publisher: "American Academy of Dermatology (AAD)",
+        url: "https://www.aad.org/public/cosmetic/hair-removal/laser-hair-removal-overview",
+      },
+      {
+        title: "Choosing Who Will Do Your Cosmetic Procedure",
+        publisher: "NHS UK",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/choosing-who-will-do-your-procedure/",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -697,11 +858,19 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "heading",
+        text: "What to Expect During Your Session",
+      },
+      {
+        type: "paragraph",
+        text: "On session day at our <a href=\"/laser\">laser hair reduction department</a>, the skin is cleansed, markings are mapped, and protective eyewear is worn by both patient and clinician. Chilled sapphire contact tips cool the epidermis while quick pulses deliver a mild warm snap—most patients find treatment comfortable without topical numbing. Afterward, gentle calming gel and sunscreen are applied, and mild perifollicular redness typically settles within hours.",
+      },
+      {
+        type: "heading",
         text: "Realistic Expectations & Hormonal Factors",
       },
       {
         type: "paragraph",
-        text: "Clinically, laser hair removal delivers <strong>permanent hair reduction</strong> rather than absolute zero hair for life. Most patients see 70–90% reduction across 6–8 sessions spaced 4–6 weeks apart, matching active hair growth cycles. Patients with underlying endocrine conditions such as PCOS may require medical evaluation alongside periodic maintenance sessions to sustain smooth results.",
+        text: "Clinically, laser hair removal delivers <strong>long-term hair reduction</strong> rather than absolute zero hair for life. Most patients see 70–90% reduction across 6–8 sessions spaced 4–6 weeks apart, matching active hair growth cycles. Patients with underlying hormonal factors such as PCOS may require medical management alongside periodic maintenance sessions—explore our <a href=\"/faq\">laser treatment FAQs</a> or consult <a href=\"/doctors/dr-vyshali-reddy\">Dr. Vyshali Reddy</a> via <a href=\"/appointment?doctor=dr-vyshali-reddy&category=laser\">online booking</a>.",
       },
       {
         type: "quote",
@@ -712,16 +881,30 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "carbon-laser-peel-guide",
     title: "Carbon Laser Peel (Hollywood Peel): Benefits for Oily Skin, Pores & Glow",
-    excerpt: "Designed for congested pores, excess sebum, and dullness with minimal downtime. Learn how the Q-switched carbon peel works, who benefits most, and when to postpone.",
+    seoTitle: "Carbon Laser Peel Benefits & Candidacy Guide | Tru Glow",
+    excerpt: "Designed for congested pores, excess sebum, and dullness with minimal downtime. Learn how the Q-switched carbon peel works and who benefits most.",
+    seoDescription: "How Q-switched Carbon Laser Peel works for oily skin, blackheads, enlarged pores, and dullness—plus safety checks and alternatives in Hyderabad.",
     category: "laser",
     categoryLabel: "Laser Treatments",
     image: "/real-photos/6.webp",
     emoji: "✨",
     author: "Dr. Vyshali Reddy",
-    authorRole: "Senior Aesthetic Dermatologist",
-    date: "December 2026",
+    authorRole: "Consultant Dermatologist",
+    date: "December 4, 2026",
     isoDate: "2026-12-04",
     readTime: "6 min read",
+    references: [
+      {
+        title: "Chemical Peels: FAQs & Safety",
+        publisher: "American Academy of Dermatology (AAD)",
+        url: "https://www.aad.org/public/cosmetic/younger-looking/chemical-peels-faqs",
+      },
+      {
+        title: "Acne Vulgaris Patient Information",
+        publisher: "Indian Association of Dermatologists, Venereologists and Leprologists (IADVL)",
+        url: "https://public.iadvl.org/acne",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -754,23 +937,37 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "While gentle, a carbon peel is not a standalone cure for deep nodular acne, pitted rolling scars, or severe melasma. Patients using oral isotretinoin, active prescription retinoids (unless paused as advised), or dealing with active skin infections or cold sores should undergo a dermatologist skin check before booking. Combining spaced carbon peels with a targeted daily cleanser and non-comedogenic SPF yields the most durable clarity.",
+        text: "While gentle, a carbon peel is not a standalone cure for deep nodular acne, <a href=\"/blog/acne-scars\">pitted rolling scars</a>, or severe <a href=\"/blog/melasma\">melasma</a>. Patients using oral isotretinoin, active prescription retinoids (unless paused as advised), or dealing with active skin infections or cold sores should undergo a check with <a href=\"/doctors/dr-vyshali-reddy\">Dr. Vyshali Reddy</a> before booking. Compare gentle exfoliation options across our <a href=\"/laser\">laser</a> and <a href=\"/blog/chemical-peels-hyperpigmentation-acne\">chemical peel guides</a>, or <a href=\"/appointment?doctor=dr-vyshali-reddy&category=laser\">schedule a skin evaluation</a>.",
       },
     ],
   },
   {
     slug: "gfc-vs-prp-hair-loss",
     title: "GFC vs PRP Therapy for Hair Fall: How Growth Factors Compare",
-    excerpt: "Both GFC and PRP use your own blood-derived growth factors to support thinning hair — yet their preparation, platelet handling, and comfort differ. Here is a clear medical comparison.",
+    seoTitle: "GFC vs PRP for Hair Fall Comparison | Tru Glow Hyderabad",
+    excerpt: "Both GFC and PRP use your own blood-derived growth factors to support thinning hair — yet preparation and comfort differ. A clear clinical comparison.",
+    seoDescription: "Compare GFC (Growth Factor Concentrate) and PRP therapy for hair fall in Hyderabad: platelet preparation, scalp comfort, evidence, and trichoscopy planning.",
     category: "hair",
     categoryLabel: "Hair Loss",
     image: "/real-photos/14.webp",
     emoji: "🧪",
     author: "Dr. Pranay Reddy",
     authorRole: "Dermatologist & Hair Transplant Surgeon",
-    date: "December 2026",
+    date: "December 6, 2026",
     isoDate: "2026-12-06",
     readTime: "7 min read",
+    references: [
+      {
+        title: "Hair Loss: Diagnosis and Treatment Options",
+        publisher: "American Academy of Dermatology (AAD)",
+        url: "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat",
+      },
+      {
+        title: "Patient Education Guide: Hair Loss",
+        publisher: "Indian Association of Dermatologists, Venereologists and Leprologists (IADVL)",
+        url: "https://public.iadvl.org/hair-loss",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -803,27 +1000,41 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "At Tru Glow, our dermatologists never prescribe GFC or PRP on guesswork alone. A digital trichoscopy exam measures follicle density, shaft miniaturization, and scalp inflammation, paired with blood tests for iron, ferritin, Vitamin D, B12, and thyroid function when indicated. Fixing nutritional or hormonal triggers alongside growth-factor sessions gives thinning hair the best chance to thicken.",
+        text: "At Tru Glow, <a href=\"/doctors/dr-pranay-reddy\">Dr. Pranay Reddy</a> and our dermatologists never prescribe GFC or PRP on guesswork alone. A digital trichoscopy exam measures follicle density and shaft miniaturization, paired with blood tests for iron, ferritin, Vitamin D, B12, and thyroid function to catch <a href=\"/blog/hair-loss-causes\">common hair fall triggers</a>. Review our dedicated <a href=\"/blog/prp-review\">evidence-based PRP overview</a>, explore <a href=\"/hair\">hair restoration treatments</a>, or <a href=\"/appointment?doctor=dr-pranay-reddy&category=hair\">book a trichology consultation</a>.",
       },
     ],
   },
   {
     slug: "sapphire-fue-hair-transplant",
     title: "Sapphire FUE Hair Transplant: Precision Channels, Healing & Candidacy",
-    excerpt: "What changes when surgeons use sapphire blades instead of traditional steel slits for recipient channels — and why surgeon skill and donor planning remain the real determinants.",
+    seoTitle: "Sapphire FUE Hair Transplant Guide | Tru Glow Hyderabad",
+    excerpt: "How sapphire blades compare to steel slits for recipient channels — and why surgeon skill and donor planning remain the real determinants.",
+    seoDescription: "Learn how Sapphire FUE (Follicular Unit Excision) refines recipient channels, healing timelines, donor safety, and candidacy vs standard FUE and DHI.",
     category: "hair",
     categoryLabel: "Hair Transplant",
     image: "/real-photos/1.webp",
     emoji: "🩺",
     author: "Dr. Pranay Reddy",
     authorRole: "Dermatologist & Hair Transplant Surgeon",
-    date: "December 2026",
+    date: "December 8, 2026",
     isoDate: "2026-12-08",
     readTime: "7 min read",
+    references: [
+      {
+        title: "What Is FUE (Follicular Unit Excision)?",
+        publisher: "International Society of Hair Restoration Surgery (ISHRS)",
+        url: "https://ishrs.org/fue-what-is-it/",
+      },
+      {
+        title: "Surgical Treatments for Hair Loss",
+        publisher: "International Society of Hair Restoration Surgery (ISHRS)",
+        url: "https://ishrs.org/patients/treatments-for-hair-loss/surgical-treatments/",
+      },
+    ],
     content: [
       {
         type: "paragraph",
-        text: "Patients researching surgical hair restoration increasingly encounter the term <strong>Sapphire FUE</strong>. While marketing sometimes frames it as a completely different surgery, Sapphire FUE is a refinement of Follicular Unit Extraction (FUE) that alters the blade material used to open recipient channels.",
+        text: "Patients researching surgical hair restoration increasingly encounter the term <strong>Sapphire FUE</strong>. Rather than a separate operation, Sapphire FUE is a refinement of Follicular Unit Excision (FUE — standard ISHRS terminology for follicular unit extraction) that alters the blade material used to open recipient channels.",
       },
       {
         type: "heading",
@@ -847,7 +1058,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Sapphire blades do not bypass biology. Safe transplant planning depends on donor density, hair caliber, progressive loss stability, age, and medical health. Over-harvesting the donor area or designing an unnaturally low hairline cannot be fixed by any blade material. During evaluation, a qualified surgeon maps your donor reserve and realistic graft distribution before recommending FUE, Sapphire FUE, or DHI.",
+        text: "Sapphire blades do not bypass biology. Safe transplant planning depends on donor density, hair caliber, progressive loss stability, age, and medical health. During consultation with <a href=\"/doctors/dr-pranay-reddy\">Dr. Pranay Reddy</a> or <a href=\"/doctors/dr-vijay-bhattipolu\">Dr. Vijay Bhattipolu</a>, a qualified surgeon maps donor reserve before recommending <a href=\"/blog/fue-dhi\">FUE, Sapphire FUE, or DHI</a> — read our <a href=\"/blog/transplant-recovery\">transplant recovery timeline</a> or <a href=\"/appointment?doctor=dr-pranay-reddy&category=hair\">schedule a donor evaluation</a>.",
       },
       {
         type: "quote",
@@ -858,16 +1069,30 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "hydrafacial-vs-medifacial",
     title: "Hydrafacial vs Clinical Medifacial: Choosing the Right Dermatologist Facial",
-    excerpt: "Both refresh dull, congested skin without downtime — but serve different clinical goals. Learn when a standardized Hydrafacial shines and when a customized Medifacial is smarter.",
+    seoTitle: "Hydrafacial vs Medifacial Compared | Tru Glow Hyderabad",
+    excerpt: "Both refresh congested skin without downtime — but serve different goals. Compare Hydrafacial hydration vs customized clinical Medifacials.",
+    seoDescription: "Compare Hydrafacial MD vs dermatologist-customized Medifacials in Hyderabad for congested pores, hydration, mild pigmentation, and barrier-safe rejuvenation.",
     category: "skin",
     categoryLabel: "Skin Care",
     image: "/real-photos/3.webp",
     emoji: "🫧",
     author: "Dr. Vyshali Reddy",
-    authorRole: "Senior Aesthetic Dermatologist",
-    date: "December 2026",
+    authorRole: "Consultant Dermatologist",
+    date: "December 9, 2026",
     isoDate: "2026-12-09",
     readTime: "6 min read",
+    references: [
+      {
+        title: "Facial Masks and Skin Care Guidance",
+        publisher: "American Academy of Dermatology (AAD)",
+        url: "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/facial-masks-and-skin-care",
+      },
+      {
+        title: "Choosing Who Will Do Your Cosmetic Procedure",
+        publisher: "NHS UK",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/choosing-who-will-do-your-procedure/",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -899,23 +1124,37 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Before any facial, your dermatologist checks active medications—especially topical retinoids or exfoliating acids—so barrier health stays protected year-round.",
+        text: "Before any facial in our <a href=\"/skin\">clinical dermatology department</a>, <a href=\"/doctors/dr-vyshali-reddy\">Dr. Vyshali Reddy</a> checks active medications—especially topical retinoids or exfoliating acids discussed in our <a href=\"/blog/chemical-peels-hyperpigmentation-acne\">chemical peels guide</a>—so your skin barrier stays protected year-round. <a href=\"/appointment?doctor=dr-vyshali-reddy&category=skin\">Book a skin assessment</a> to choose the right protocol.",
       },
     ],
   },
   {
     slug: "chemical-peels-hyperpigmentation-acne",
     title: "Medical Chemical Peels Explained: Glycolic, Salicylic & Mandelic Acids",
-    excerpt: "Clinical chemical peels aren't harsh 'skin stripping' treatments. Here is how dermatologists match peel acids safely to Indian skin tones for acne, marks, and sun tan.",
+    seoTitle: "Chemical Peels Guide: Glycolic & Salicylic | Tru Glow",
+    excerpt: "How dermatologists match glycolic, salicylic, mandelic, and lactic peels safely to Indian skin for acne, marks, and sun tan.",
+    seoDescription: "Dermatologist guide to medical chemical peels in Hyderabad: matching salicylic, glycolic, mandelic, and combination peels safely for Indian skin.",
     category: "skin",
     categoryLabel: "Skin Care",
     image: "/skin-hero.webp",
     emoji: "🧴",
     author: "Dr. Vyshali Reddy",
-    authorRole: "Senior Aesthetic Dermatologist",
-    date: "December 2026",
+    authorRole: "Consultant Dermatologist",
+    date: "December 11, 2026",
     isoDate: "2026-12-11",
     readTime: "6 min read",
+    references: [
+      {
+        title: "Chemical Peels: FAQs & Safety",
+        publisher: "American Academy of Dermatology (AAD)",
+        url: "https://www.aad.org/public/cosmetic/younger-looking/chemical-peels-faqs",
+      },
+      {
+        title: "Acne & Post-Acne Marks Patient Guide",
+        publisher: "Indian Association of Dermatologists, Venereologists and Leprologists (IADVL)",
+        url: "https://public.iadvl.org/acne",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -944,23 +1183,37 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "High-strength online peel serums used without pH control or neutralization timing are a frequent cause of chemical burns in clinic practice. Professional application ensures controlled contact time, immediate neutralization, and soothing post-care.",
+        text: "High-strength online peel serums used without pH control or neutralization timing are a frequent cause of chemical burns in clinic practice. Professional <a href=\"/skin\">dermatological peel care</a> with <a href=\"/doctors/dr-vyshali-reddy\">Dr. Vyshali Reddy</a> ensures controlled contact time, soothing post-care, and coordinated planning if you also manage <a href=\"/blog/melasma\">melasma</a> or <a href=\"/blog/acne-scars\">acne scars</a> (<a href=\"/appointment?doctor=dr-vyshali-reddy&category=skin\">book a visit</a>).",
       },
     ],
   },
   {
     slug: "hifu-rf-skin-tightening",
     title: "Non-Surgical Skin Tightening: HIFU vs Radiofrequency Explained",
-    excerpt: "Exploring jawline lifting and collagen firming without incisions? Compare how ultrasound (HIFU) and radiofrequency (RF) work, treatment comfort, and who sees the best lift.",
+    seoTitle: "HIFU vs Radiofrequency Skin Tightening | Tru Glow",
+    excerpt: "Comparing ultrasound (HIFU) and radiofrequency (RF) for jawline firming and mild skin laxity without surgery—candidacy, comfort, and timelines.",
+    seoDescription: "Understand how HIFU ultrasound and Radiofrequency (RF) firm collagen without incisions, ideal candidates, expected collagen timelines, and clinical limits.",
     category: "skin",
     categoryLabel: "Anti-Ageing",
     image: "/real-photos/12.webp",
     emoji: "💎",
     author: "Dr. Anusha Vadlapatla",
-    authorRole: "Consultant Maxillofacial & Aesthetic Surgeon",
-    date: "December 2026",
+    authorRole: "Maxillofacial Surgeon",
+    date: "December 13, 2026",
     isoDate: "2026-12-13",
     readTime: "6 min read",
+    references: [
+      {
+        title: "What Is a Non-Surgical Facelift?",
+        publisher: "American Society of Plastic Surgeons (ASPS)",
+        url: "https://www.plasticsurgery.org/news/blog/what-is-a-nonsurgical-facelift",
+      },
+      {
+        title: "Choosing Who Will Do Your Cosmetic Procedure",
+        publisher: "NHS UK",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/choosing-who-will-do-your-procedure/",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -996,23 +1249,32 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "A facial anatomy assessment helps decide whether HIFU, RF, or strategic structural support delivers the cleanest, most natural contour.",
+        text: "A facial anatomy assessment with <a href=\"/doctors/dr-anusha-vadlapatla\">Dr. Anusha Vadlapatla</a> helps decide whether <a href=\"/skin\">HIFU or RF skin tightening</a>, <a href=\"/blog/botox-30\">targeted Botox</a>, or subtle <a href=\"/blog/dermal-fillers-facial-balancing\">structural contour balancing</a> delivers the cleanest, most natural result (<a href=\"/appointment?doctor=dr-anusha-vadlapatla&category=skin\">schedule a consultation</a>).",
       },
     ],
   },
   {
     slug: "dermal-fillers-facial-balancing",
     title: "Dermal Fillers & Facial Balancing: Natural Volume Without Overfilling",
-    excerpt: "Full-face harmony focuses on proportions, bone support, and subtle restoration — never puffed cheeks or overfilled lips. Learn how hyaluronic acid fillers work safely.",
+    seoTitle: "Dermal Fillers & Facial Balancing Guide | Tru Glow",
+    excerpt: "Facial harmony relies on anatomical proportions and subtle structural support rather than overfilling. How hyaluronic acid fillers work safely.",
+    seoDescription: "Learn how hyaluronic acid dermal fillers support cheeks, jawline, chin, and lips naturally without overfilling, plus anatomy safety checks in Hyderabad.",
     category: "plastic",
     categoryLabel: "Plastic Surgery",
     image: "/real-photos/15.webp",
     emoji: "🌸",
     author: "Dr. Anusha Vadlapatla",
-    authorRole: "Consultant Maxillofacial & Aesthetic Surgeon",
-    date: "December 2026",
+    authorRole: "Maxillofacial Surgeon",
+    date: "December 14, 2026",
     isoDate: "2026-12-14",
     readTime: "7 min read",
+    references: [
+      {
+        title: "Choosing Who Will Do Your Cosmetic Procedure",
+        publisher: "NHS UK",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/choosing-who-will-do-your-procedure/",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -1045,23 +1307,37 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Facial injections require deep anatomical training across blood vessels, nerves, and tissue planes. Using blunt micro-cannulas where appropriate, selecting authentic FDA-approved HA gels of the right rheology, and keeping hyaluronidase ready in clinic ensure high safety and reversibility. At Tru Glow, conservative dosing across staged visits keeps you looking refreshed—like yourself on a well-rested day.",
+        text: "Facial injections require deep anatomical training across blood vessels, nerves, and tissue planes. Using blunt micro-cannulas where appropriate, authentic hyaluronic acid gels, and hyaluronidase readiness supports patient safety. Explore our <a href=\"/plastic\">aesthetic surgery &amp; injectables page</a>, compare relaxing dynamic lines in our <a href=\"/blog/botox-30\">Botox guide</a>, or book a consultation with <a href=\"/doctors/dr-anusha-vadlapatla\">Dr. Anusha Vadlapatla</a> (<a href=\"/appointment?doctor=dr-anusha-vadlapatla&category=plastic\">book online</a>).",
       },
     ],
   },
   {
     slug: "gynecomastia-surgery-guide",
     title: "Gynecomastia Correction: Causes, Liposuction vs Gland Excision & Recovery",
-    excerpt: "Male chest enlargement often persists despite diet and gym training when firm glandular tissue is present. A plastic surgeon explains diagnosis, surgical steps, and recovery.",
+    seoTitle: "Gynecomastia Surgery & Recovery Guide | Tru Glow",
+    excerpt: "Understand why true glandular male chest enlargement resists gym training, how liposuction plus gland excision works, and chest surgery recovery timelines.",
+    seoDescription: "A plastic surgeon explains true gynecomastia vs pseudogynecomastia, liposuction and gland excision steps, compression vest timelines, and safety checks.",
     category: "plastic",
     categoryLabel: "Plastic Surgery",
     image: "/plastic-hero.webp",
     emoji: "🏥",
     author: "Dr. Vijay Bhattipolu",
-    authorRole: "Consultant Plastic & Cosmetic Surgeon",
-    date: "December 2026",
+    authorRole: "Plastic & Cosmetic Surgeon",
+    date: "December 16, 2026",
     isoDate: "2026-12-16",
     readTime: "7 min read",
+    references: [
+      {
+        title: "Gynaecomastia (Enlarged Male Breasts) Overview",
+        publisher: "NHS UK",
+        url: "https://www.nhs.uk/conditions/gynaecomastia/",
+      },
+      {
+        title: "Gynecomastia Medical Encyclopedia",
+        publisher: "MedlinePlus (U.S. National Library of Medicine)",
+        url: "https://medlineplus.gov/ency/imagepages/9359.htm",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -1093,23 +1369,32 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Patients wear a snug medical compression vest for roughly 3–4 weeks to minimize swelling, help chest skin drape smoothly, and reduce fluid collection. Desk work typically resumes within 4–7 days, light lower-body exercise after 2 weeks, and full upper-body chest training at 4–6 weeks once cleared at follow-up.",
+        text: "Patients typically wear a snug medical compression vest for roughly 3–4 weeks to minimize swelling and support smooth chest skin draping. Desk work often resumes within 4–7 days, light lower-body activity after 2 weeks, and chest training at 4–6 weeks once cleared by <a href=\"/doctors/dr-vijay-bhattipolu\">Dr. Vijay Bhattipolu</a>. Learn more on our <a href=\"/plastic\">plastic &amp; cosmetic surgery page</a> or <a href=\"/appointment?doctor=dr-vijay-bhattipolu&category=plastic\">book a private consultation</a>.",
       },
     ],
   },
   {
     slug: "iv-drip-therapy-clinical-guide",
     title: "IV Vitamin & Antioxidant Drips: Clinical Safety, Eligibility & Realistic Benefits",
-    excerpt: "Beyond beauty trends, medical IV infusions require physician screening, sterile protocols, and clear goals. Discover who benefits, what happens in clinic, and key safety checks.",
+    seoTitle: "Clinical IV Vitamin Drips Safety Guide | Tru Glow",
+    excerpt: "Medical IV infusions require physician screening, sterile protocols, and realistic goals. Learn who benefits, contraindications, and clinical safety checks.",
+    seoDescription: "Understand physician eligibility screening, hydration vs skin antioxidant support, and safety standards for clinical IV vitamin drips at Tru Glow Hyderabad.",
     category: "drips",
     categoryLabel: "IV Drips",
     image: "/ivdrips-hero.webp",
     emoji: "💧",
     author: "Dr. Vijay Bhattipolu",
-    authorRole: "Consultant Plastic & Cosmetic Surgeon",
-    date: "December 2026",
+    authorRole: "Plastic & Cosmetic Surgeon",
+    date: "December 18, 2026",
     isoDate: "2026-12-18",
     readTime: "6 min read",
+    references: [
+      {
+        title: "Choosing Who Will Do Your Cosmetic Procedure",
+        publisher: "NHS UK",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/choosing-who-will-do-your-procedure/",
+      },
+    ],
     content: [
       {
         type: "paragraph",
@@ -1141,7 +1426,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Sessions typically take 30–45 minutes in a supervised clinical setting using single-use sterile cannulas and pharmaceutical-grade solutions. IV drips are not a replacement for balanced meals, adequate sleep, or targeted treatment of underlying medical conditions—and we always advise skipping non-clinical pop-up drip setups that lack physician supervision.",
+        text: "Sessions typically take 30–45 minutes in a supervised clinical setting using single-use sterile cannulas and pharmaceutical-grade solutions. IV drips never replace balanced meals, sleep, or targeted treatment of underlying conditions—read our companion <a href=\"/blog/glutathione\">IV glutathione evidence overview</a>, explore primary <a href=\"/skin\">dermatological care</a>, or consult <a href=\"/doctors/dr-vijay-bhattipolu\">Dr. Vijay Bhattipolu</a> (<a href=\"/appointment?doctor=dr-vijay-bhattipolu&category=skin\">schedule a medical review</a>).",
       },
     ],
   },

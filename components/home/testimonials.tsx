@@ -1,6 +1,6 @@
 "use client"
 
-import React, { Component, memo, useEffect, useState } from "react"
+import React, { Component, memo, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 
 // ==========================================
@@ -54,10 +54,33 @@ const ElfsightWidgetEmbed = memo(function ElfsightWidgetEmbed({
 
 export default function Testimonials() {
   const [scriptFailed, setScriptFailed] = useState(false)
+  const [shouldLoadWidget, setShouldLoadWidget] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    // Only load the script if a valid widget ID has been provided
-    if (!ELFSIGHT_WIDGET_ID || ELFSIGHT_WIDGET_ID === "YOUR_WIDGET_ID_HERE") {
+    const el = sectionRef.current
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShouldLoadWidget(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadWidget(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: "400px 0px" }
+    )
+    observer.observe(el)
+
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    // Only load the script once near the viewport and if a valid widget ID exists
+    if (!shouldLoadWidget || !ELFSIGHT_WIDGET_ID || ELFSIGHT_WIDGET_ID === "YOUR_WIDGET_ID_HERE") {
       return
     }
 
@@ -85,7 +108,7 @@ export default function Testimonials() {
     return () => {
       script.removeEventListener("error", handleError)
     }
-  }, [])
+  }, [shouldLoadWidget])
 
   const fallbackCard = (
     <div className="max-w-xl mx-auto p-6 bg-white rounded-2xl border border-amber-200 text-center shadow-sm">
@@ -105,7 +128,7 @@ export default function Testimonials() {
   )
 
   return (
-    <section className="py-20 bg-gradient-to-b from-white to-amber-50/30 overflow-hidden">
+    <section ref={sectionRef} className="py-20 bg-gradient-to-b from-white to-amber-50/30 overflow-hidden min-h-[320px]">
       <div className="container mx-auto px-4 text-center">
 
         {(!ELFSIGHT_WIDGET_ID || ELFSIGHT_WIDGET_ID === "YOUR_WIDGET_ID_HERE") ? (

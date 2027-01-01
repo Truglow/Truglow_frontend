@@ -4,7 +4,13 @@ import { Calendar, Clock, ChevronLeft, Phone, CheckCircle, ArrowRight } from "lu
 import { blogPosts } from "@/lib/blogs-data"
 import { Button } from "@/components/ui/button"
 import type { Metadata } from "next"
-import { buildBlogPostingSchema, buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo"
+import {
+  buildBlogPostingSchema,
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+  buildPageMetadata,
+  buildWebPageSchema,
+} from "@/lib/seo"
 import { JsonLd } from "@/components/seo/json-ld"
 
 interface PageProps {
@@ -34,13 +40,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return buildPageMetadata({
-    title: `${post.title} | Tru Glow Clinic Hyderabad`,
-    description: post.excerpt,
-    keywords: `${post.categoryLabel}, Tru Glow Hyderabad, dermatologist, cosmetic clinic, hair transplant, skin treatment, ${post.author}`,
+    title: post.seoTitle || `${post.title} | Tru Glow Hyderabad`,
+    description: post.seoDescription || post.excerpt,
+    keywords: `${post.categoryLabel}, Tru Glow Hyderabad, dermatologist in Hyderabad, hair clinic in Hyderabad, ${post.author}`,
     path: `/blog/${post.slug}`,
     ogImage: post.image,
+    ogImageAlt: `${post.title} — Tru Glow Clinic Hyderabad`,
     ogType: "article",
     publishedTime: post.isoDate || "2024-06-15",
+    modifiedTime: post.lastReviewedIso || post.isoDate || "2024-06-15",
     authors: [post.author],
   })
 }
@@ -57,15 +65,51 @@ export default async function BlogPostPage({ params }: PageProps) {
     .filter((p) => p.slug !== post.slug && p.category === post.category)
     .slice(0, 3)
 
+  const categoryHrefMap: Record<string, string> = {
+    skin: "/skin",
+    hair: "/hair",
+    laser: "/laser",
+    plastic: "/plastic",
+    drips: "/skin",
+  }
+  const authorSlugMap: Record<string, string> = {
+    "Dr. Vijay Bhattipolu": "dr-vijay-bhattipolu",
+    "Dr. Pranay Reddy": "dr-pranay-reddy",
+    "Dr. Vyshali Reddy": "dr-vyshali-reddy",
+    "Dr. Anusha Vadlapatla": "dr-anusha-vadlapatla",
+  }
+  const categoryHref = categoryHrefMap[post.category] || "/procedure"
+  const authorSlug = authorSlugMap[post.author]
+  const authorHref = authorSlug ? `/doctors/${authorSlug}` : "/doctors"
+  const reviewerSlug =
+    post.reviewedBySlug ||
+    (post.reviewedBy ? authorSlugMap[post.reviewedBy] : undefined)
+  const reviewerHref = reviewerSlug ? `/doctors/${reviewerSlug}` : "/doctors"
+
   const blogPostingSchema = buildBlogPostingSchema(post)
-  const breadcrumbSchema = buildBreadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: "Blogs", path: "/blog" },
-    { name: post.title, path: `/blog/${post.slug}` },
-  ])
+  const webPageSchema = buildWebPageSchema({
+    path: `/blog/${post.slug}`,
+    name: `${post.title} | Tru Glow Hyderabad`,
+    description: post.excerpt,
+    pageType: "MedicalWebPage",
+    ...(post.lastReviewedIso ? { lastReviewedIso: post.lastReviewedIso } : {}),
+    ...(post.reviewedBy && reviewerSlug
+      ? { reviewedById: `https://truglow.co.in/doctors#${reviewerSlug}` }
+      : {}),
+  })
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: "Home", path: "/" },
+      { name: "Blogs", path: "/blog" },
+      { name: post.title, path: `/blog/${post.slug}` },
+    ],
+    `/blog/${post.slug}`
+  )
 
   return (
     <article className="min-h-screen bg-gray-50/50 pb-20">
+      <JsonLd data={webPageSchema} />
+      <JsonLd data={buildOrganizationSchema()} />
       <JsonLd data={blogPostingSchema} />
       <JsonLd data={breadcrumbSchema} />
       {/* Blog Article Hero */}
@@ -84,9 +128,12 @@ export default async function BlogPostPage({ params }: PageProps) {
             </Link>
 
             {/* Category label */}
-            <span className="inline-block bg-amber-500/90 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4">
+            <Link
+              href={categoryHref}
+              className="inline-block bg-amber-500/90 hover:bg-amber-500 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4 transition-colors"
+            >
               {post.categoryLabel}
-            </span>
+            </Link>
 
             {/* Title */}
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-tight drop-shadow-md">
@@ -100,16 +147,34 @@ export default async function BlogPostPage({ params }: PageProps) {
                   {post.author.charAt(0)}
                 </div>
                 <div>
-                  <span className="font-semibold text-white block">{post.author}</span>
+                  <Link href={authorHref} className="font-semibold text-white block hover:underline underline-offset-4">
+                    {post.author}
+                  </Link>
                   <span className="text-xs text-amber-200">{post.authorRole}</span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 text-xs text-amber-200 border-l border-amber-800 pl-6">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-amber-200 border-l border-amber-800 pl-6">
                 <span className="flex items-center gap-1.5">
                   <Calendar className="h-4 w-4" />
-                  {post.date}
+                  Published:{" "}
+                  <time dateTime={post.isoDate || "2024-06-15"}>{post.date}</time>
                 </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  {post.lastReviewed && post.reviewedBy ? (
+                    <>
+                      Last reviewed:{" "}
+                      <time dateTime={post.lastReviewedIso || post.isoDate}>
+                        {post.lastReviewed}
+                      </time>{" "}
+                      by {post.reviewedBy}
+                    </>
+                  ) : (
+                    "Clinical review: Pending independent sign-off"
+                  )}
+                </span>
+                <span aria-hidden="true">·</span>
                 <span className="flex items-center gap-1.5">
                   <Clock className="h-4 w-4" />
                   {post.readTime}
@@ -126,7 +191,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Main Body Column */}
           <div className="lg:col-span-8 bg-white rounded-2xl p-8 md:p-12 shadow-sm border border-gray-100">
             {/* Render block items dynamically */}
-            <div className="prose prose-amber max-w-none space-y-6 text-gray-700 leading-relaxed">
+            <div className="prose prose-amber max-w-none space-y-6 text-gray-700 leading-relaxed prose-a:text-amber-800 prose-a:underline prose-a:underline-offset-2 prose-a:font-medium hover:prose-a:text-amber-900">
               {post.content.map((block, idx) => {
                 switch (block.type) {
                   case "paragraph":
@@ -161,6 +226,69 @@ export default async function BlogPostPage({ params }: PageProps) {
                 }
               })}
             </div>
+
+            <aside
+              aria-labelledby="medical-disclaimer-heading"
+              className="mt-10 pt-5 border-t border-gray-200 bg-gray-50 rounded-xl p-5"
+            >
+              <h2 id="medical-disclaimer-heading" className="text-sm font-bold text-gray-900 mb-1.5">
+                Medical &amp; Editorial Disclaimer
+              </h2>
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                This article provides general patient education from Tru Glow Hair &amp; Skin Clinic and is not a medical diagnosis, prescription, or substitute for an in-person clinical consultation. Individual candidacy, timelines, and treatment outcomes vary. Consult a qualified specialist at our Manikonda or HITEC City clinic before starting any medical, laser, or surgical procedure.
+              </p>
+            </aside>
+
+            {post.references && post.references.length > 0 && (
+              <section
+                aria-labelledby="medical-references-heading"
+                className="mt-10 pt-6 border-t border-gray-200 bg-amber-50/40 rounded-xl p-5"
+              >
+                <h2 id="medical-references-heading" className="text-lg font-bold text-gray-900 mb-2">
+                  Clinical &amp; Patient Education References
+                </h2>
+                <p className="text-xs text-gray-600 mb-3">
+                  For independent background reading on the dermatology and surgical topics discussed above, consult these medical association resources:
+                </p>
+                <ul className="space-y-2 text-sm">
+                  {post.references.map((refItem) => (
+                    <li key={refItem.url} className="text-gray-700">
+                      <span className="font-semibold text-gray-900">{refItem.publisher}:</span>{" "}
+                      <a
+                        href={refItem.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-amber-800 hover:text-amber-900 underline underline-offset-2"
+                      >
+                        {refItem.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <nav
+              aria-label="Related clinic pages"
+              className="mt-8 p-5 rounded-xl bg-gray-50 border border-gray-200 flex flex-wrap items-center gap-3 text-sm"
+            >
+              <span className="font-semibold text-gray-900">Explore Tru Glow Hyderabad:</span>
+              <Link href={categoryHref} className="text-amber-800 hover:underline font-medium">
+                {post.categoryLabel} Treatments
+              </Link>
+              <span aria-hidden="true" className="text-gray-400">·</span>
+              <Link href="/doctors" className="text-amber-800 hover:underline font-medium">
+                Our Specialists
+              </Link>
+              <span aria-hidden="true" className="text-gray-400">·</span>
+              <Link href="/faq" className="text-amber-800 hover:underline font-medium">
+                Treatment FAQs
+              </Link>
+              <span aria-hidden="true" className="text-gray-400">·</span>
+              <Link href="/contact" className="text-amber-800 hover:underline font-medium">
+                Manikonda &amp; HITEC City Clinics
+              </Link>
+            </nav>
           </div>
 
           {/* Sidebar Column */}
@@ -169,9 +297,9 @@ export default async function BlogPostPage({ params }: PageProps) {
             <div className="bg-gradient-to-br from-amber-900 to-amber-950 text-white rounded-2xl p-6 shadow-lg border border-amber-800/40 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-amber-800/20 rounded-full -mr-16 -mt-16 pointer-events-none"></div>
 
-              <h3 className="text-xl font-bold mb-4 relative z-10 flex items-center gap-2">
-                <span>📅</span> Book a Consultation
-              </h3>
+              <h2 className="text-xl font-bold mb-4 relative z-10 flex items-center gap-2">
+                <span aria-hidden="true">📅</span> Book a Consultation
+              </h2>
               <p className="text-sm text-amber-200 mb-6 leading-relaxed">
                 Ready to take the next step? Connect with our expert medical team for a personalized treatment plan in skin, hair, or laser care.
               </p>
@@ -181,7 +309,17 @@ export default async function BlogPostPage({ params }: PageProps) {
                   className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-5 text-sm rounded-lg"
                   asChild
                 >
-                  <Link href="/appointment">Book Appointment Online</Link>
+                  <Link
+                    href={
+                      authorSlug
+                        ? `/appointment?doctor=${authorSlug}`
+                        : "/appointment"
+                    }
+                  >
+                    {authorSlug
+                      ? `Book with ${post.author}`
+                      : "Book Appointment Online"}
+                  </Link>
                 </Button>
 
                 <Button
@@ -198,23 +336,42 @@ export default async function BlogPostPage({ params }: PageProps) {
 
             {/* Author Card Info */}
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-              <h4 className="text-base font-bold text-gray-900 mb-4 border-b border-gray-100 pb-2">Medical Reviewer</h4>
+              <h2 className="text-base font-bold text-gray-900 mb-4 border-b border-gray-100 pb-2">
+                {post.reviewedBy ? "Clinical & Medical Reviewer" : "Author & Editorial Status"}
+              </h2>
               <div className="flex items-start gap-3">
                 <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center text-amber-600 border border-amber-200 flex-shrink-0 text-lg font-bold">
-                  {post.author.charAt(0)}
+                  {(post.reviewedBy ?? post.author).charAt(0)}
                 </div>
                 <div>
-                  <h5 className="font-bold text-gray-900 text-sm">{post.author}</h5>
-                  <p className="text-xs text-gray-500 mb-2">{post.authorRole}</p>
+                  <h3 className="font-bold text-gray-900 text-sm">
+                    <Link
+                      href={post.reviewedBy ? reviewerHref : authorHref}
+                      className="hover:text-amber-700 hover:underline underline-offset-2"
+                    >
+                      {post.reviewedBy ?? post.author}
+                    </Link>
+                  </h3>
+                  <p className="text-xs text-gray-500 mb-2">{post.reviewedRole ?? post.authorRole}</p>
                   <p className="text-xs text-gray-600 leading-relaxed mb-3">
-                    This article has been medically reviewed for accurate details of clinical procedures, recovery expectations, and safety guidelines.
+                    {post.reviewedBy
+                      ? `Written by ${post.author} and clinically reviewed by ${post.reviewedBy}${post.lastReviewed ? ` (${post.lastReviewed})` : ""} for procedural accuracy and patient safety guidance.`
+                      : `Attributed author: ${post.author}. Published ${post.date}. Independent specialist peer-review log is pending confirmation; for personalized medical advice, please book an in-clinic evaluation.`}
                   </p>
-                  <Link
-                    href="/doctors"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 hover:text-amber-800 hover:underline"
-                  >
-                    View Our Doctors <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  <div className="flex flex-wrap gap-3">
+                    <Link
+                      href={authorHref}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 hover:text-amber-800 hover:underline"
+                    >
+                      View Specialist Profile <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      href="/doctors"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-gray-600 hover:text-amber-800 hover:underline"
+                    >
+                      All Doctors
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>

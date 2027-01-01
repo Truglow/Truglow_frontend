@@ -19,7 +19,7 @@ function extractHostname(hostValue: string): string {
 export async function proxy(request: NextRequest) {
     const { pathname, search } = request.nextUrl;
     // Enforce HTTPS only when forwarded explicitly over plain HTTP on non-local hosts.
-    // Canonical hostname routing (apex -> www) is managed by Vercel domain settings.
+    // Canonical hostname routing (www.truglow.co.in -> truglow.co.in) is managed by Vercel domain settings.
     const hostHeader = (
         request.headers.get('x-forwarded-host') ||
         request.headers.get('host') ||
@@ -44,8 +44,9 @@ export async function proxy(request: NextRequest) {
         .trim()
         .toLowerCase();
     if (process.env.NODE_ENV === 'production' && !isLocalHost && proto === 'http' && hostHeader) {
+        const redirectHost = hostHeader.replace(/:(80|443)$/i, '');
         return NextResponse.redirect(
-            `https://${hostHeader}${pathname}${search}`,
+            `https://${redirectHost}${pathname}${search}`,
             308
         );
     }
